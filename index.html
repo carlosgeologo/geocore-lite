@@ -166,11 +166,11 @@
         #printable-area { width: 100%; max-width: 820px; margin: 0 auto; box-sizing: border-box; background: #ffffff; color: #0f172a; }
         .dsr-header-print-fixed { display: none; }
 
-        /* REGLAS ESTRICTAS DE IMPRESIÓN Y MÁRGENES PARA EVITAR DESPLAZAMIENTOS */
+        /* REGLAS ESTRICTAS DE IMPRESIÓN Y MEMBRETE EN BORDE SUPERIOR ABSOLUTO */
         @media print {
             @page {
                 size: letter portrait;
-                margin: 18mm 10mm 15mm 10mm;
+                margin: 22mm 10mm 15mm 10mm;
                 @bottom-right {
                     content: "Página " counter(page) " de " counter(pages);
                     font-size: 8pt;
@@ -212,19 +212,20 @@
             }
             .dsr-header-print-fixed {
                 display: flex !important;
-                position: fixed;
-                top: -15mm;
-                left: 0;
-                right: 0;
-                height: 14mm;
-                border-bottom: 2px solid #0f172a;
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                right: 0 !important;
+                height: 16mm !important;
+                border-bottom: 2px solid #0f172a !important;
                 background: #ffffff !important;
-                justify-content: space-between;
-                align-items: center;
-                padding-bottom: 3px;
-                z-index: 99999;
+                justify-content: space-between !important;
+                align-items: center !important;
+                padding: 0 2mm 2mm 2mm !important;
+                margin: 0 !important;
+                z-index: 99999 !important;
             }
-            .logo-img-print { display: block !important; }
+            .logo-img-print { display: block !important; height: 42px !important; width: auto !important; }
             .logo-svg-screen { display: none !important; }
             table {
                 width: 100% !important;
@@ -329,7 +330,7 @@
             <div class="absolute inset-0 rounded-full border-[3px] border-dashed spinner-ring-multicolor"></div>
             <div class="absolute inset-3 rounded-full bg-sky-50 border border-sky-200 shadow-sm"></div>
             <div class="relative z-10 flex items-center justify-center">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center font-black text-white text-2xl shadow-lg tracking-wider">JJ</div>
+                <img src="1792941546023.jpg" alt="Jireth" class="w-20 h-20 object-contain rounded-full">
             </div>
         </div>
         <div>
@@ -346,7 +347,7 @@
 
         <div class="text-center pt-2 space-y-3">
             <div class="mx-auto flex items-center justify-center gap-3 logo-svg-screen w-max">
-                <div class="w-8 h-8 rounded-full bg-sky-600 flex items-center justify-center font-black text-white text-sm shadow-sm">JJ</div>
+                <img src="1792941546023.jpg" alt="Logo Jireth" class="h-8 w-auto object-contain rounded">
                 <span class="text-sm font-black tracking-wider text-slate-900">JIRETH <span class="text-sky-600">GEOCORE</span></span>
             </div>
 
@@ -527,7 +528,7 @@
             </button>
 
             <div class="logo-svg-screen">
-                <div class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center font-black text-white text-xs">JJ</div>
+                <img src="1792941546023.jpg" alt="Logo Jireth" class="h-7 w-auto object-contain rounded">
                 <span class="text-sm font-black tracking-wider text-slate-900">JIRETH <span class="text-sky-600">GEOCORE</span></span>
             </div>
 
@@ -538,8 +539,9 @@
 
         <div class="flex items-center gap-2.5">
             <span id="badgeSyncQueue" class="hidden bg-amber-100 text-amber-800 border border-amber-300 text-xs px-3 py-1 rounded-full font-extrabold font-mono-code">Pend: 0</span>
-            <button type="button" onclick="sincronizarConSupabaseReal()" class="p-2.5 bg-slate-100 text-slate-700 rounded-xl border border-slate-200 hover:bg-slate-200 transition" title="Sincronizar">
+            <button type="button" onclick="sincronizarBidireccionalSupabase(true)" class="p-2.5 bg-sky-50 text-sky-700 rounded-xl border border-sky-200 hover:bg-sky-100 transition flex items-center gap-1.5" title="Sincronizar Nube (Subir y Descargar)">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span class="text-xs font-extrabold hidden sm:inline">Sync Nube</span>
             </button>
             <button type="button" onclick="abrirMenuDrawer()" class="p-2.5 bg-slate-100 text-slate-700 rounded-xl border border-slate-200 hover:bg-slate-200 transition" title="Menú">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -603,9 +605,9 @@
                 </h2>
                 <p class="text-sm text-slate-500 mt-1">Monitoreo en tiempo real de frentes de perforación activos.</p>
             </div>
-            <button type="button" onclick="renderizarSalaSituacional()" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-4 py-2.5 rounded-full text-xs font-extrabold transition flex items-center gap-2">
+            <button type="button" onclick="sincronizarDesdeSupabaseCloud(true)" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-4 py-2.5 rounded-full text-xs font-extrabold transition flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                <span>Actualizar</span>
+                <span>Actualizar desde Nube</span>
             </button>
         </div>
 
@@ -1080,7 +1082,7 @@
                 <div class="space-y-5">
                     <div class="border-b-2 border-slate-900 pb-3.5 flex justify-between items-center flex-wrap gap-3 px-1 pt-0 no-print">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl bg-sky-600 flex items-center justify-center font-black text-white text-sm">JJ</div>
+                            <img src="1792941546023.jpg" alt="Logo Jireth" class="h-11 w-auto object-contain rounded-lg border border-slate-200">
                             <div>
                                 <h3 class="text-base font-black text-slate-900 uppercase tracking-tight" id="repTituloPrincipalDSR">REPORTE DE TURNO</h3>
                                 <p class="text-[10px] text-slate-600 font-extrabold uppercase">COMPLEJO JIRETH C.A. — COORDINACIÓN DE GEOLOGÍA</p>
@@ -1170,7 +1172,7 @@
                         <p class="text-xs font-black text-slate-900 uppercase tracking-wider" id="repTituloPerfil2D">Perfil Topográfico 2D & Log Litológico (HD Vertical):</p>
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start bg-white p-3 rounded-xl border border-slate-200">
                             <div class="md:col-span-3 flex justify-center overflow-x-auto">
-                                <canvas id="canvasReporte2D" width="680" height="380" class="max-w-full h-auto bg-white rounded"></canvas>
+                                <canvas id="canvasReporte2D" width="680" height="440" class="max-w-full h-auto bg-white rounded"></canvas>
                             </div>
                             <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 text-[10px]">
                                 <p class="font-black text-slate-900 uppercase tracking-wider border-b border-slate-300 pb-1">Leyenda</p>
@@ -1338,12 +1340,21 @@
         </div>
 
         <div class="card-sub p-5 space-y-4">
-            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Respaldos JSON Local / Nube</h3>
+            <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Respaldos JSON Local / Sincronización Supabase Cloud</h3>
+            <p class="text-xs text-slate-600">Al importar un archivo JSON, el sistema lo subirá automáticamente a Supabase para que se actualice en tu móvil y PC.</p>
             <div class="flex gap-3 flex-wrap pt-1">
                 <button type="button" onclick="exportarBackupJSON()" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-3 rounded-xl text-xs font-extrabold">Exportar JSON Backup</button>
                 <label class="bg-white hover:bg-slate-100 text-slate-800 px-5 py-3 rounded-xl text-xs font-extrabold cursor-pointer border border-slate-300 inline-flex items-center">
                     Importar JSON Backup <input type="file" id="fileImportJSON" onchange="importarBackupJSON(event)" class="hidden" accept=".json">
                 </label>
+                <button type="button" onclick="forzarSubidaASupabase()" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                    <span>Forzar Subida Local &rarr; Supabase</span>
+                </button>
+                <button type="button" onclick="sincronizarDesdeSupabaseCloud(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-xl text-xs font-extrabold flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/></svg>
+                    <span>Descargar Supabase &rarr; Dispositivo</span>
+                </button>
             </div>
         </div>
 
@@ -1408,7 +1419,7 @@
     let pozoActivoId = localStorage.getItem('jireth_pozo_activo') || '';
     let turnosData = JSON.parse(localStorage.getItem('jireth_turnos') || '{}');
     let turnoActivoObj = JSON.parse(localStorage.getItem('jireth_turno_activo') || 'null');
-    let perforadoresData = JSON.parse(localStorage.getItem('jireth_perforadores') || '["CARLOS PÉREZ", "JEAN C.", "MIGUEL TORRES"]');
+    let perforadoresData = JSON.parse(localStorage.getItem('jireth_perforadores') || '[]');
     let syncQueue = JSON.parse(localStorage.getItem('jireth_sync_queue') || '[]');
     let auditLogs = JSON.parse(localStorage.getItem('jireth_audit_logs') || '[]');
     let indexEditandoAvance = null;
@@ -1428,7 +1439,7 @@
     let claveGerencia = localStorage.getItem('jireth_clave_ger');
     const PIN_MAESTRO = "2628";
 
-    function iniciarAppUI() {
+    async function iniciarAppUI() {
         initSupabaseSafe();
         document.getElementById('m3_fecha').valueAsDate = new Date();
         migrarRecalcularPagosEstandar();
@@ -1445,11 +1456,30 @@
         poblarSelectRetomarTurno();
         renderizarSalaSituacional();
 
-        if (navigator.onLine && supabaseClient) {
-            sincronizarDesdeSupabaseCloud(false).catch(() => marcarModoOfflineVisual());
+        // Sincronización inteligente al arrancar
+        if (navigator.onLine) {
+            // Si el script defer de Supabase aún está cargando, reintentar tras breve pausa
+            if (!supabaseClient) {
+                setTimeout(() => {
+                    initSupabaseSafe();
+                    ejecutarSyncInicial();
+                }, 600);
+            } else {
+                await ejecutarSyncInicial();
+            }
         } else {
             marcarModoOfflineVisual();
         }
+    }
+
+    async function ejecutarSyncInicial() {
+        if (!supabaseClient) return;
+        // Si hay cambios locales pendientes en cola, subirlos primero para no perderlos
+        if (syncQueue.length > 0) {
+            await sincronizarConSupabaseReal(true);
+        }
+        // Descargar estado más reciente de Supabase (ideal para sincronizar móvil <-> PC)
+        await sincronizarDesdeSupabaseCloud(false);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -1672,13 +1702,27 @@
         });
     }
 
-    function showToast(titulo, mensaje) {
+    function showToast(titulo, mensaje, esError = false) {
         const toast = document.getElementById('toastFeedback');
+        const iconBox = document.getElementById('toastIconBox');
         if (!toast) return;
         document.getElementById('toastTitle').innerText = titulo;
         document.getElementById('toastMessage').innerText = mensaje;
+        if (esError) {
+            toast.style.borderLeftColor = '#e11d48';
+            if (iconBox) {
+                iconBox.className = "w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
+                iconBox.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>';
+            }
+        } else {
+            toast.style.borderLeftColor = '#10b981';
+            if (iconBox) {
+                iconBox.className = "w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0";
+                iconBox.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+            }
+        }
         toast.classList.add('show');
-        setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        setTimeout(() => { toast.classList.remove('show'); }, 3500);
     }
 
     function scrollToElement(id) {
@@ -1716,14 +1760,18 @@
         }
     }
 
-    window.addEventListener('offline', () => marcarModoOfflineVisual());
-    window.addEventListener('online', () => {
+    function marcarModoOnlineVisual() {
         const indRed = document.getElementById('indicadorRed');
         if (indRed) {
             indRed.innerText = "(En Línea)";
             indRed.className = "text-emerald-600 font-extrabold";
         }
-        sincronizarConSupabaseReal();
+    }
+
+    window.addEventListener('offline', () => marcarModoOfflineVisual());
+    window.addEventListener('online', () => {
+        marcarModoOnlineVisual();
+        sincronizarBidireccionalSupabase(true);
     });
 
     function migrarRecalcularPagosEstandar() {
@@ -1971,7 +2019,7 @@
                     <p class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Perfil 2D & Log Litológico en Vivo (${p.codigo}):</p>
                     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
                         <div class="lg:col-span-3 flex justify-center overflow-x-auto bg-slate-50 p-3 rounded-xl border border-slate-200">
-                            <canvas id="canvasSalaPozo_${p.codigo}" width="900" height="680" class="max-w-full h-auto bg-white rounded-lg"></canvas>
+                            <canvas id="canvasSalaPozo_${p.codigo}" width="900" height="720" class="max-w-full h-auto bg-white rounded-lg"></canvas>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
                             <p class="font-extrabold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-1.5">Convención</p>
@@ -2447,8 +2495,8 @@
             let nuevoId = 'TURNO_' + Date.now();
             turnoActivoObj = { id: nuevoId, pozo: pozoActivoId, fecha: fecha, jornada: jornada, perforador: perforador, geologo: geologo, observaciones: "" };
             turnosData[nuevoId] = turnoActivoObj;
-            localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
             localStorage.setItem('jireth_turno_activo', JSON.stringify(turnoActivoObj));
+            persistirLocalYEncolar();
 
             registrarLogAuditoria("TURNO INICIADO", `Sondaje ${pozoActivoId} - Geo: ${geologo} | Perf: ${perforador}`);
             actualizarBannerTurnoActivo();
@@ -2881,18 +2929,24 @@
         let tramosFuente = listaTramos !== null ? listaTramos : (p.avances || []);
         let tramosAgrupados = agruparTramosContinuosLitologia(tramosFuente);
 
-        let maxProfundidadReal = tramosAgrupados.length > 0 ? tramosAgrupados[tramosAgrupados.length - 1].hasta : (parseFloat(p.target) || 100.0);
-        let targetRef = Math.max(maxProfundidadReal, parseFloat(p.target) || 10.0, 10.0);
+        // Escala vertical optimizada para maximizar contraste visual en tramos cortos o profundos
+        let maxProfundidadTramos = tramosAgrupados.length > 0 ? tramosAgrupados[tramosAgrupados.length - 1].hasta : 0;
+        let targetPozo = parseFloat(p.target) || 100.0;
+        let targetRef = maxProfundidadTramos > 0
+            ? Math.max(maxProfundidadTramos * 1.15, Math.min(targetPozo, maxProfundidadTramos * 1.6))
+            : Math.max(targetPozo, 10.0);
 
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
 
         let startX = w / 2;
-        let startY = 50;
-        let maxDrawHeight = h - 70;
-        let scale = maxDrawHeight / targetRef;
+        let startY = 48;
+        let maxDrawHeight = h - 75;
+        let sinDip = Math.max(Math.sin(dipRad), 0.35);
+        let scale = maxDrawHeight / (targetRef * sinDip);
 
-        ctx.strokeStyle = '#cbd5e1';
+        // Superficie topográfica
+        ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(30, startY);
@@ -2904,11 +2958,12 @@
         ctx.textAlign = 'center';
         ctx.fillText('SUPERFICIE (Z=' + (p.cota || '0.00m') + ') | DIP: -' + dipVal + '° | AZ: ' + (p.azimut || '0') + '°', w / 2, startY - 14);
 
-        let endX = startX + Math.cos(dipRad) * targetRef * scale * 0.25;
+        let endX = startX + Math.cos(dipRad) * targetRef * scale * 0.35;
         let endY = startY + Math.sin(dipRad) * targetRef * scale;
 
+        // Guía del sondaje proyectado
         ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 26;
+        ctx.lineWidth = 28;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(startX, startY);
@@ -2922,7 +2977,7 @@
 
         let ultYIzquierda = -999;
         let ultYDerecha = -999;
-        const minSpaceY = 16;
+        const minSpaceY = 18;
 
         if (tramosAgrupados && tramosAgrupados.length > 0) {
             tramosAgrupados.forEach((av) => {
@@ -2930,12 +2985,12 @@
                 let hTramo = av.hasta;
                 let diam = av.diametro;
 
-                let segStartX = startX + Math.cos(dipRad) * d * scale * 0.25;
+                let segStartX = startX + Math.cos(dipRad) * d * scale * 0.35;
                 let segStartY = startY + Math.sin(dipRad) * d * scale;
-                let segEndX = startX + Math.cos(dipRad) * hTramo * scale * 0.25;
+                let segEndX = startX + Math.cos(dipRad) * hTramo * scale * 0.35;
                 let segEndY = startY + Math.sin(dipRad) * hTramo * scale;
 
-                let anchoTestigo = diam === 'HQ' ? 24 : 16;
+                let anchoTestigo = diam === 'HQ' ? 26 : 18;
                 ctx.strokeStyle = colorMap[av.meteorizacion] || '#94a3b8';
                 ctx.lineWidth = anchoTestigo;
                 ctx.lineCap = 'butt';
@@ -2944,33 +2999,44 @@
                 ctx.lineTo(segEndX, segEndY);
                 ctx.stroke();
 
+                // Borde de contraste del testigo
+                ctx.strokeStyle = '#475569';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(segStartX - anchoTestigo/2, segStartY);
+                ctx.lineTo(segEndX - anchoTestigo/2, segEndY);
+                ctx.moveTo(segStartX + anchoTestigo/2, segStartY);
+                ctx.lineTo(segEndX + anchoTestigo/2, segEndY);
+                ctx.stroke();
+
                 let targetYIzq = segEndY;
                 if (targetYIzq - ultYIzquierda < minSpaceY) targetYIzq = ultYIzquierda + minSpaceY;
                 ultYIzquierda = targetYIzq;
 
                 ctx.fillStyle = '#0284c7';
-                ctx.font = 'bold 10px monospace';
+                ctx.font = 'bold 11px monospace';
                 ctx.textAlign = 'right';
-                ctx.fillText(`${d.toFixed(1)}m-${hTramo.toFixed(1)}m [Rec:${av.porcentajeRecuperacion}%]`, segEndX - (anchoTestigo / 2 + 8), targetYIzq + 3);
+                ctx.fillText(`${d.toFixed(1)}m-${hTramo.toFixed(1)}m [Rec:${av.porcentajeRecuperacion}%]`, segEndX - (anchoTestigo / 2 + 10), targetYIzq + 3);
 
                 let targetYDerecha = segEndY;
                 if (targetYDerecha - ultYDerecha < minSpaceY) targetYDerecha = ultYDerecha + minSpaceY;
                 ultYDerecha = targetYDerecha;
 
                 ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 10px sans-serif';
+                ctx.font = 'bold 11px sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(`${av.meteorizacion} (${av.diametro})`, segEndX + (anchoTestigo / 2 + 8), targetYDerecha + 3);
+                ctx.fillText(`${av.meteorizacion} (${av.diametro})`, segEndX + (anchoTestigo / 2 + 10), targetYDerecha + 3);
             });
         }
 
+        // Collar del pozo
         ctx.fillStyle = '#ef4444';
         ctx.beginPath();
-        ctx.arc(startX, startY, 5, 0, Math.PI * 2);
+        ctx.arc(startX, startY, 6, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = '#0284c7';
-        ctx.font = 'bold 13px sans-serif';
+        ctx.font = 'bold 14px sans-serif';
         ctx.textAlign = 'right';
         ctx.fillText(p.codigo, w - 20, 22);
     }
@@ -3166,7 +3232,6 @@
             numero: idx + 1,
             ...turnosMap[id]
         }));
-        // Eje X vacío para mostrar solo el título general "Turnos"
         let labelsVacios = ordenIds.map(() => "");
 
         return { labelsVacios, valores, detalles };
@@ -3179,9 +3244,6 @@
         let optAcumulado = document.getElementById('optReporteAcumulado');
         let optCulminado = document.getElementById('optReporteCulminado');
 
-        // REGLA ESTRICTA DE ESTADO DEL SONDAJE:
-        // Si está CULMINADO: desaparece Acumulado, queda Turno y Culminado.
-        // Si está ABIERTO: aparece Turno y Acumulado, desaparece Culminado.
         if (p.estado === 'CULMINADO') {
             if (optAcumulado) optAcumulado.style.display = 'none';
             if (optCulminado) optCulminado.style.display = 'block';
@@ -3308,9 +3370,7 @@
                 dibujarPerfilEnCanvasVertical(ctxR, p, canvasRep.width, canvasRep.height, listaAvancesFiltrada, true);
             }
 
-            // RENDERIZAR LAS 4 GRÁFICAS DENTRO DEL REPORTE DSR
             if (typeof Chart !== 'undefined') {
-                // 1. Curva de Rendimiento
                 if (chartRepRendInst) chartRepRendInst.destroy();
                 const datosRendRep = agruparRendimientoPorTurnos(listaAvancesFiltrada);
                 const ctxRendRep = document.getElementById('chartRepRendimiento').getContext('2d');
@@ -3340,7 +3400,6 @@
                     }
                 });
 
-                // 2. Calidad del Testigo por Meteorización
                 if (chartRepCalInst) chartRepCalInst.destroy();
                 const datosCalRep = calcularCalidadPorMeteorizacion(listaAvancesFiltrada);
                 const ctxCalRep = document.getElementById('chartRepCalidad').getContext('2d');
@@ -3378,7 +3437,6 @@
                     }
                 });
 
-                // 3. Progreso Actual vs Target (Solo en Acumulado)
                 if (chartRepProgresoInst) chartRepProgresoInst.destroy();
                 if (modo === 'ACUMULADO') {
                     const ctxProgRep = document.getElementById('chartRepProgresoTarget').getContext('2d');
@@ -3400,7 +3458,6 @@
                     });
                 }
 
-                // 4. Metros Físicos vs Pagables
                 if (chartRepFisicoInst) chartRepFisicoInst.destroy();
                 const ctxFisRep = document.getElementById('chartRepFisicoPagable').getContext('2d');
                 chartRepFisicoInst = new Chart(ctxFisRep, {
@@ -3509,7 +3566,6 @@
         let operadorMetrosMap = {};
         let todosAvancesFiltrados = [];
 
-        // Rango dinámico de meses (desde mes seleccionado hasta mes actual)
         let mesesRangoDinamico = [];
         let metrosPorMesRango = {};
         const now = new Date();
@@ -3591,7 +3647,6 @@
             }
         });
 
-        // FILTRADO ESTRICTO DE EMPRESAS SIN ACTIVIDAD (CERO ESPACIOS EN BLANCO)
         let empresasConDatos = Object.keys(empresaMetrosMap).filter(emp => empresaMetrosMap[emp] > 0);
         let metrosEmpresasActivas = empresasConDatos.map(emp => empresaMetrosMap[emp]);
 
@@ -3599,7 +3654,6 @@
         let fisicoPagosActivos = empresasPagosActivas.map(emp => empresaPagosMap[emp].fisico);
         let pagablePagosActivos = empresasPagosActivas.map(emp => empresaPagosMap[emp].pagable);
 
-        // Agrupación real por turno
         const datosRendimientoTurnos = agruparRendimientoPorTurnos(todosAvancesFiltrados);
         let cantidadTurnosUnicos = datosRendimientoTurnos.valores.length;
 
@@ -3615,159 +3669,148 @@
 
         if (menuVista === 'KPI_GENERAL') {
             if (chartKpiRend) chartKpiRend.destroy();
-            if (chartKpiCal) chartKpiCal.destroy();
-
-            // 1. CURVA ANALÍTICA DE RENDIMIENTO POR TURNO (EJE X SOLO CON TÍTULO "TURNOS", CLIC PARA DETALLE)
             const ctxRend = document.getElementById('chartKPI_Rendimiento').getContext('2d');
             chartKpiRend = new Chart(ctxRend, {
                 type: 'line',
                 data: {
                     labels: datosRendimientoTurnos.labelsVacios.length > 0 ? datosRendimientoTurnos.labelsVacios : [''],
                     datasets: [{
-                        label: 'Metros Perforados (m)',
+                        label: 'Metros Perforados',
                         data: datosRendimientoTurnos.valores.length > 0 ? datosRendimientoTurnos.valores : [0],
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.12)',
                         fill: true,
                         tension: 0.3,
-                        borderWidth: 2.5,
-                        pointRadius: 5,
-                        pointHoverRadius: 7,
-                        pointBackgroundColor: '#0284c7'
+                        pointRadius: 6,
+                        pointHoverRadius: 9,
+                        pointBackgroundColor: '#0284c7',
+                        borderWidth: 2.5
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    onClick: (event, elements) => {
+                        if (elements && elements.length > 0) {
+                            const idx = elements[0].index;
+                            const d = datosRendimientoTurnos.detalles[idx];
+                            if (d) {
+                                let recPct = d.metros > 0 ? ((d.recuperado / d.metros) * 100).toFixed(1) : '0.0';
+                                abrirModalDetalleGrafica(
+                                    `Detalle Turno #${d.numero}`,
+                                    `
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                        <p><b>Fecha:</b> <span class="font-mono-code text-slate-900">${d.fecha}</span></p>
+                                        <p><b>Jornada:</b> <span class="font-bold text-sky-700">${d.jornada}</span></p>
+                                        <p><b>Perforador:</b> <span class="font-bold text-slate-900">${d.perforador}</span></p>
+                                        <p><b>Geólogo Supervisor:</b> <span class="font-bold text-slate-900">${d.geologo}</span></p>
+                                        <hr class="border-slate-200 my-1">
+                                        <p><b>Metros Perforados:</b> <span class="font-mono-code font-black text-sky-700 text-sm">${d.metros.toFixed(2)} m</span></p>
+                                        <p><b>Recuperación del Turno:</b> <span class="font-mono-code font-bold text-emerald-700">${recPct}% (${d.recuperado.toFixed(2)} m)</span></p>
+                                    </div>
+                                    `
+                                );
+                            }
+                        }
+                    },
                     plugins: {
                         legend: { display: false },
-                        tooltip: { enabled: false } // Desactivado hover automático: solo muestra al hacer clic
-                    },
-                    onClick: (e, elements) => {
-                        if (elements.length > 0 && datosRendimientoTurnos.detalles.length > 0) {
-                            const idx = elements[0].index;
-                            const info = datosRendimientoTurnos.detalles[idx];
-                            if (info) {
-                                const recPct = info.metros > 0 ? ((info.recuperado / info.metros) * 100).toFixed(1) : '0.0';
-                                abrirModalDetalleGrafica(
-                                    `Detalle Turno #${info.numero}`,
-                                    `<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                        <p><b>Fecha:</b> <span class="font-mono-code text-slate-900">${info.fecha}</span></p>
-                                        <p><b>Jornada:</b> <span class="text-sky-700 font-bold">${info.jornada}</span></p>
-                                        <p><b>Avance Perforado:</b> <span class="font-mono-code font-black text-emerald-700 text-sm">${info.metros.toFixed(2)} m</span></p>
-                                        <p><b>Recuperación Turno:</b> <span class="font-mono-code font-bold">${info.recuperado.toFixed(2)} m (${recPct}%)</span></p>
-                                        <p><b>Perforador:</b> <span class="font-bold text-slate-900">${info.perforador}</span></p>
-                                        <p><b>Geólogo Supervisor:</b> <span class="font-bold text-slate-900">${info.geologo}</span></p>
-                                    </div>`
-                                );
+                        tooltip: {
+                            callbacks: {
+                                title: (items) => {
+                                    const idx = items[0].dataIndex;
+                                    const d = datosRendimientoTurnos.detalles[idx];
+                                    return d ? `${d.fecha} (${d.jornada})` : 'Turno';
+                                },
+                                label: (item) => `Metros: ${item.formattedValue} m (Clic para ver más)`
                             }
                         }
                     },
                     scales: {
                         x: {
-                            title: {
-                                display: true,
-                                text: 'Turnos',
-                                color: '#0f172a',
-                                font: { size: 12, weight: 'bold' }
-                            },
-                            ticks: { display: false },
+                            title: { display: true, text: 'Turnos', font: { weight: 'bold', size: 12 }, color: '#0f172a' },
                             grid: { display: false }
                         },
                         y: {
                             beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Metros Perforados (m)',
-                                color: '#475569',
-                                font: { size: 11, weight: 'bold' }
-                            },
-                            ticks: { color: '#475569', font: { size: 10 } }
+                            title: { display: true, text: 'Metros (m)', font: { weight: 'bold', size: 11 } }
                         }
                     }
                 }
             });
 
-            // 2. CALIDAD DEL TESTIGO POR METEORIZACIÓN (ESTRATIGRAFÍA SECUENCIAL + CLIC PARA DETALLE)
-            const datosMeteorizacion = calcularCalidadPorMeteorizacion(todosAvancesFiltrados);
+            if (chartKpiCal) chartKpiCal.destroy();
+            const datosCalidad = calcularCalidadPorMeteorizacion(todosAvancesFiltrados);
             const ctxCal = document.getElementById('chartKPI_Calidad').getContext('2d');
             chartKpiCal = new Chart(ctxCal, {
                 type: 'line',
                 data: {
-                    labels: datosMeteorizacion.labels.length > 0 ? datosMeteorizacion.labels : ['Sin Datos'],
+                    labels: datosCalidad.labels.length > 0 ? datosCalidad.labels : ['Sin Datos'],
                     datasets: [
                         {
                             label: '% Recuperación Real',
-                            data: datosMeteorizacion.reales.length > 0 ? datosMeteorizacion.reales : [0],
+                            data: datosCalidad.reales.length > 0 ? datosCalidad.reales : [0],
                             borderColor: '#10b981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.14)',
+                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
                             fill: true,
                             tension: 0.25,
-                            borderWidth: 2.5,
-                            pointRadius: 5,
-                            pointHoverRadius: 7,
-                            pointBackgroundColor: '#10b981'
+                            pointRadius: 6,
+                            pointHoverRadius: 9,
+                            pointBackgroundColor: '#10b981',
+                            borderWidth: 2.5
                         },
                         {
-                            label: '% Estándar Contractual',
-                            data: datosMeteorizacion.estandares.length > 0 ? datosMeteorizacion.estandares : [0],
+                            label: '% Estándar Mínimo',
+                            data: datosCalidad.estandares.length > 0 ? datosCalidad.estandares : [0],
                             borderColor: '#f59e0b',
                             borderDash: [5, 5],
                             fill: false,
                             tension: 0,
-                            borderWidth: 2,
                             pointRadius: 4,
-                            pointBackgroundColor: '#f59e0b'
+                            pointBackgroundColor: '#f59e0b',
+                            borderWidth: 2
                         }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: {
-                        legend: { labels: { color: '#475569', font: { size: 10, weight: 'bold' } } },
-                        tooltip: { enabled: false } // Desactivado hover automático: solo muestra al hacer clic
-                    },
-                    onClick: (e, elements) => {
-                        if (elements.length > 0 && datosMeteorizacion.detalles.length > 0) {
+                    onClick: (event, elements) => {
+                        if (elements && elements.length > 0) {
                             const idx = elements[0].index;
-                            const info = datosMeteorizacion.detalles[idx];
-                            if (info) {
-                                const cumple = parseFloat(info.pctReal) >= info.umbral;
+                            const d = datosCalidad.detalles[idx];
+                            if (d) {
+                                const cumple = parseFloat(d.pctReal) >= d.umbral;
                                 abrirModalDetalleGrafica(
-                                    `Calidad: ${info.categoria}`,
-                                    `<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                        <p><b>Litología / Meteorización:</b> <span class="text-slate-900 font-bold">${info.categoria}</span></p>
-                                        <p><b>Metros Perforados:</b> <span class="font-mono-code font-bold">${info.metros} m</span></p>
-                                        <p><b>Metros Recuperados:</b> <span class="font-mono-code font-bold">${info.rec} m</span></p>
-                                        <p><b>Recuperación Real:</b> <span class="font-mono-code font-black text-sm ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${info.pctReal}%</span></p>
-                                        <p><b>Estándar Exigido:</b> <span class="font-mono-code font-bold text-slate-700">&ge; ${info.umbral}%</span></p>
-                                        <p><b>Evaluación:</b> <span class="font-extrabold ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${cumple ? 'CUMPLE ESTÁNDAR (PAGO 100%)' : 'BAJO ESTÁNDAR (PAGO RECUPERADO)'}</span></p>
-                                    </div>`
+                                    `Calidad: ${d.categoria}`,
+                                    `
+                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                                        <p><b>Unidad Litológica:</b> <span class="font-bold text-slate-900">${d.categoria}</span></p>
+                                        <p><b>Metros Evaluados:</b> <span class="font-mono-code font-bold text-slate-800">${d.metros} m</span></p>
+                                        <p><b>Testigo Recuperado:</b> <span class="font-mono-code font-bold text-slate-800">${d.rec} m</span></p>
+                                        <hr class="border-slate-200 my-1">
+                                        <p><b>% Recuperación Real:</b> <span class="font-mono-code font-black ${cumple ? 'text-emerald-600' : 'text-rose-600'} text-sm">${d.pctReal}%</span></p>
+                                        <p><b>Umbral Exigido:</b> <span class="font-mono-code font-bold text-amber-700">${d.umbral}%</span></p>
+                                        <p><b>Evaluación:</b> <span class="font-bold ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${cumple ? 'CUMPLE ESTÁNDAR DE PAGO' : 'POR DEBAJO DEL UMBRAL'}</span></p>
+                                    </div>
+                                    `
                                 );
                             }
                         }
                     },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { weight: 'bold', size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: () => '(Clic para inspeccionar detalles)'
+                            }
+                        }
+                    },
                     scales: {
-                        x: {
-                            title: {
-                                display: true,
-                                text: 'Grado de Meteorización (Suelo \u2192 Veta)',
-                                color: '#0f172a',
-                                font: { size: 11, weight: 'bold' }
-                            },
-                            ticks: { color: '#475569', font: { size: 9, weight: 'bold' } }
-                        },
                         y: {
                             min: 0,
                             max: 100,
-                            title: {
-                                display: true,
-                                text: '% Recuperación vs Estándar',
-                                color: '#475569',
-                                font: { size: 11, weight: 'bold' }
-                            },
-                            ticks: { color: '#475569', font: { size: 10 } }
+                            title: { display: true, text: '% Recuperación', font: { weight: 'bold', size: 11 } }
                         }
                     }
                 }
@@ -3776,135 +3819,117 @@
         }
 
         if (chartEstadisticaInst) chartEstadisticaInst.destroy();
-        const ctxDinamica = document.getElementById('chartEstadisticaDinamica').getContext('2d');
+        const ctxDin = document.getElementById('chartEstadisticaDinamica').getContext('2d');
         const tituloEl = document.getElementById('tituloGraficaActiva');
         const subtituloEl = document.getElementById('subtituloGraficaActiva');
 
         if (menuVista === 'METROS_EMPRESA') {
-            tituloEl.innerText = "Metros Perforados por Empresas";
-            subtituloEl.innerText = "Acumulado Físico Activo (m)";
-            chartEstadisticaInst = new Chart(ctxDinamica, {
+            tituloEl.innerText = "2. Metros Perforados por Empresas";
+            subtituloEl.innerText = "Empresas con Actividad";
+            chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empresasConDatos.length > 0 ? empresasConDatos : ['Sin Actividad'],
+                    labels: empresasConDatos.length > 0 ? empresasConDatos : ['Sin Datos'],
                     datasets: [{
                         label: 'Metros Perforados (m)',
                         data: metrosEmpresasActivas.length > 0 ? metrosEmpresasActivas : [0],
-                        backgroundColor: ['#0284c7', '#2563eb', '#10b981', '#f59e0b'],
-                        borderRadius: 8
+                        backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#6366f1', '#ec4899'],
+                        borderRadius: 10
                     }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { color: '#475569', font: { size: 11 } }, grid: { color: '#e2e8f0' } },
-                        x: { ticks: { color: '#0f172a', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
-        } else if (menuVista === 'PROGRESO_ACTIVO') {
-            tituloEl.innerText = "Progreso de Metros Actuales vs Target (Pozos Activos)";
-            subtituloEl.innerText = "Comparativa Frentes en Ejecución";
-            chartEstadisticaInst = new Chart(ctxDinamica, {
+        }
+        else if (menuVista === 'PROGRESO_ACTIVO') {
+            tituloEl.innerText = "3. Progreso de Metros Actuales vs Target & % Avance";
+            subtituloEl.innerText = "Pozos en Operación";
+            chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
                     labels: pozosActivosProgresoLabels.length > 0 ? pozosActivosProgresoLabels : ['Sin Pozos Activos'],
                     datasets: [
-                        { label: 'Metros Actuales (m)', data: pozosActivosActuales.length > 0 ? pozosActivosActuales : [0], backgroundColor: '#10b981', borderRadius: 6 },
-                        { label: 'Target Programado (m)', data: pozosActivosTargets.length > 0 ? pozosActivosTargets : [0], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                        { label: 'Metraje Perforado (m)', data: pozosActivosActuales.length > 0 ? pozosActivosActuales : [0], backgroundColor: '#10b981', borderRadius: 8 },
+                        { label: 'Target Proyectado (m)', data: pozosActivosTargets.length > 0 ? pozosActivosTargets : [0], backgroundColor: '#cbd5e1', borderRadius: 8 }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#475569', font: { size: 11, weight: 'bold' } } } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { color: '#475569', font: { size: 11 } }, grid: { color: '#e2e8f0' } },
-                        x: { ticks: { color: '#0f172a', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                afterBody: function(context) {
+                                    let idx = context[0].dataIndex;
+                                    let act = pozosActivosActuales[idx] || 0;
+                                    let tgt = pozosActivosTargets[idx] || 100;
+                                    let pctAv = tgt > 0 ? ((act / tgt) * 100).toFixed(1) : '0.0';
+                                    return `Porcentaje de Avance: ${pctAv}%`;
+                                }
+                            }
+                        }
                     }
                 }
             });
-        } else if (menuVista === 'FISICOS_VS_PAGABLES') {
-            tituloEl.innerText = "Metros Físicos vs Metros Pagables (Auditoría Contractual)";
-            subtituloEl.innerText = "Comparativa por Cliente Activo";
-            chartEstadisticaInst = new Chart(ctxDinamica, {
+        }
+        else if (menuVista === 'FISICOS_VS_PAGABLES') {
+            tituloEl.innerText = "4. Metros Físicos vs Metros Pagables";
+            subtituloEl.innerText = "Auditoría Contractual";
+            chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empresasPagosActivas.length > 0 ? empresasPagosActivas : ['Sin Actividad'],
+                    labels: empresasPagosActivas.length > 0 ? empresasPagosActivas : ['Sin Registros'],
                     datasets: [
-                        { label: 'Metros Físicos Perforados (m)', data: fisicoPagosActivos.length > 0 ? fisicoPagosActivos : [0], backgroundColor: '#0284c7', borderRadius: 6 },
-                        { label: 'Metros Pagables Estándar (m)', data: pagablePagosActivos.length > 0 ? pagablePagosActivos : [0], backgroundColor: '#f59e0b', borderRadius: 6 }
+                        { label: 'Metros Físicos Perforados (m)', data: fisicoPagosActivos.length > 0 ? fisicoPagosActivos : [0], backgroundColor: '#0284c7', borderRadius: 8 },
+                        { label: 'Metros Pagables Aprobados (m)', data: pagablePagosActivos.length > 0 ? pagablePagosActivos : [0], backgroundColor: '#f59e0b', borderRadius: 8 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { labels: { color: '#475569', font: { size: 11, weight: 'bold' } } } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { color: '#475569', font: { size: 11 } }, grid: { color: '#e2e8f0' } },
-                        x: { ticks: { color: '#0f172a', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false }
             });
-        } else if (menuVista === 'RENDIMIENTO_MES') {
-            tituloEl.innerText = "Rendimiento de Perforación por Mes (Rango Dinámico)";
-            subtituloEl.innerText = "Progresión Mensual hasta Fecha Actual (m)";
-            let labelsMeses = mesesRangoDinamico.map(mStr => {
-                let p = mStr.split('-');
+        }
+        else if (menuVista === 'RENDIMIENTO_MES') {
+            tituloEl.innerText = "5. Rendimiento de Perforación por Mes";
+            subtituloEl.innerText = `Rango Dinámico (${mesesRangoDinamico.length} meses)`;
+            let labelsRangoBonito = mesesRangoDinamico.map(m => {
+                let p = m.split('-');
                 return `${nombresMesesCorto[parseInt(p[1])]} ${p[0]}`;
             });
-            let dataMeses = mesesRangoDinamico.map(mStr => metrosPorMesRango[mStr]);
+            let valoresRango = mesesRangoDinamico.map(m => metrosPorMesRango[m] || 0);
 
-            chartEstadisticaInst = new Chart(ctxDinamica, {
-                type: 'bar',
+            chartEstadisticaInst = new Chart(ctxDin, {
+                type: 'line',
                 data: {
-                    labels: labelsMeses,
+                    labels: labelsRangoBonito,
                     datasets: [{
-                        label: 'Metros Mensuales (m)',
-                        data: dataMeses,
-                        backgroundColor: '#2563eb',
-                        borderRadius: 8
+                        label: 'Metros Perforados Mensuales (m)',
+                        data: valoresRango,
+                        borderColor: '#0284c7',
+                        backgroundColor: 'rgba(2, 132, 199, 0.15)',
+                        fill: true,
+                        tension: 0.35,
+                        pointRadius: 5,
+                        pointBackgroundColor: '#0284c7'
                     }]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { color: '#475569', font: { size: 11 } }, grid: { color: '#e2e8f0' } },
-                        x: { ticks: { color: '#0f172a', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
-                    }
-                }
+                options: { responsive: true, maintainAspectRatio: false }
             });
-        } else if (menuVista === 'RENDIMIENTO_OPERADOR') {
-            tituloEl.innerText = "Rendimiento por Operador Perforador";
-            subtituloEl.innerText = "Productividad Acumulada (m)";
-            let ops = Object.keys(operadorMetrosMap).filter(op => operadorMetrosMap[op] > 0);
-            let opMets = ops.map(op => operadorMetrosMap[op]);
-
-            chartEstadisticaInst = new Chart(ctxDinamica, {
+        }
+        else if (menuVista === 'RENDIMIENTO_OPERADOR') {
+            tituloEl.innerText = "6. Rendimiento por Operador Perforador";
+            subtituloEl.innerText = "Producción Individual";
+            let opsLabels = Object.keys(operadorMetrosMap);
+            let opsValores = opsLabels.map(op => operadorMetrosMap[op]);
+            chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: ops.length > 0 ? ops : ['Sin Operadores'],
+                    labels: opsLabels.length > 0 ? opsLabels : ['Sin Operadores'],
                     datasets: [{
-                        label: 'Metros Perforados (m)',
-                        data: opMets.length > 0 ? opMets : [0],
-                        backgroundColor: '#0284c7',
-                        borderRadius: 8
+                        label: 'Metros Perforados por Operador (m)',
+                        data: opsValores.length > 0 ? opsValores : [0],
+                        backgroundColor: '#10b981',
+                        borderRadius: 10
                     }]
                 },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { beginAtZero: true, ticks: { color: '#475569', font: { size: 11 } }, grid: { color: '#e2e8f0' } },
-                        y: { ticks: { color: '#0f172a', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
-                    }
-                }
+                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
             });
         }
     }
@@ -3924,124 +3949,280 @@
 
     function eliminarPozoEspecifico() {
         if (perfilActual === 'GERENCIA') return;
-        let cod = document.getElementById('adminSelectPozoBorrar').value;
-        if (!cod) { alert("Seleccione un sondaje."); return; }
-        if (confirm(`¿Eliminar permanentemente el sondaje ${cod}?`)) {
+        const cod = document.getElementById('adminSelectPozoBorrar').value;
+        if (!cod || !pozosData[cod]) { alert("Seleccione un sondaje válido."); return; }
+        if (confirm(`¿Está seguro que desea ELIMINAR PERMANENTEMENTE el sondaje ${cod} y todos sus turnos/tramos? Esta acción no se puede deshacer.`)) {
             delete pozosData[cod];
-            if (pozoActivoId === cod) {
-                pozoActivoId = '';
-                localStorage.removeItem('jireth_pozo_activo');
-            }
-            Object.keys(turnosData).forEach(tk => {
-                if (turnosData[tk].pozo === cod) delete turnosData[tk];
-            });
+            Object.keys(turnosData).forEach(tk => { if (turnosData[tk].pozo === cod) delete turnosData[tk]; });
+            if (pozoActivoId === cod) { pozoActivoId = ''; localStorage.removeItem('jireth_pozo_activo'); }
+            if (turnoActivoObj && turnoActivoObj.pozo === cod) { turnoActivoObj = null; localStorage.removeItem('jireth_turno_activo'); }
+
             persistirLocalYEncolar();
-            registrarLogAuditoria("SONDAJE ELIMINADO", `Pozo ${cod} borrado permanentemente.`);
+            registrarLogAuditoria("ELIMINACIÓN SONDAJE", `Pozo ${cod} borrado permanentemente`);
             poblarSelectAdminBorrar();
             refrescarSelectoresOperativos();
             refrescarSelectorModuloUno();
             poblarSelectTopografia();
             poblarSelectCierre();
             renderizarSalaSituacional();
-            showToast("Sondaje Eliminado", `Sondaje ${cod} eliminado.`);
+            showToast("Sondaje Eliminado", `Sondaje ${cod} eliminado de la base de datos.`);
         }
-    }
-
-    function exportarBackupJSON() {
-        let backup = { pozos: pozosData, turnos: turnosData, perforadores: perforadoresData, logs: auditLogs };
-        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backup, null, 2));
-        let dl = document.createElement('a');
-        dl.setAttribute("href", dataStr);
-        dl.setAttribute("download", "Jireth_GeoCore_Backup_" + new Date().toISOString().split('T')[0] + ".json");
-        dl.click();
-        registrarLogAuditoria("BACKUP EXPORTADO", "Se descargó copia JSON local.");
-        showToast("Backup Exportado", "Archivo JSON descargado.");
-    }
-
-    function importarBackupJSON(e) {
-        let file = e.target.files[0];
-        if (!file) return;
-        let reader = new FileReader();
-        reader.onload = function(evt) {
-            try {
-                let parsed = JSON.parse(evt.target.result);
-                if (parsed.pozos) { pozosData = parsed.pozos; localStorage.setItem('jireth_pozos', JSON.stringify(pozosData)); }
-                if (parsed.turnos) { turnosData = parsed.turnos; localStorage.setItem('jireth_turnos', JSON.stringify(turnosData)); }
-                if (parsed.perforadores) { perforadoresData = parsed.perforadores; localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData)); }
-                registrarLogAuditoria("BACKUP IMPORTADO", "Se restauraron datos desde JSON externo.");
-                showToast("Backup Restaurado", "Los datos han sido importados con éxito.");
-                setTimeout(() => location.reload(), 800);
-            } catch (err) { alert("Error al leer JSON."); }
-        };
-        reader.readAsText(file);
-    }
-
-    function copiarReportePortapapeles() {
-        let el = document.getElementById('printable-area');
-        if (!el) return;
-        let texto = el.innerText;
-        navigator.clipboard.writeText(texto).then(() => {
-            showToast("Resumen Copiado", "Texto listo en el portapapeles.");
-        });
     }
 
     function persistirLocalYEncolar() {
         localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
         localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
         localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-
-        if (!navigator.onLine) {
-            syncQueue.push({ timestamp: Date.now(), tipo: "SYNC_FULL" });
-            localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
-            actualizarBadgeSyncQueue();
-        } else {
-            sincronizarConSupabaseReal(true);
+        syncQueue.push({ timestamp: Date.now(), tipo: 'BATCH_SYNC', pozos: pozosData, turnos: turnosData, perforadores: perforadoresData });
+        if (syncQueue.length > 10) syncQueue.shift();
+        localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
+        actualizarBadgeSyncQueue();
+        if (navigator.onLine) {
+            initSupabaseSafe();
+            if (supabaseClient) sincronizarConSupabaseReal(true);
         }
+    }
+
+    function construirPayloadNube() {
+        // Sincronizamos el estado completo en cada pozo para compatibilidad total con esquema Supabase
+        const registros = Object.keys(pozosData).map(k => {
+            let turnosPozo = {};
+            Object.keys(turnosData).forEach(tk => {
+                if (turnosData[tk].pozo === k) turnosPozo[tk] = turnosData[tk];
+            });
+            return {
+                codigo: k,
+                empresa: pozosData[k].empresa,
+                estado: pozosData[k].estado,
+                datos_json: {
+                    ...pozosData[k],
+                    _turnos_vinculados: turnosPozo,
+                    _perforadores_nomina: perforadoresData,
+                    _updated_at: new Date().toISOString()
+                }
+            };
+        });
+
+        // Registro maestro global para garantizar respaldo de turnos y perforadores aunque no haya pozos aún
+        registros.push({
+            codigo: '__JIRETH_MASTER_META__',
+            empresa: 'SISTEMA',
+            estado: 'META',
+            datos_json: {
+                turnos: turnosData,
+                perforadores: perforadoresData,
+                updated_at: new Date().toISOString()
+            }
+        });
+
+        return registros;
     }
 
     async function sincronizarConSupabaseReal(silencioso = false) {
         initSupabaseSafe();
-        if (!supabaseClient || !navigator.onLine) {
-            if (!silencioso) showToast("Modo Offline", "Cambios guardados en dispositivo.");
-            return;
+        if (!supabaseClient) {
+            if (!silencioso) showToast("Sin conexión Supabase", "Verifique internet para sincronizar.", true);
+            return false;
         }
         try {
-            const payload = { id: 'jireth_master_db', data: { pozos: pozosData, turnos: turnosData, perforadores: perforadoresData }, updated_at: new Date().toISOString() };
-            const { error } = await supabaseClient.from('geocore_sync').upsert(payload, { onConflict: 'id' });
-            if (!error) {
-                syncQueue = [];
-                localStorage.setItem('jireth_sync_queue', '[]');
-                actualizarBadgeSyncQueue();
-                if (!silencioso) showToast("Sincronizado", "Datos respaldados en la nube.");
+            const payload = construirPayloadNube();
+            const { error } = await supabaseClient.from('sondajes_geocore').upsert(payload, { onConflict: 'codigo' });
+
+            if (error) {
+                console.error("Supabase Upsert Error:", error);
+                if (!silencioso) showToast("Error Supabase", error.message || "Revisa permisos RLS en Supabase.", true);
+                return false;
             }
-        } catch (err) { console.warn("Sync warning:", err); }
+
+            syncQueue = [];
+            localStorage.setItem('jireth_sync_queue', '[]');
+            actualizarBadgeSyncQueue();
+            marcarModoOnlineVisual();
+            if (!silencioso) showToast("Sincronizado con Nube", "Base de datos subida a Supabase.");
+            return true;
+        } catch (err) {
+            console.error("Sync Exception:", err);
+            if (!silencioso) showToast("Error de Red", "No se pudo conectar con Supabase.", true);
+            return false;
+        }
+    }
+
+    async function forzarSubidaASupabase() {
+        if (!navigator.onLine) {
+            alert("No tienes conexión a internet. Conéctate e intenta nuevamente.");
+            return;
+        }
+        initSupabaseSafe();
+        if (!supabaseClient) {
+            alert("El cliente de Supabase aún no está listo. Intenta en 2 segundos.");
+            return;
+        }
+        showToast("Subiendo a Supabase...", "Enviando pozos, turnos y perforadores a la nube...");
+        const ok = await sincronizarConSupabaseReal(false);
+        if (ok) {
+            registrarLogAuditoria("SUBIDA FORZADA SUPABASE", `Se subieron ${Object.keys(pozosData).length} pozos y ${Object.keys(turnosData).length} turnos a Supabase.`);
+        }
     }
 
     async function sincronizarDesdeSupabaseCloud(mostrarAlerta = false) {
         initSupabaseSafe();
-        if (!supabaseClient || !navigator.onLine) return;
+        if (!supabaseClient) {
+            if (mostrarAlerta) showToast("Sin conexión", "Cliente Supabase no disponible.", true);
+            return false;
+        }
         try {
-            const { data, error } = await supabaseClient.from('geocore_sync').select('data').eq('id', 'jireth_master_db').single();
-            if (!error && data && data.data) {
-                if (data.data.pozos && Object.keys(data.data.pozos).length > 0) {
-                    pozosData = data.data.pozos;
-                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
-                }
-                if (data.data.turnos && Object.keys(data.data.turnos).length > 0) {
-                    turnosData = data.data.turnos;
-                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
-                }
-                if (data.data.perforadores && data.data.perforadores.length > 0) {
-                    perforadoresData = data.data.perforadores;
-                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-                }
-                refrescarSelectoresOperativos();
-                refrescarSelectorModuloUno();
-                poblarSelectTopografia();
-                renderizarSalaSituacional();
-                if (mostrarAlerta) showToast("Nube Actualizada", "Datos descargados de Supabase.");
+            const { data, error } = await supabaseClient.from('sondajes_geocore').select('*');
+            if (error) {
+                console.error("Supabase Select Error:", error);
+                if (mostrarAlerta) showToast("Error Descarga", error.message || "Error leyendo Supabase.", true);
+                return false;
             }
-        } catch (err) { console.warn("Download sync warning:", err); }
+
+            if (data && data.length > 0) {
+                let huboCambios = false;
+                data.forEach(row => {
+                    if (row.codigo === '__JIRETH_MASTER_META__' && row.datos_json) {
+                        if (row.datos_json.turnos && typeof row.datos_json.turnos === 'object') {
+                            turnosData = { ...turnosData, ...row.datos_json.turnos };
+                            huboCambios = true;
+                        }
+                        if (Array.isArray(row.datos_json.perforadores) && row.datos_json.perforadores.length > 0) {
+                            const setPerf = new Set([...perforadoresData, ...row.datos_json.perforadores]);
+                            perforadoresData = Array.from(setPerf);
+                            huboCambios = true;
+                        }
+                    } else if (row.codigo && row.datos_json) {
+                        const datosLimpios = { ...row.datos_json };
+                        if (datosLimpios._turnos_vinculados) {
+                            turnosData = { ...turnosData, ...datosLimpios._turnos_vinculados };
+                            delete datosLimpios._turnos_vinculados;
+                        }
+                        if (Array.isArray(datosLimpios._perforadores_nomina)) {
+                            const setPerf = new Set([...perforadoresData, ...datosLimpios._perforadores_nomina]);
+                            perforadoresData = Array.from(setPerf);
+                            delete datosLimpios._perforadores_nomina;
+                        }
+                        delete datosLimpios._updated_at;
+                        pozosData[row.codigo] = datosLimpios;
+                        huboCambios = true;
+                    }
+                });
+
+                if (huboCambios) {
+                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
+                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
+                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
+                    migrarRecalcularPagosEstandar();
+                    poblarSelectPerforadoresTurno();
+                    renderizarTablaPerforadores();
+                    refrescarSelectoresOperativos();
+                    refrescarSelectorModuloUno();
+                    poblarSelectTopografia();
+                    poblarSelectCierre();
+                    poblarSelectRepositorioTodos();
+                    poblarSelectRetomarTurno();
+                    if (pozoActivoId && pozosData[pozoActivoId]) cargarDatosPozoEnFormularios(pozoActivoId);
+                    renderizarSalaSituacional();
+                    marcarModoOnlineVisual();
+                    if (mostrarAlerta) showToast("Nube Actualizada", "Datos descargados de Supabase exitosamente.");
+                }
+            } else if (mostrarAlerta) {
+                showToast("Nube Vacía", "No hay registros guardados aún en Supabase.");
+            }
+            return true;
+        } catch (err) {
+            console.error("Cloud Pull Error:", err);
+            if (mostrarAlerta) showToast("Error de Red", "No se pudo consultar Supabase.", true);
+            return false;
+        }
+    }
+
+    async function sincronizarBidireccionalSupabase(mostrarAlerta = true) {
+        if (!navigator.onLine) {
+            if (mostrarAlerta) showToast("Modo Offline", "Conéctate a internet para sincronizar.", true);
+            return;
+        }
+        initSupabaseSafe();
+        if (!supabaseClient) {
+            if (mostrarAlerta) showToast("Conectando...", "Intenta nuevamente en un segundo.");
+            return;
+        }
+        if (Object.keys(pozosData).length > 0 || Object.keys(turnosData).length > 0 || syncQueue.length > 0) {
+            await sincronizarConSupabaseReal(true);
+        }
+        await sincronizarDesdeSupabaseCloud(mostrarAlerta);
+    }
+
+    function exportarBackupJSON() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ pozos: pozosData, turnos: turnosData, perforadores: perforadoresData }, null, 2));
+        const downloadAnchorNode = document.createElement('a');
+        downloadAnchorNode.setAttribute("href", dataStr);
+        downloadAnchorNode.setAttribute("download", "Jireth_GeoCore_Backup_" + new Date().toISOString().split('T')[0] + ".json");
+        document.body.appendChild(downloadAnchorNode);
+        downloadAnchorNode.click();
+        downloadAnchorNode.remove();
+        registrarLogAuditoria("BACKUP EXPORTADO", "Se descargó copia de seguridad JSON.");
+    }
+
+    function importarBackupJSON(event) {
+        if (perfilActual === 'GERENCIA') return;
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+            try {
+                let imported = JSON.parse(e.target.result);
+                if (imported.pozos) {
+                    pozosData = imported.pozos;
+                    turnosData = imported.turnos || {};
+                    if (imported.perforadores) perforadoresData = imported.perforadores;
+                    migrarRecalcularPagosEstandar();
+
+                    // Guardar localmente y encolar
+                    persistirLocalYEncolar();
+                    registrarLogAuditoria("BACKUP IMPORTADO", "Base de datos restaurada desde archivo JSON.");
+
+                    // Refrescar toda la UI
+                    poblarSelectPerforadoresTurno();
+                    renderizarTablaPerforadores();
+                    refrescarSelectoresOperativos();
+                    refrescarSelectorModuloUno();
+                    poblarSelectTopografia();
+                    poblarSelectCierre();
+                    poblarSelectRepositorioTodos();
+                    poblarSelectRetomarTurno();
+                    renderizarSalaSituacional();
+
+                    // Subida inmediata a Supabase para propagar al móvil
+                    initSupabaseSafe();
+                    if (navigator.onLine && supabaseClient) {
+                        showToast("Sincronizando Nube...", "Subiendo archivo JSON importado a Supabase...");
+                        const subidoOk = await sincronizarConSupabaseReal(false);
+                        if (subidoOk) {
+                            showToast("JSON en la Nube", "Datos importados y subidos a Supabase. Abre la app en tu móvil y pulsa Sync Nube.");
+                        }
+                    } else {
+                        showToast("Importado Localmente", "Sin internet ahora; se subirá a Supabase al reconectar.");
+                    }
+                }
+            } catch (err) { alert("Error al importar archivo JSON: " + err.message); }
+            event.target.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    function copiarReportePortapapeles() {
+        const codigo = document.getElementById('repCodigoHeader').innerText;
+        const titulo = document.getElementById('repTituloPrincipalDSR').innerText;
+        const met = document.getElementById('repMetrajeTotal').innerText;
+        const rec = document.getElementById('repRecPromedio').innerText;
+        const pag = document.getElementById('repMetrosPagoTotal').innerText;
+        const texto = `*COMPLEJO JIRETH C.A. - ${titulo}*
+*Sondaje:* ${codigo}
+*Prof. Perforada:* ${met}
+*Recuperación:* ${rec}
+*Metros a Pagar:* ${pag}`;
+        navigator.clipboard.writeText(texto).then(() => showToast("Copiado al Portapapeles", "Resumen listo para WhatsApp / Correo."));
     }
 </script>
 </body>
