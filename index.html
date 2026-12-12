@@ -75,7 +75,7 @@
             height: 74px;
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
-            box-shadow: -4px 16px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
             display: flex;
             align-items: center;
             justify-content: space-around;
@@ -153,7 +153,7 @@
         }
 
         .logo-svg-screen { display: flex; align-items: center; gap: 10px; background: #f0f9ff; padding: 6px 14px; border-radius: 9999px; border: 1px solid #bae6fd; }
-        .logo-img-print { height: 48px; width: auto; max-width: 170px; object-fit: contain; display: none; }
+        .logo-img-print { height: 42px; width: auto; max-width: 170px; object-fit: contain; display: none; }
 
         #toastFeedback {
             position: fixed; bottom: 84px; right: 16px; left: 16px; max-width: 400px; margin-left: auto; z-index: 100;
@@ -170,27 +170,34 @@
         @media print {
             @page {
                 size: letter portrait;
-                margin: 22mm 10mm 15mm 10mm;
+                margin: 21mm 10mm 14mm 10mm;
                 @bottom-right {
                     content: "Página " counter(page) " de " counter(pages);
-                    font-size: 8pt;
+                    font-size: 8.5pt;
                     font-family: sans-serif;
                     color: #0f172a;
-                    font-weight: bold;
+                    font-weight: 900;
                 }
             }
-            body {
+            html, body {
                 background: #ffffff !important;
                 color: #000000 !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 width: 100% !important;
+                font-size: 12px !important;
             }
             .no-print, header, nav, .bottom-nav-fixed, .drawer-overlay, #toastFeedback, select, input, button, .input-field, #boxSelectoresRepoPadre, #boxOpcionesInformesBar {
                 display: none !important;
             }
             #mod_sala, #mod1, #mod2, #mod_turnologging, #mod_perforadores, #mod4, #mod_estadisticas, #mod6 {
                 display: none !important;
+            }
+            #appPrincipal {
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
             }
             #mod5 {
                 display: block !important;
@@ -209,6 +216,7 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 background: #ffffff !important;
+                font-size: 12px !important;
             }
             .dsr-header-print-fixed {
                 display: flex !important;
@@ -217,11 +225,11 @@
                 left: 0 !important;
                 right: 0 !important;
                 height: 16mm !important;
-                border-bottom: 2px solid #0f172a !important;
+                border-bottom: 2.5px solid #0f172a !important;
                 background: #ffffff !important;
                 justify-content: space-between !important;
                 align-items: center !important;
-                padding: 0 2mm 2mm 2mm !important;
+                padding: 0 2mm 1.5mm 2mm !important;
                 margin: 0 !important;
                 z-index: 99999 !important;
             }
@@ -232,22 +240,28 @@
                 table-layout: fixed !important;
                 border-collapse: collapse !important;
                 page-break-inside: auto;
-                margin-top: 4px !important;
+                margin-top: 6px !important;
+                border: 2px solid #0f172a !important;
             }
             thead { display: table-header-group !important; }
             tr { page-break-inside: avoid !important; break-inside: avoid !important; }
             th {
                 background-color: #0f172a !important;
                 color: #ffffff !important;
-                border: 1px solid #334155 !important;
-                padding: 4px 4px !important;
-                font-size: 7.5pt !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                border: 1.5px solid #0f172a !important;
+                padding: 5px 4px !important;
+                font-size: 10px !important;
+                font-weight: 900 !important;
                 word-wrap: break-word !important;
             }
             td {
-                border: 1px solid #cbd5e1 !important;
-                padding: 4px 4px !important;
-                font-size: 7.5pt !important;
+                border: 1.5px solid #334155 !important;
+                padding: 5px 4px !important;
+                font-size: 11px !important;
+                font-weight: 700 !important;
+                color: #0f172a !important;
                 word-wrap: break-word !important;
             }
             .avoid-break {
@@ -1064,126 +1078,127 @@
                 </div>
             </div>
 
-            <div id="printable-area" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-5 text-sm text-slate-900 shadow-sm relative overflow-hidden">
+            <div id="printable-area" class="bg-white p-6 sm:p-8 rounded-2xl border-2 border-slate-300 space-y-5 text-xs text-slate-900 shadow-sm relative overflow-hidden">
+                <!-- MEMBRETE FIJO DE IMPRESIÓN EN BORDE SUPERIOR ABSOLUTO -->
                 <div class="dsr-header-print-fixed">
                     <div class="flex items-center gap-3">
                         <img src="1792941546023.jpg" class="logo-img-print" alt="Logo Jireth">
                         <div>
                             <h3 class="text-xs font-black text-slate-900 uppercase tracking-tight" id="repTituloPrincipalDSRPrint">REPORTE OFICIAL DSR</h3>
-                            <p class="text-[8px] text-slate-600 font-extrabold uppercase">COMPLEJO JIRETH C.A. — COORDINACIÓN DE GEOLOGÍA</p>
+                            <p class="text-[9px] text-slate-700 font-black uppercase">COMPLEJO JIRETH C.A. — COORDINACIÓN DE GEOLOGÍA</p>
                         </div>
                     </div>
                     <div class="text-right">
-                        <p class="text-[10px] font-mono-code text-slate-900 font-black" id="repCodigoHeaderPrint">S0000-ET</p>
-                        <p class="text-[8px] text-slate-600 font-bold" id="repFechaEmisionPrint">Fecha: --/--/----</p>
+                        <p class="text-xs font-mono-code text-slate-950 font-black" id="repCodigoHeaderPrint">S0000-ET</p>
+                        <p class="text-[9px] text-slate-700 font-extrabold" id="repFechaEmisionPrint">Fecha: --/--/----</p>
                     </div>
                 </div>
 
                 <div class="space-y-5">
                     <div class="border-b-2 border-slate-900 pb-3.5 flex justify-between items-center flex-wrap gap-3 px-1 pt-0 no-print">
                         <div class="flex items-center gap-3">
-                            <img src="1792941546023.jpg" alt="Logo Jireth" class="h-11 w-auto object-contain rounded-lg border border-slate-200">
+                            <img src="1792941546023.jpg" alt="Logo Jireth" class="h-12 w-auto object-contain rounded-lg border border-slate-300">
                             <div>
-                                <h3 class="text-base font-black text-slate-900 uppercase tracking-tight" id="repTituloPrincipalDSR">REPORTE DE TURNO</h3>
-                                <p class="text-[10px] text-slate-600 font-extrabold uppercase">COMPLEJO JIRETH C.A. — COORDINACIÓN DE GEOLOGÍA</p>
+                                <h3 class="text-base font-black text-slate-950 uppercase tracking-tight" id="repTituloPrincipalDSR">REPORTE DE TURNO</h3>
+                                <p class="text-[11px] text-slate-700 font-black uppercase">COMPLEJO JIRETH C.A. — COORDINACIÓN DE GEOLOGÍA</p>
                             </div>
                         </div>
                         <div class="text-right">
-                            <p class="text-sm font-mono-code text-slate-900 font-black" id="repCodigoHeader">S0000-ET</p>
-                            <p class="text-xs text-slate-600 font-bold" id="repFechaEmision">Fecha: --/--/---- | Turno: --</p>
+                            <p class="text-sm font-mono-code text-slate-950 font-black" id="repCodigoHeader">S0000-ET</p>
+                            <p class="text-xs text-slate-700 font-extrabold" id="repFechaEmision">Fecha: --/--/---- | Turno: --</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 avoid-break">
-                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                            <p class="text-[10px] text-slate-500 uppercase font-black">PROF. PERFORADA</p>
-                            <p class="text-sm font-black text-slate-900 font-mono-code mt-1" id="repMetrajeTotal">0.00 m</p>
-                            <p class="text-[10px] text-slate-500 font-bold mt-0.5" id="repTargetSub">Target: 0.00 m</p>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300">
+                            <p class="text-[11px] text-slate-700 uppercase font-black">PROF. PERFORADA</p>
+                            <p class="text-base font-black text-slate-950 font-mono-code mt-1" id="repMetrajeTotal">0.00 m</p>
+                            <p class="text-[11px] text-slate-700 font-extrabold mt-0.5" id="repTargetSub">Target: 0.00 m</p>
                         </div>
-                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                            <p class="text-[10px] text-slate-500 uppercase font-black">RECUPERACIÓN</p>
-                            <p class="text-sm font-black text-slate-900 font-mono-code mt-1" id="repRecPromedio">0.0%</p>
-                            <p class="text-[10px] text-slate-500 font-bold mt-0.5">Muestra en Testigo</p>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300">
+                            <p class="text-[11px] text-slate-700 uppercase font-black">RECUPERACIÓN</p>
+                            <p class="text-base font-black text-slate-950 font-mono-code mt-1" id="repRecPromedio">0.0%</p>
+                            <p class="text-[11px] text-slate-700 font-extrabold mt-0.5">Muestra en Testigo</p>
                         </div>
-                        <div class="bg-slate-100 p-3.5 rounded-xl border border-slate-200">
-                            <p class="text-[10px] text-slate-700 uppercase font-black">METROS A PAGAR</p>
-                            <p class="text-sm font-black text-slate-950 font-mono-code mt-1" id="repMetrosPagoTotal">0.00 m</p>
-                            <p class="text-[10px] text-slate-700 font-bold mt-0.5">Según Estándar</p>
+                        <div class="bg-slate-100 p-3.5 rounded-xl border-2 border-slate-400">
+                            <p class="text-[11px] text-slate-900 uppercase font-black">METROS A PAGAR</p>
+                            <p class="text-base font-black text-slate-950 font-mono-code mt-1" id="repMetrosPagoTotal">0.00 m</p>
+                            <p class="text-[11px] text-slate-800 font-extrabold mt-0.5">Según Estándar</p>
                         </div>
-                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                            <p class="text-[10px] text-slate-500 uppercase font-black">PROGRESO POZO</p>
-                            <p class="text-sm font-black text-slate-900 font-mono-code mt-1" id="repAvanceGen">0.0%</p>
-                            <p class="text-[10px] text-slate-500 font-bold mt-0.5">Acumulado Turno</p>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300">
+                            <p class="text-[11px] text-slate-700 uppercase font-black">PROGRESO POZO</p>
+                            <p class="text-base font-black text-slate-950 font-mono-code mt-1" id="repAvanceGen">0.0%</p>
+                            <p class="text-[11px] text-slate-700 font-extrabold mt-0.5">Acumulado Turno</p>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs avoid-break">
+                    <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs avoid-break">
                         <div class="space-y-1.5">
-                            <p class="text-slate-900 font-black uppercase text-xs tracking-wider border-b border-slate-200 pb-1">DATOS DE PERFORACIÓN Y UBICACIÓN</p>
-                            <div><b>Zona / Proyecto:</b> <span id="repProyecto" class="text-slate-800 font-bold">--</span></div>
-                            <div><b>Empresa Perforadora:</b> <span id="repEmpresa" class="text-slate-800 font-bold">--</span></div>
-                            <div><b>Máquina:</b> <span id="repMaquina" class="text-slate-800 font-semibold">--</span></div>
-                            <div><b>Coordenada Este:</b> <span id="repEste" class="font-mono-code text-slate-800">--</span></div>
-                            <div><b>Coordenada Norte:</b> <span id="repNorte" class="font-mono-code text-slate-800">--</span></div>
-                            <div><b>Cota Z (m):</b> <span id="repCota" class="font-mono-code text-slate-800">--</span></div>
+                            <p class="text-slate-950 font-black uppercase text-xs tracking-wider border-b-2 border-slate-300 pb-1">DATOS DE PERFORACIÓN Y UBICACIÓN</p>
+                            <div><b class="font-black">Zona / Proyecto:</b> <span id="repProyecto" class="text-slate-900 font-extrabold">--</span></div>
+                            <div><b class="font-black">Empresa Perforadora:</b> <span id="repEmpresa" class="text-slate-900 font-extrabold">--</span></div>
+                            <div><b class="font-black">Máquina:</b> <span id="repMaquina" class="text-slate-900 font-bold">--</span></div>
+                            <div><b class="font-black">Coordenada Este:</b> <span id="repEste" class="font-mono-code text-slate-900 font-bold">--</span></div>
+                            <div><b class="font-black">Coordenada Norte:</b> <span id="repNorte" class="font-mono-code text-slate-900 font-bold">--</span></div>
+                            <div><b class="font-black">Cota Z (m):</b> <span id="repCota" class="font-mono-code text-slate-900 font-bold">--</span></div>
                         </div>
                         <div class="space-y-1.5">
-                            <p class="text-slate-900 font-black uppercase text-xs tracking-wider border-b border-slate-200 pb-1">SUPERVISIÓN Y DIÁMETROS</p>
-                            <div><b>Inclinación (Dip) / Azimut:</b> <span id="repDipAzimut" class="font-mono-code text-slate-800">--</span></div>
-                            <div><b>Operador Perforador:</b> <span id="repPerforadorTurno" class="text-slate-800 font-bold">--</span></div>
-                            <div><b>Geólogo Responsable:</b> <span id="repGeologoTurno" class="text-slate-800 font-bold">--</span></div>
-                            <div><b>Metros HQ / NQ:</b> <span id="repMetrosHQRep" class="font-mono-code text-slate-800 font-bold">0.00m</span> / <span id="repMetrosNQRep" class="font-mono-code text-slate-700 font-bold">0.00m</span></div>
-                            <div><b>Estado Sondaje:</b> <span id="repEstadoPozo" class="font-bold text-slate-900">--</span></div>
+                            <p class="text-slate-950 font-black uppercase text-xs tracking-wider border-b-2 border-slate-300 pb-1">SUPERVISIÓN Y DIÁMETROS</p>
+                            <div><b class="font-black">Inclinación (Dip) / Azimut:</b> <span id="repDipAzimut" class="font-mono-code text-slate-900 font-bold">--</span></div>
+                            <div><b class="font-black">Operador Perforador:</b> <span id="repPerforadorTurno" class="text-slate-900 font-extrabold">--</span></div>
+                            <div><b class="font-black">Geólogo Responsable:</b> <span id="repGeologoTurno" class="text-slate-900 font-extrabold">--</span></div>
+                            <div><b class="font-black">Metros HQ / NQ:</b> <span id="repMetrosHQRep" class="font-mono-code text-slate-900 font-black">0.00m</span> / <span id="repMetrosNQRep" class="font-mono-code text-slate-800 font-black">0.00m</span></div>
+                            <div><b class="font-black">Estado Sondaje:</b> <span id="repEstadoPozo" class="font-black text-slate-950">--</span></div>
                         </div>
                     </div>
 
                     <!-- BLOQUE DE LAS 4 GRÁFICAS ANALÍTICAS INTEGRADAS EN EL REPORTE DSR -->
                     <div id="repBoxGraficasDSR" class="grid grid-cols-1 sm:grid-cols-2 gap-4 avoid-break">
-                        <div id="repBoxGraficaRendimiento" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                            <p class="text-[11px] font-black text-slate-900 uppercase tracking-wider">Curva Analítica de Rendimiento (Turnos):</p>
-                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-200">
+                        <div id="repBoxGraficaRendimiento" class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300 space-y-1.5">
+                            <p class="text-[11px] font-black text-slate-950 uppercase tracking-wider">Curva Analítica de Rendimiento (Turnos):</p>
+                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-300">
                                 <canvas id="chartRepRendimiento"></canvas>
                             </div>
                         </div>
 
-                        <div id="repBoxGraficaCalidad" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                            <p class="text-[11px] font-black text-slate-900 uppercase tracking-wider">Calidad del Testigo por Meteorización:</p>
-                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-200">
+                        <div id="repBoxGraficaCalidad" class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300 space-y-1.5">
+                            <p class="text-[11px] font-black text-slate-950 uppercase tracking-wider">Calidad del Testigo por Meteorización:</p>
+                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-300">
                                 <canvas id="chartRepCalidad"></canvas>
                             </div>
                         </div>
 
-                        <div id="repBoxGraficaProgresoTarget" class="hidden bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                            <p class="text-[11px] font-black text-slate-900 uppercase tracking-wider">Progreso Actual vs Target (Pozo Activo):</p>
-                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-200">
+                        <div id="repBoxGraficaProgresoTarget" class="hidden bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300 space-y-1.5">
+                            <p class="text-[11px] font-black text-slate-950 uppercase tracking-wider">Progreso Actual vs Target (Pozo Activo):</p>
+                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-300">
                                 <canvas id="chartRepProgresoTarget"></canvas>
                             </div>
                         </div>
 
-                        <div id="repBoxGraficaFisicoPagable" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
-                            <p class="text-[11px] font-black text-slate-900 uppercase tracking-wider">Metros Físicos vs Metros Pagables:</p>
-                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-200">
+                        <div id="repBoxGraficaFisicoPagable" class="bg-slate-50 p-3.5 rounded-xl border-2 border-slate-300 space-y-1.5">
+                            <p class="text-[11px] font-black text-slate-950 uppercase tracking-wider">Metros Físicos vs Metros Pagables:</p>
+                            <div class="relative h-44 w-full flex justify-center items-center bg-white p-2 rounded-lg border border-slate-300">
                                 <canvas id="chartRepFisicoPagable"></canvas>
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 avoid-break">
-                        <p class="text-xs font-black text-slate-900 uppercase tracking-wider" id="repTituloPerfil2D">Perfil Topográfico 2D & Log Litológico (HD Vertical):</p>
-                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start bg-white p-3 rounded-xl border border-slate-200">
+                    <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 space-y-2 avoid-break">
+                        <p class="text-xs font-black text-slate-950 uppercase tracking-wider" id="repTituloPerfil2D">Perfil Topográfico 2D & Log Litológico (HD Vertical):</p>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start bg-white p-3 rounded-xl border border-slate-300">
                             <div class="md:col-span-3 flex justify-center overflow-x-auto">
-                                <canvas id="canvasReporte2D" width="680" height="440" class="max-w-full h-auto bg-white rounded"></canvas>
+                                <canvas id="canvasReporte2D" width="760" height="540" class="max-w-full h-auto bg-white rounded"></canvas>
                             </div>
-                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 text-[10px]">
-                                <p class="font-black text-slate-900 uppercase tracking-wider border-b border-slate-300 pb-1">Leyenda</p>
-                                <div class="space-y-1 pt-0.5">
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-yellow-200 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Suelo/Relleno (&ge;70%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Saprolita (&ge;70%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-600 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Saprock (&ge;70%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-orange-500 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Roca Oxidada (&ge;80%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-sky-400 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Roca Fracturada (&ge;70%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Roca Fresca (&ge;90%)</span></div>
-                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-300 inline-block border border-slate-400"></span><span class="font-bold text-slate-800">Zona de Veta (&ge;90%)</span></div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-300 space-y-1.5 text-[11px]">
+                                <p class="font-black text-slate-950 uppercase tracking-wider border-b-2 border-slate-300 pb-1">Leyenda</p>
+                                <div class="space-y-1.5 pt-0.5">
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-yellow-200 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Suelo/Relleno (&ge;70%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Saprolita (&ge;70%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-600 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Saprock (&ge;70%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-orange-500 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Roca Oxidada (&ge;80%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-sky-400 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Roca Fracturada (&ge;70%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Roca Fresca (&ge;90%)</span></div>
+                                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-amber-300 inline-block border border-slate-500"></span><span class="font-extrabold text-slate-900">Zona de Veta (&ge;90%)</span></div>
                                 </div>
                             </div>
                         </div>
@@ -1192,34 +1207,34 @@
 
                 <div class="space-y-5 pt-3">
                     <div>
-                        <h4 class="text-xs font-black text-slate-900 uppercase tracking-wider mb-2">REGISTRO TRAMO A TRAMO (AUDITORÍA DE PAGO)</h4>
-                        <div class="overflow-x-auto border border-slate-300 rounded-xl">
+                        <h4 class="text-xs font-black text-slate-950 uppercase tracking-wider mb-2">REGISTRO TRAMO A TRAMO (AUDITORÍA DE PAGO)</h4>
+                        <div class="overflow-x-auto border-2 border-slate-800 rounded-xl">
                             <table class="w-full text-left text-xs border-collapse">
-                                <thead class="bg-slate-900 text-white uppercase font-black border-b border-slate-400">
+                                <thead class="bg-slate-900 text-white uppercase font-black border-b-2 border-slate-800">
                                     <tr>
-                                        <th class="p-2 border-r border-slate-700" style="width: 7%;">Corr.</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 10%;">Desde</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 10%;">Hasta</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 10%;">Avance</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 8%;">Diám</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 10%;">Recup</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 9%;">% Rec</th>
-                                        <th class="p-2 border-r border-slate-700" style="width: 24%;">Litología</th>
-                                        <th class="p-2 text-slate-200 font-black" style="width: 12%;">Pago Est.</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 7%;">Corr.</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 10%;">Desde</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 10%;">Hasta</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 10%;">Avance</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 8%;">Diám</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 10%;">Recup</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 9%;">% Rec</th>
+                                        <th class="p-2 border-r border-slate-600 font-black" style="width: 24%;">Litología</th>
+                                        <th class="p-2 text-white font-black" style="width: 12%;">Pago Est.</th>
                                     </tr>
                                 </thead>
-                                <tbody id="repTablaBody" class="divide-y divide-slate-200 font-mono-code text-slate-900"></tbody>
+                                <tbody id="repTablaBody" class="divide-y divide-slate-300 font-mono-code text-slate-950 font-bold"></tbody>
                             </table>
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5 avoid-break">
-                        <p class="text-xs font-black text-slate-900 uppercase tracking-wider">Observación y Operaciones Principales:</p>
-                        <p class="text-slate-800 text-xs uppercase font-semibold leading-relaxed" id="repObservacionesTexto">SIN NOVEDADES REGISTRADAS.</p>
-                        <p class="text-slate-600 text-xs mt-1 font-bold" id="repMotivoCierreBox"></p>
+                    <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 space-y-1.5 avoid-break">
+                        <p class="text-xs font-black text-slate-950 uppercase tracking-wider">Observación y Operaciones Principales:</p>
+                        <p class="text-slate-900 text-xs uppercase font-bold leading-relaxed" id="repObservacionesTexto">SIN NOVEDADES REGISTRADAS.</p>
+                        <p class="text-slate-800 text-xs mt-1 font-extrabold" id="repMotivoCierreBox"></p>
                     </div>
 
-                    <div class="pt-5 border-t-2 border-slate-200 text-xs text-slate-800 avoid-break" id="contenedorFirmasDSR"></div>
+                    <div class="pt-5 border-t-2 border-slate-300 text-xs text-slate-900 avoid-break" id="contenedorFirmasDSR"></div>
                 </div>
             </div>
         </div>
@@ -1456,9 +1471,7 @@
         poblarSelectRetomarTurno();
         renderizarSalaSituacional();
 
-        // Sincronización inteligente al arrancar
         if (navigator.onLine) {
-            // Si el script defer de Supabase aún está cargando, reintentar tras breve pausa
             if (!supabaseClient) {
                 setTimeout(() => {
                     initSupabaseSafe();
@@ -1474,11 +1487,9 @@
 
     async function ejecutarSyncInicial() {
         if (!supabaseClient) return;
-        // Si hay cambios locales pendientes en cola, subirlos primero para no perderlos
         if (syncQueue.length > 0) {
             await sincronizarConSupabaseReal(true);
         }
-        // Descargar estado más reciente de Supabase (ideal para sincronizar móvil <-> PC)
         await sincronizarDesdeSupabaseCloud(false);
     }
 
@@ -2019,7 +2030,7 @@
                     <p class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Perfil 2D & Log Litológico en Vivo (${p.codigo}):</p>
                     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
                         <div class="lg:col-span-3 flex justify-center overflow-x-auto bg-slate-50 p-3 rounded-xl border border-slate-200">
-                            <canvas id="canvasSalaPozo_${p.codigo}" width="900" height="720" class="max-w-full h-auto bg-white rounded-lg"></canvas>
+                            <canvas id="canvasSalaPozo_${p.codigo}" width="920" height="840" class="max-w-full h-auto bg-white rounded-lg"></canvas>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
                             <p class="font-extrabold text-sky-700 uppercase tracking-wider border-b border-slate-200 pb-1.5">Convención</p>
@@ -2929,41 +2940,44 @@
         let tramosFuente = listaTramos !== null ? listaTramos : (p.avances || []);
         let tramosAgrupados = agruparTramosContinuosLitologia(tramosFuente);
 
-        // Escala vertical optimizada para maximizar contraste visual en tramos cortos o profundos
+        // Escala vertical maximizada para alta resolución visual en tramos cortos o profundos
+        let minProfundidadTramos = tramosAgrupados.length > 0 ? tramosAgrupados[0].desde : 0;
         let maxProfundidadTramos = tramosAgrupados.length > 0 ? tramosAgrupados[tramosAgrupados.length - 1].hasta : 0;
         let targetPozo = parseFloat(p.target) || 100.0;
+
+        // Aprovechar el 88% de la altura total del canvas para que los tramos sean amplios y nítidos
         let targetRef = maxProfundidadTramos > 0
-            ? Math.max(maxProfundidadTramos * 1.15, Math.min(targetPozo, maxProfundidadTramos * 1.6))
+            ? Math.max(maxProfundidadTramos * 1.06, Math.min(targetPozo, maxProfundidadTramos * 1.25))
             : Math.max(targetPozo, 10.0);
 
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
 
         let startX = w / 2;
-        let startY = 48;
-        let maxDrawHeight = h - 75;
+        let startY = 44;
+        let maxDrawHeight = h - 64;
         let sinDip = Math.max(Math.sin(dipRad), 0.35);
         let scale = maxDrawHeight / (targetRef * sinDip);
 
         // Superficie topográfica
-        ctx.strokeStyle = '#94a3b8';
+        ctx.strokeStyle = '#64748b';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(30, startY);
-        ctx.lineTo(w - 30, startY);
+        ctx.moveTo(24, startY);
+        ctx.lineTo(w - 24, startY);
         ctx.stroke();
 
         ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 12px monospace';
+        ctx.font = '900 13px monospace';
         ctx.textAlign = 'center';
         ctx.fillText('SUPERFICIE (Z=' + (p.cota || '0.00m') + ') | DIP: -' + dipVal + '° | AZ: ' + (p.azimut || '0') + '°', w / 2, startY - 14);
 
-        let endX = startX + Math.cos(dipRad) * targetRef * scale * 0.35;
+        let endX = startX + Math.cos(dipRad) * targetRef * scale * 0.32;
         let endY = startY + Math.sin(dipRad) * targetRef * scale;
 
         // Guía del sondaje proyectado
         ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 28;
+        ctx.lineWidth = 34;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(startX, startY);
@@ -2977,7 +2991,7 @@
 
         let ultYIzquierda = -999;
         let ultYDerecha = -999;
-        const minSpaceY = 18;
+        const minSpaceY = 20;
 
         if (tramosAgrupados && tramosAgrupados.length > 0) {
             tramosAgrupados.forEach((av) => {
@@ -2985,12 +2999,12 @@
                 let hTramo = av.hasta;
                 let diam = av.diametro;
 
-                let segStartX = startX + Math.cos(dipRad) * d * scale * 0.35;
+                let segStartX = startX + Math.cos(dipRad) * d * scale * 0.32;
                 let segStartY = startY + Math.sin(dipRad) * d * scale;
-                let segEndX = startX + Math.cos(dipRad) * hTramo * scale * 0.35;
+                let segEndX = startX + Math.cos(dipRad) * hTramo * scale * 0.32;
                 let segEndY = startY + Math.sin(dipRad) * hTramo * scale;
 
-                let anchoTestigo = diam === 'HQ' ? 26 : 18;
+                let anchoTestigo = diam === 'HQ' ? 32 : 22;
                 ctx.strokeStyle = colorMap[av.meteorizacion] || '#94a3b8';
                 ctx.lineWidth = anchoTestigo;
                 ctx.lineCap = 'butt';
@@ -2999,46 +3013,50 @@
                 ctx.lineTo(segEndX, segEndY);
                 ctx.stroke();
 
-                // Borde de contraste del testigo
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 1;
+                // Borde de alto contraste del testigo
+                ctx.strokeStyle = '#1e293b';
+                ctx.lineWidth = 1.5;
                 ctx.beginPath();
                 ctx.moveTo(segStartX - anchoTestigo/2, segStartY);
                 ctx.lineTo(segEndX - anchoTestigo/2, segEndY);
                 ctx.moveTo(segStartX + anchoTestigo/2, segStartY);
                 ctx.lineTo(segEndX + anchoTestigo/2, segEndY);
+                // Línea divisoria horizontal en el límite inferior del tramo
+                ctx.moveTo(segEndX - anchoTestigo/2 - 4, segEndY);
+                ctx.lineTo(segEndX + anchoTestigo/2 + 4, segEndY);
                 ctx.stroke();
 
-                let targetYIzq = segEndY;
+                let midY = (segStartY + segEndY) / 2;
+                let targetYIzq = Math.max(segEndY, midY);
                 if (targetYIzq - ultYIzquierda < minSpaceY) targetYIzq = ultYIzquierda + minSpaceY;
                 ultYIzquierda = targetYIzq;
 
-                ctx.fillStyle = '#0284c7';
-                ctx.font = 'bold 11px monospace';
+                ctx.fillStyle = '#0369a1';
+                ctx.font = '900 12px monospace';
                 ctx.textAlign = 'right';
-                ctx.fillText(`${d.toFixed(1)}m-${hTramo.toFixed(1)}m [Rec:${av.porcentajeRecuperacion}%]`, segEndX - (anchoTestigo / 2 + 10), targetYIzq + 3);
+                ctx.fillText(`${d.toFixed(1)}m-${hTramo.toFixed(1)}m [Rec:${av.porcentajeRecuperacion}%]`, segEndX - (anchoTestigo / 2 + 12), targetYIzq + 4);
 
-                let targetYDerecha = segEndY;
+                let targetYDerecha = Math.max(segEndY, midY);
                 if (targetYDerecha - ultYDerecha < minSpaceY) targetYDerecha = ultYDerecha + minSpaceY;
                 ultYDerecha = targetYDerecha;
 
                 ctx.fillStyle = '#0f172a';
-                ctx.font = 'bold 11px sans-serif';
+                ctx.font = '900 12px sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(`${av.meteorizacion} (${av.diametro})`, segEndX + (anchoTestigo / 2 + 10), targetYDerecha + 3);
+                ctx.fillText(`${av.meteorizacion} (${av.diametro})`, segEndX + (anchoTestigo / 2 + 12), targetYDerecha + 4);
             });
         }
 
         // Collar del pozo
-        ctx.fillStyle = '#ef4444';
+        ctx.fillStyle = '#dc2626';
         ctx.beginPath();
-        ctx.arc(startX, startY, 6, 0, Math.PI * 2);
+        ctx.arc(startX, startY, 7, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = '#0284c7';
-        ctx.font = 'bold 14px sans-serif';
+        ctx.font = '900 15px sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(p.codigo, w - 20, 22);
+        ctx.fillText(p.codigo, w - 18, 22);
     }
 
     function cargarResumenCierrePozo() {
@@ -3339,8 +3357,8 @@
             if (t.diametro === 'HQ') totalHQMet += met; else totalNQMet += met;
 
             let tr = document.createElement('tr');
-            tr.className = "border-b border-slate-200 hover:bg-slate-50";
-            tr.innerHTML = `<td class="p-2 border-r border-slate-200 font-bold">#${idx + 1}</td><td class="p-2 border-r border-slate-200">${t.desde}</td><td class="p-2 border-r border-slate-200">${t.hasta}</td><td class="p-2 border-r border-slate-200 font-bold">${met.toFixed(2)}</td><td class="p-2 border-r border-slate-200 font-bold text-slate-800">${t.diametro}</td><td class="p-2 border-r border-slate-200">${t.recuperado}</td><td class="p-2 border-r border-slate-200 font-bold ${parseFloat(t.porcentaje) < 70 ? 'text-amber-800' : 'text-slate-900'}">${t.porcentaje}%</td><td class="p-2 border-r border-slate-200">${t.meteorizacion}</td><td class="p-2 font-black text-slate-950 bg-slate-100">${pagoTramo.toFixed(2)} m</td>`;
+            tr.className = "border-b border-slate-300 hover:bg-slate-50";
+            tr.innerHTML = `<td class="p-2 border-r border-slate-300 font-black">#${idx + 1}</td><td class="p-2 border-r border-slate-300">${t.desde}</td><td class="p-2 border-r border-slate-300">${t.hasta}</td><td class="p-2 border-r border-slate-300 font-black">${met.toFixed(2)}</td><td class="p-2 border-r border-slate-300 font-black text-slate-900">${t.diametro}</td><td class="p-2 border-r border-slate-300">${t.recuperado}</td><td class="p-2 border-r border-slate-300 font-black ${parseFloat(t.porcentaje) < 70 ? 'text-amber-800' : 'text-slate-950'}">${t.porcentaje}%</td><td class="p-2 border-r border-slate-300 font-bold">${t.meteorizacion}</td><td class="p-2 font-black text-slate-950 bg-slate-100">${pagoTramo.toFixed(2)} m</td>`;
             tbody.appendChild(tr);
         });
 
@@ -3481,11 +3499,11 @@
 
         const contenedorFirmas = document.getElementById('contenedorFirmasDSR');
         if (modo === 'TURNO') {
-            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex justify-between items-center flex-wrap gap-3 text-slate-800"><div><b>Perforador:</b> <span class="font-bold text-slate-900">${operadorTurnoTexto}</span></div><div><b>Supervisor Geología:</b> <span class="font-bold text-slate-900">${geologoTurnoTexto}</span></div></div>`;
+            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 flex justify-between items-center flex-wrap gap-3 text-slate-900"><div><b class="font-black">Perforador:</b> <span class="font-extrabold text-slate-950">${operadorTurnoTexto}</span></div><div><b class="font-black">Supervisor Geología:</b> <span class="font-extrabold text-slate-950">${geologoTurnoTexto}</span></div></div>`;
         } else if (modo === 'ACUMULADO') {
-            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center text-slate-700 font-semibold text-xs">Registro Consolidado y Acumulado del Proyecto — Complejo Jireth C.A.</div>`;
+            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 text-center text-slate-900 font-extrabold text-xs">Registro Consolidado y Acumulado del Proyecto — Complejo Jireth C.A.</div>`;
         } else {
-            contenedorFirmas.innerHTML = `<div class="grid grid-cols-2 gap-8 text-center pt-8"><div><p class="font-bold uppercase text-slate-900 mb-12">Supervisor Perforación</p><p>_____________________________________</p></div><div><p class="font-bold uppercase text-slate-900 mb-12">Supervisor Geología</p><p>_____________________________________</p></div></div>`;
+            contenedorFirmas.innerHTML = `<div class="grid grid-cols-2 gap-8 text-center pt-8"><div><p class="font-black uppercase text-slate-950 mb-12">Supervisor Perforación</p><p class="font-black">_____________________________________</p></div><div><p class="font-black uppercase text-slate-950 mb-12">Supervisor Geología</p><p class="font-black">_____________________________________</p></div></div>`;
         }
     }
 
@@ -3639,7 +3657,7 @@
 
                     if (fAv && fAv.length >= 7) {
                         let mesKey = fAv.substring(0, 7);
-                        if (metrosPorMesRango[mesKey] !== undefined) {
+                        if (metrosPorMesRango.hasOwnProperty(mesKey)) {
                             metrosPorMesRango[mesKey] += (parseFloat(av.hasta) - parseFloat(av.desde));
                         }
                     }
@@ -3647,21 +3665,17 @@
             }
         });
 
-        let empresasConDatos = Object.keys(empresaMetrosMap).filter(emp => empresaMetrosMap[emp] > 0);
-        let metrosEmpresasActivas = empresasConDatos.map(emp => empresaMetrosMap[emp]);
+        let turnosFiltrados = Object.values(turnosData).filter(t => {
+            let cumpleEmp = empFiltro === 'TODAS' || (pozosData[t.pozo] && pozosData[t.pozo].empresa === empFiltro);
+            let cumpleMes = mesFiltro === 'TODOS' || (t.fecha && t.fecha.startsWith(mesFiltro));
+            return cumpleEmp && cumpleMes;
+        });
 
-        let empresasPagosActivas = Object.keys(empresaPagosMap).filter(emp => empresaPagosMap[emp].fisico > 0);
-        let fisicoPagosActivos = empresasPagosActivas.map(emp => empresaPagosMap[emp].fisico);
-        let pagablePagosActivos = empresasPagosActivas.map(emp => empresaPagosMap[emp].pagable);
+        let velTurno = turnosFiltrados.length > 0 ? (totalMetrosFisicos / turnosFiltrados.length) : 0;
+        let recGlobalPct = totalMetrosFisicos > 0 ? ((totalRecuperadoM / totalMetrosFisicos) * 100) : 0;
 
-        const datosRendimientoTurnos = agruparRendimientoPorTurnos(todosAvancesFiltrados);
-        let cantidadTurnosUnicos = datosRendimientoTurnos.valores.length;
-
-        let velProm = cantidadTurnosUnicos > 0 ? (totalMetrosFisicos / cantidadTurnosUnicos) : 0;
-        let recGralPct = totalMetrosFisicos > 0 ? ((totalRecuperadoM / totalMetrosFisicos) * 100) : 0;
-
-        document.getElementById('kpiEstVelocidad').innerText = velProm.toFixed(2) + " m/turno";
-        document.getElementById('kpiEstRecuperacion').innerText = recGralPct.toFixed(1) + "%";
+        document.getElementById('kpiEstVelocidad').innerText = velTurno.toFixed(2) + " m/turno";
+        document.getElementById('kpiEstRecuperacion').innerText = recGlobalPct.toFixed(1) + "%";
         document.getElementById('kpiEstMetrosPago').innerText = totalMetrosPagables.toFixed(2) + " m";
         document.getElementById('kpiEstTotalPozos').innerText = pozosKeys.length;
 
@@ -3669,20 +3683,21 @@
 
         if (menuVista === 'KPI_GENERAL') {
             if (chartKpiRend) chartKpiRend.destroy();
+            const datosRend = agruparRendimientoPorTurnos(todosAvancesFiltrados);
             const ctxRend = document.getElementById('chartKPI_Rendimiento').getContext('2d');
             chartKpiRend = new Chart(ctxRend, {
                 type: 'line',
                 data: {
-                    labels: datosRendimientoTurnos.labelsVacios.length > 0 ? datosRendimientoTurnos.labelsVacios : [''],
+                    labels: datosRend.labelsVacios.length > 0 ? datosRend.labelsVacios : [''],
                     datasets: [{
-                        label: 'Metros Perforados',
-                        data: datosRendimientoTurnos.valores.length > 0 ? datosRendimientoTurnos.valores : [0],
+                        label: 'Metros / Turno',
+                        data: datosRend.valores.length > 0 ? datosRend.valores : [0],
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.12)',
                         fill: true,
                         tension: 0.3,
-                        pointRadius: 6,
-                        pointHoverRadius: 9,
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
                         pointBackgroundColor: '#0284c7',
                         borderWidth: 2.5
                     }]
@@ -3691,77 +3706,60 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     onClick: (event, elements) => {
-                        if (elements && elements.length > 0) {
-                            const idx = elements[0].index;
-                            const d = datosRendimientoTurnos.detalles[idx];
+                        if (elements.length > 0 && datosRend.detalles.length > 0) {
+                            const index = elements[0].index;
+                            const d = datosRend.detalles[index];
                             if (d) {
-                                let recPct = d.metros > 0 ? ((d.recuperado / d.metros) * 100).toFixed(1) : '0.0';
-                                abrirModalDetalleGrafica(
-                                    `Detalle Turno #${d.numero}`,
-                                    `
-                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                        <p><b>Fecha:</b> <span class="font-mono-code text-slate-900">${d.fecha}</span></p>
-                                        <p><b>Jornada:</b> <span class="font-bold text-sky-700">${d.jornada}</span></p>
-                                        <p><b>Perforador:</b> <span class="font-bold text-slate-900">${d.perforador}</span></p>
-                                        <p><b>Geólogo Supervisor:</b> <span class="font-bold text-slate-900">${d.geologo}</span></p>
-                                        <hr class="border-slate-200 my-1">
-                                        <p><b>Metros Perforados:</b> <span class="font-mono-code font-black text-sky-700 text-sm">${d.metros.toFixed(2)} m</span></p>
-                                        <p><b>Recuperación del Turno:</b> <span class="font-mono-code font-bold text-emerald-700">${recPct}% (${d.recuperado.toFixed(2)} m)</span></p>
+                                let recPctTurno = d.metros > 0 ? ((d.recuperado / d.metros) * 100).toFixed(1) : '0.0';
+                                abrirModalDetalleGrafica(`Turno #${d.numero} — Rendimiento`, `
+                                    <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 space-y-1.5">
+                                        <p><b>Fecha y Jornada:</b> ${d.fecha} (${d.jornada})</p>
+                                        <p><b>Perforador:</b> ${d.perforador}</p>
+                                        <p><b>Supervisor Geólogo:</b> ${d.geologo}</p>
+                                        <p><b>Avance Perforado:</b> <span class="text-sky-700 font-black font-mono-code">${d.metros.toFixed(2)} m</span></p>
+                                        <p><b>Recuperación Turno:</b> <span class="text-emerald-700 font-black font-mono-code">${recPctTurno}%</span></p>
                                     </div>
-                                    `
-                                );
+                                `);
                             }
                         }
                     },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                title: (items) => {
-                                    const idx = items[0].dataIndex;
-                                    const d = datosRendimientoTurnos.detalles[idx];
-                                    return d ? `${d.fecha} (${d.jornada})` : 'Turno';
-                                },
-                                label: (item) => `Metros: ${item.formattedValue} m (Clic para ver más)`
-                            }
-                        }
-                    },
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
                     scales: {
                         x: {
-                            title: { display: true, text: 'Turnos', font: { weight: 'bold', size: 12 }, color: '#0f172a' },
+                            title: { display: true, text: 'Turnos', font: { weight: 'bold', size: 12 }, color: '#334155' },
                             grid: { display: false }
                         },
                         y: {
                             beginAtZero: true,
-                            title: { display: true, text: 'Metros (m)', font: { weight: 'bold', size: 11 } }
+                            title: { display: true, text: 'Metros (m)', font: { weight: 'bold', size: 11 }, color: '#334155' }
                         }
                     }
                 }
             });
 
             if (chartKpiCal) chartKpiCal.destroy();
-            const datosCalidad = calcularCalidadPorMeteorizacion(todosAvancesFiltrados);
+            const datosCal = calcularCalidadPorMeteorizacion(todosAvancesFiltrados);
             const ctxCal = document.getElementById('chartKPI_Calidad').getContext('2d');
             chartKpiCal = new Chart(ctxCal, {
                 type: 'line',
                 data: {
-                    labels: datosCalidad.labels.length > 0 ? datosCalidad.labels : ['Sin Datos'],
+                    labels: datosCal.labels.length > 0 ? datosCal.labels : ['Sin Datos'],
                     datasets: [
                         {
-                            label: '% Recuperación Real',
-                            data: datosCalidad.reales.length > 0 ? datosCalidad.reales : [0],
+                            label: '% Recup. Real',
+                            data: datosCal.reales.length > 0 ? datosCal.reales : [0],
                             borderColor: '#10b981',
                             backgroundColor: 'rgba(16, 185, 129, 0.12)',
                             fill: true,
                             tension: 0.25,
-                            pointRadius: 6,
-                            pointHoverRadius: 9,
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
                             pointBackgroundColor: '#10b981',
                             borderWidth: 2.5
                         },
                         {
-                            label: '% Estándar Mínimo',
-                            data: datosCalidad.estandares.length > 0 ? datosCalidad.estandares : [0],
+                            label: '% Mín. Estándar',
+                            data: datosCal.estandares.length > 0 ? datosCal.estandares : [0],
                             borderColor: '#f59e0b',
                             borderDash: [5, 5],
                             fill: false,
@@ -3776,41 +3774,31 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     onClick: (event, elements) => {
-                        if (elements && elements.length > 0) {
-                            const idx = elements[0].index;
-                            const d = datosCalidad.detalles[idx];
+                        if (elements.length > 0 && datosCal.detalles.length > 0) {
+                            const index = elements[0].index;
+                            const d = datosCal.detalles[index];
                             if (d) {
-                                const cumple = parseFloat(d.pctReal) >= d.umbral;
-                                abrirModalDetalleGrafica(
-                                    `Calidad: ${d.categoria}`,
-                                    `
-                                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-                                        <p><b>Unidad Litológica:</b> <span class="font-bold text-slate-900">${d.categoria}</span></p>
-                                        <p><b>Metros Evaluados:</b> <span class="font-mono-code font-bold text-slate-800">${d.metros} m</span></p>
-                                        <p><b>Testigo Recuperado:</b> <span class="font-mono-code font-bold text-slate-800">${d.rec} m</span></p>
-                                        <hr class="border-slate-200 my-1">
-                                        <p><b>% Recuperación Real:</b> <span class="font-mono-code font-black ${cumple ? 'text-emerald-600' : 'text-rose-600'} text-sm">${d.pctReal}%</span></p>
-                                        <p><b>Umbral Exigido:</b> <span class="font-mono-code font-bold text-amber-700">${d.umbral}%</span></p>
-                                        <p><b>Evaluación:</b> <span class="font-bold ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${cumple ? 'CUMPLE ESTÁNDAR DE PAGO' : 'POR DEBAJO DEL UMBRAL'}</span></p>
+                                let cumple = parseFloat(d.pctReal) >= d.umbral;
+                                abrirModalDetalleGrafica(`Litología: ${d.categoria}`, `
+                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+                                        <p><b>Metros Perforados:</b> <span class="font-mono-code font-bold">${d.metros} m</span></p>
+                                        <p><b>Metros Recuperados:</b> <span class="font-mono-code font-bold">${d.rec} m</span></p>
+                                        <p><b>Recuperación Real:</b> <span class="font-mono-code font-black ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${d.pctReal}%</span></p>
+                                        <p><b>Estándar Contractual:</b> <span class="font-mono-code font-bold">&ge; ${d.umbral}%</span></p>
+                                        <p class="pt-1 text-[11px] font-extrabold ${cumple ? 'text-emerald-700' : 'text-amber-700'}">
+                                            ${cumple ? '✓ Cumple parámetro estándar (Pago al 100%)' : '⚠ Por debajo del parámetro (Pago por testigo recuperado)'}
+                                        </p>
                                     </div>
-                                    `
-                                );
+                                `);
                             }
                         }
                     },
-                    plugins: {
-                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { weight: 'bold', size: 11 } } },
-                        tooltip: {
-                            callbacks: {
-                                afterLabel: () => '(Clic para inspeccionar detalles)'
-                            }
-                        }
-                    },
+                    plugins: { legend: { position: 'top' }, tooltip: { enabled: false } },
                     scales: {
                         y: {
                             min: 0,
                             max: 100,
-                            title: { display: true, text: '% Recuperación', font: { weight: 'bold', size: 11 } }
+                            title: { display: true, text: 'Porcentaje (%)', font: { weight: 'bold', size: 11 }, color: '#334155' }
                         }
                     }
                 }
@@ -3818,120 +3806,117 @@
             return;
         }
 
-        if (chartEstadisticaInst) chartEstadisticaInst.destroy();
         const ctxDin = document.getElementById('chartEstadisticaDinamica').getContext('2d');
-        const tituloEl = document.getElementById('tituloGraficaActiva');
-        const subtituloEl = document.getElementById('subtituloGraficaActiva');
+        if (chartEstadisticaInst) chartEstadisticaInst.destroy();
+
+        let tituloG = "", subtituloG = mesFiltro === 'TODOS' ? "Acumulado Histórico" : `Mes: ${mesFiltro}`;
 
         if (menuVista === 'METROS_EMPRESA') {
-            tituloEl.innerText = "2. Metros Perforados por Empresas";
-            subtituloEl.innerText = "Empresas con Actividad";
+            tituloG = "Metros Perforados por Empresas";
+            let empLabels = Object.keys(empresaMetrosMap);
+            let empValores = empLabels.map(e => empresaMetrosMap[e]);
+
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empresasConDatos.length > 0 ? empresasConDatos : ['Sin Datos'],
+                    labels: empLabels.length > 0 ? empLabels : ['Sin Datos'],
                     datasets: [{
                         label: 'Metros Perforados (m)',
-                        data: metrosEmpresasActivas.length > 0 ? metrosEmpresasActivas : [0],
+                        data: empValores.length > 0 ? empValores : [0],
                         backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#6366f1', '#ec4899'],
-                        borderRadius: 10
+                        borderRadius: 8
                     }]
                 },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
-        }
-        else if (menuVista === 'PROGRESO_ACTIVO') {
-            tituloEl.innerText = "3. Progreso de Metros Actuales vs Target & % Avance";
-            subtituloEl.innerText = "Pozos en Operación";
-            chartEstadisticaInst = new Chart(ctxDin, {
-                type: 'bar',
-                data: {
-                    labels: pozosActivosProgresoLabels.length > 0 ? pozosActivosProgresoLabels : ['Sin Pozos Activos'],
-                    datasets: [
-                        { label: 'Metraje Perforado (m)', data: pozosActivosActuales.length > 0 ? pozosActivosActuales : [0], backgroundColor: '#10b981', borderRadius: 8 },
-                        { label: 'Target Proyectado (m)', data: pozosActivosTargets.length > 0 ? pozosActivosTargets : [0], backgroundColor: '#cbd5e1', borderRadius: 8 }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        tooltip: {
-                            callbacks: {
-                                afterBody: function(context) {
-                                    let idx = context[0].dataIndex;
-                                    let act = pozosActivosActuales[idx] || 0;
-                                    let tgt = pozosActivosTargets[idx] || 100;
-                                    let pctAv = tgt > 0 ? ((act / tgt) * 100).toFixed(1) : '0.0';
-                                    return `Porcentaje de Avance: ${pctAv}%`;
-                                }
-                            }
-                        }
-                    }
-                }
+        } else if (menuVista === 'PROGRESO_ACTIVO') {
+            tituloG = "Progreso de Metros Actuales vs Target (Pozos Activos)";
+            let labelsConPct = pozosActivosProgresoLabels.map((cod, i) => {
+                let pct = pozosActivosTargets[i] > 0 ? ((pozosActivosActuales[i] / pozosActivosTargets[i]) * 100).toFixed(1) : '0.0';
+                return `${cod} (${pct}%)`;
             });
-        }
-        else if (menuVista === 'FISICOS_VS_PAGABLES') {
-            tituloEl.innerText = "4. Metros Físicos vs Metros Pagables";
-            subtituloEl.innerText = "Auditoría Contractual";
+
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empresasPagosActivas.length > 0 ? empresasPagosActivas : ['Sin Registros'],
+                    labels: labelsConPct.length > 0 ? labelsConPct : ['Sin Pozos Activos'],
                     datasets: [
-                        { label: 'Metros Físicos Perforados (m)', data: fisicoPagosActivos.length > 0 ? fisicoPagosActivos : [0], backgroundColor: '#0284c7', borderRadius: 8 },
-                        { label: 'Metros Pagables Aprobados (m)', data: pagablePagosActivos.length > 0 ? pagablePagosActivos : [0], backgroundColor: '#f59e0b', borderRadius: 8 }
+                        { label: 'Metros Perforados (m)', data: pozosActivosActuales.length > 0 ? pozosActivosActuales : [0], backgroundColor: '#10b981', borderRadius: 6 },
+                        { label: 'Profundidad Target (m)', data: pozosActivosTargets.length > 0 ? pozosActivosTargets : [0], backgroundColor: '#cbd5e1', borderRadius: 6 }
                     ]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
             });
-        }
-        else if (menuVista === 'RENDIMIENTO_MES') {
-            tituloEl.innerText = "5. Rendimiento de Perforación por Mes";
-            subtituloEl.innerText = `Rango Dinámico (${mesesRangoDinamico.length} meses)`;
-            let labelsRangoBonito = mesesRangoDinamico.map(m => {
+        } else if (menuVista === 'FISICOS_VS_PAGABLES') {
+            tituloG = "Metros Físicos vs Metros Pagables (Auditoría Contractual)";
+            let empL = Object.keys(empresaPagosMap);
+            let fisV = empL.map(e => empresaPagosMap[e].fisico);
+            let pagV = empL.map(e => empresaPagosMap[e].pagable);
+
+            chartEstadisticaInst = new Chart(ctxDin, {
+                type: 'bar',
+                data: {
+                    labels: empL.length > 0 ? empL : ['Sin Datos'],
+                    datasets: [
+                        { label: 'Metros Físicos Perforados (m)', data: fisV.length > 0 ? fisV : [0], backgroundColor: '#0284c7', borderRadius: 6 },
+                        { label: 'Metros Aprobados a Pago (m)', data: pagV.length > 0 ? pagV : [0], backgroundColor: '#f59e0b', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        } else if (menuVista === 'RENDIMIENTO_MES') {
+            tituloG = "Rendimiento de Perforación por Mes (Rango Dinámico hasta Mes Actual)";
+            let labelsMesesFormateados = mesesRangoDinamico.map(m => {
                 let p = m.split('-');
                 return `${nombresMesesCorto[parseInt(p[1])]} ${p[0]}`;
             });
-            let valoresRango = mesesRangoDinamico.map(m => metrosPorMesRango[m] || 0);
+            let valoresMeses = mesesRangoDinamico.map(m => metrosPorMesRango[m]);
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'line',
                 data: {
-                    labels: labelsRangoBonito,
+                    labels: labelsMesesFormateados,
                     datasets: [{
-                        label: 'Metros Perforados Mensuales (m)',
-                        data: valoresRango,
+                        label: 'Metraje Perforado (m)',
+                        data: valoresMeses,
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.15)',
                         fill: true,
                         tension: 0.35,
+                        borderWidth: 3,
                         pointRadius: 5,
                         pointBackgroundColor: '#0284c7'
                     }]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
             });
-        }
-        else if (menuVista === 'RENDIMIENTO_OPERADOR') {
-            tituloEl.innerText = "6. Rendimiento por Operador Perforador";
-            subtituloEl.innerText = "Producción Individual";
-            let opsLabels = Object.keys(operadorMetrosMap);
-            let opsValores = opsLabels.map(op => operadorMetrosMap[op]);
+        } else if (menuVista === 'RENDIMIENTO_OPERADOR') {
+            tituloG = "Rendimiento por Operador Perforador";
+            let opLabels = Object.keys(operadorMetrosMap);
+            let opValores = opLabels.map(o => operadorMetrosMap[o]);
+
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: opsLabels.length > 0 ? opsLabels : ['Sin Operadores'],
+                    labels: opLabels.length > 0 ? opLabels : ['Sin Registros'],
                     datasets: [{
-                        label: 'Metros Perforados por Operador (m)',
-                        data: opsValores.length > 0 ? opsValores : [0],
-                        backgroundColor: '#10b981',
-                        borderRadius: 10
+                        label: 'Metros Perforados (m)',
+                        data: opValores.length > 0 ? opValores : [0],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 8
                     }]
                 },
-                options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
             });
         }
+
+        document.getElementById('tituloGraficaActiva').innerText = tituloG;
+        document.getElementById('subtituloGraficaActiva').innerText = subtituloG;
     }
 
     function poblarSelectAdminBorrar() {
@@ -3942,7 +3927,7 @@
             let p = pozosData[k];
             let opt = document.createElement('option');
             opt.value = k;
-            opt.text = `${k} [${p.empresa}] (${p.estado})`;
+            opt.text = k + " [" + p.empresa + "]";
             sel.appendChild(opt);
         });
     }
@@ -3950,22 +3935,18 @@
     function eliminarPozoEspecifico() {
         if (perfilActual === 'GERENCIA') return;
         const cod = document.getElementById('adminSelectPozoBorrar').value;
-        if (!cod || !pozosData[cod]) { alert("Seleccione un sondaje válido."); return; }
-        if (confirm(`¿Está seguro que desea ELIMINAR PERMANENTEMENTE el sondaje ${cod} y todos sus turnos/tramos? Esta acción no se puede deshacer.`)) {
+        if (!cod) { alert("Seleccione un sondaje."); return; }
+        if (confirm("¿Eliminar permanentemente " + cod + "?")) {
             delete pozosData[cod];
-            Object.keys(turnosData).forEach(tk => { if (turnosData[tk].pozo === cod) delete turnosData[tk]; });
             if (pozoActivoId === cod) { pozoActivoId = ''; localStorage.removeItem('jireth_pozo_activo'); }
-            if (turnoActivoObj && turnoActivoObj.pozo === cod) { turnoActivoObj = null; localStorage.removeItem('jireth_turno_activo'); }
-
             persistirLocalYEncolar();
-            registrarLogAuditoria("ELIMINACIÓN SONDAJE", `Pozo ${cod} borrado permanentemente`);
-            poblarSelectAdminBorrar();
+            registrarLogAuditoria("ELIMINACIÓN SONDAJE", `Pozo ${cod} borrado`);
             refrescarSelectoresOperativos();
             refrescarSelectorModuloUno();
             poblarSelectTopografia();
-            poblarSelectCierre();
+            poblarSelectAdminBorrar();
             renderizarSalaSituacional();
-            showToast("Sondaje Eliminado", `Sondaje ${cod} eliminado de la base de datos.`);
+            showToast("Sondaje Eliminado", cod + " eliminado.");
         }
     }
 
@@ -3973,239 +3954,150 @@
         localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
         localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
         localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-        syncQueue.push({ timestamp: Date.now(), tipo: 'BATCH_SYNC', pozos: pozosData, turnos: turnosData, perforadores: perforadoresData });
-        if (syncQueue.length > 10) syncQueue.shift();
+        syncQueue.push({ timestamp: Date.now(), tipo: 'BATCH_UPDATE', pozos: pozosData, turnos: turnosData, perforadores: perforadoresData });
         localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
         actualizarBadgeSyncQueue();
-        if (navigator.onLine) {
-            initSupabaseSafe();
-            if (supabaseClient) sincronizarConSupabaseReal(true);
-        }
+        if (navigator.onLine) sincronizarConSupabaseReal(false);
     }
 
-    function construirPayloadNube() {
-        // Sincronizamos el estado completo en cada pozo para compatibilidad total con esquema Supabase
-        const registros = Object.keys(pozosData).map(k => {
-            let turnosPozo = {};
-            Object.keys(turnosData).forEach(tk => {
-                if (turnosData[tk].pozo === k) turnosPozo[tk] = turnosData[tk];
-            });
-            return {
-                codigo: k,
-                empresa: pozosData[k].empresa,
-                estado: pozosData[k].estado,
-                datos_json: {
-                    ...pozosData[k],
-                    _turnos_vinculados: turnosPozo,
-                    _perforadores_nomina: perforadoresData,
-                    _updated_at: new Date().toISOString()
-                }
-            };
-        });
-
-        // Registro maestro global para garantizar respaldo de turnos y perforadores aunque no haya pozos aún
-        registros.push({
-            codigo: '__JIRETH_MASTER_META__',
-            empresa: 'SISTEMA',
-            estado: 'META',
-            datos_json: {
-                turnos: turnosData,
-                perforadores: perforadoresData,
-                updated_at: new Date().toISOString()
-            }
-        });
-
-        return registros;
-    }
-
-    async function sincronizarConSupabaseReal(silencioso = false) {
+    async function sincronizarBidireccionalSupabase(notificar = true) {
         initSupabaseSafe();
+        if (!navigator.onLine) {
+            if (notificar) showToast("Sin Conexión", "Trabajando en modo local offline.", true);
+            return;
+        }
         if (!supabaseClient) {
-            if (!silencioso) showToast("Sin conexión Supabase", "Verifique internet para sincronizar.", true);
-            return false;
+            if (notificar) showToast("Error de Conexión", "No se pudo inicializar el cliente Supabase.", true);
+            return;
         }
-        try {
-            const payload = construirPayloadNube();
-            const { error } = await supabaseClient.from('sondajes_geocore').upsert(payload, { onConflict: 'codigo' });
-
-            if (error) {
-                console.error("Supabase Upsert Error:", error);
-                if (!silencioso) showToast("Error Supabase", error.message || "Revisa permisos RLS en Supabase.", true);
-                return false;
-            }
-
-            syncQueue = [];
-            localStorage.setItem('jireth_sync_queue', '[]');
-            actualizarBadgeSyncQueue();
-            marcarModoOnlineVisual();
-            if (!silencioso) showToast("Sincronizado con Nube", "Base de datos subida a Supabase.");
-            return true;
-        } catch (err) {
-            console.error("Sync Exception:", err);
-            if (!silencioso) showToast("Error de Red", "No se pudo conectar con Supabase.", true);
-            return false;
+        if (syncQueue.length > 0) {
+            await sincronizarConSupabaseReal(false);
         }
+        await sincronizarDesdeSupabaseCloud(notificar);
     }
 
     async function forzarSubidaASupabase() {
-        if (!navigator.onLine) {
-            alert("No tienes conexión a internet. Conéctate e intenta nuevamente.");
-            return;
-        }
         initSupabaseSafe();
-        if (!supabaseClient) {
-            alert("El cliente de Supabase aún no está listo. Intenta en 2 segundos.");
-            return;
-        }
-        showToast("Subiendo a Supabase...", "Enviando pozos, turnos y perforadores a la nube...");
-        const ok = await sincronizarConSupabaseReal(false);
-        if (ok) {
-            registrarLogAuditoria("SUBIDA FORZADA SUPABASE", `Se subieron ${Object.keys(pozosData).length} pozos y ${Object.keys(turnosData).length} turnos a Supabase.`);
-        }
-    }
+        if (!navigator.onLine) { showToast("Sin Conexión", "Necesitas internet para subir datos a Supabase.", true); return; }
+        if (!supabaseClient) { showToast("Error", "Cliente Supabase no disponible.", true); return; }
 
-    async function sincronizarDesdeSupabaseCloud(mostrarAlerta = false) {
-        initSupabaseSafe();
-        if (!supabaseClient) {
-            if (mostrarAlerta) showToast("Sin conexión", "Cliente Supabase no disponible.", true);
-            return false;
-        }
         try {
-            const { data, error } = await supabaseClient.from('sondajes_geocore').select('*');
+            const payload = { id: 1, datos_pozos: pozosData, datos_turnos: turnosData, datos_perforadores: perforadoresData };
+            const { error } = await supabaseClient.from('jireth_estado').upsert([payload]);
             if (error) {
-                console.error("Supabase Select Error:", error);
-                if (mostrarAlerta) showToast("Error Descarga", error.message || "Error leyendo Supabase.", true);
-                return false;
+                console.error("Error subiendo a Supabase:", error);
+                showToast("Error al Subir", error.message || "Verifica tabla jireth_estado en Supabase.", true);
+            } else {
+                syncQueue = [];
+                localStorage.setItem('jireth_sync_queue', '[]');
+                actualizarBadgeSyncQueue();
+                registrarLogAuditoria("SUBIDA FORZADA SUPABASE", "Estado local subido correctamente a Supabase.");
+                showToast("Subida Exitosa", "Todos los datos locales se subieron a Supabase Cloud.");
             }
-
-            if (data && data.length > 0) {
-                let huboCambios = false;
-                data.forEach(row => {
-                    if (row.codigo === '__JIRETH_MASTER_META__' && row.datos_json) {
-                        if (row.datos_json.turnos && typeof row.datos_json.turnos === 'object') {
-                            turnosData = { ...turnosData, ...row.datos_json.turnos };
-                            huboCambios = true;
-                        }
-                        if (Array.isArray(row.datos_json.perforadores) && row.datos_json.perforadores.length > 0) {
-                            const setPerf = new Set([...perforadoresData, ...row.datos_json.perforadores]);
-                            perforadoresData = Array.from(setPerf);
-                            huboCambios = true;
-                        }
-                    } else if (row.codigo && row.datos_json) {
-                        const datosLimpios = { ...row.datos_json };
-                        if (datosLimpios._turnos_vinculados) {
-                            turnosData = { ...turnosData, ...datosLimpios._turnos_vinculados };
-                            delete datosLimpios._turnos_vinculados;
-                        }
-                        if (Array.isArray(datosLimpios._perforadores_nomina)) {
-                            const setPerf = new Set([...perforadoresData, ...datosLimpios._perforadores_nomina]);
-                            perforadoresData = Array.from(setPerf);
-                            delete datosLimpios._perforadores_nomina;
-                        }
-                        delete datosLimpios._updated_at;
-                        pozosData[row.codigo] = datosLimpios;
-                        huboCambios = true;
-                    }
-                });
-
-                if (huboCambios) {
-                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
-                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
-                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-                    migrarRecalcularPagosEstandar();
-                    poblarSelectPerforadoresTurno();
-                    renderizarTablaPerforadores();
-                    refrescarSelectoresOperativos();
-                    refrescarSelectorModuloUno();
-                    poblarSelectTopografia();
-                    poblarSelectCierre();
-                    poblarSelectRepositorioTodos();
-                    poblarSelectRetomarTurno();
-                    if (pozoActivoId && pozosData[pozoActivoId]) cargarDatosPozoEnFormularios(pozoActivoId);
-                    renderizarSalaSituacional();
-                    marcarModoOnlineVisual();
-                    if (mostrarAlerta) showToast("Nube Actualizada", "Datos descargados de Supabase exitosamente.");
-                }
-            } else if (mostrarAlerta) {
-                showToast("Nube Vacía", "No hay registros guardados aún en Supabase.");
-            }
-            return true;
         } catch (err) {
-            console.error("Cloud Pull Error:", err);
-            if (mostrarAlerta) showToast("Error de Red", "No se pudo consultar Supabase.", true);
-            return false;
+            console.error("Excepción subida Supabase:", err);
+            showToast("Error de Red", "Fallo al conectar con Supabase.", true);
         }
     }
 
-    async function sincronizarBidireccionalSupabase(mostrarAlerta = true) {
-        if (!navigator.onLine) {
-            if (mostrarAlerta) showToast("Modo Offline", "Conéctate a internet para sincronizar.", true);
-            return;
-        }
+    async function sincronizarConSupabaseReal(notificar = true) {
         initSupabaseSafe();
-        if (!supabaseClient) {
-            if (mostrarAlerta) showToast("Conectando...", "Intenta nuevamente en un segundo.");
-            return;
+        if (!supabaseClient || !navigator.onLine) return;
+        try {
+            const payload = { id: 1, datos_pozos: pozosData, datos_turnos: turnosData, datos_perforadores: perforadoresData };
+            const { error } = await supabaseClient.from('jireth_estado').upsert([payload]);
+            if (!error) {
+                syncQueue = [];
+                localStorage.setItem('jireth_sync_queue', '[]');
+                actualizarBadgeSyncQueue();
+                if (notificar) showToast("Nube Sincronizada", "Datos locales respaldados en Supabase.");
+            } else {
+                console.error("Sync Error:", error);
+                if (notificar) showToast("Error Sync", error.message || "Error al guardar en nube.", true);
+            }
+        } catch (e) { console.error("Sync Exception:", e); }
+    }
+
+    async function sincronizarDesdeSupabaseCloud(notificar = true) {
+        initSupabaseSafe();
+        if (!supabaseClient || !navigator.onLine) return;
+        try {
+            const { data, error } = await supabaseClient.from('jireth_estado').select('*').eq('id', 1).single();
+            if (error) {
+                console.error("Error descargando desde Supabase:", error);
+                if (notificar) showToast("Aviso Nube", error.message || "No se pudo leer el respaldo remoto.", true);
+                return;
+            }
+            if (data) {
+                if (data.datos_pozos) { pozosData = data.datos_pozos; localStorage.setItem('jireth_pozos', JSON.stringify(pozosData)); }
+                if (data.datos_turnos) { turnosData = data.datos_turnos; localStorage.setItem('jireth_turnos', JSON.stringify(turnosData)); }
+                if (data.datos_perforadores) { perforadoresData = data.datos_perforadores; localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData)); }
+
+                migrarRecalcularPagosEstandar();
+                poblarSelectPerforadoresTurno();
+                renderizarTablaPerforadores();
+                refrescarSelectoresOperativos();
+                refrescarSelectorModuloUno();
+                poblarSelectTopografia();
+                poblarSelectRetomarTurno();
+                renderizarSalaSituacional();
+
+                if (pozoActivoId && pozosData[pozoActivoId]) {
+                    cargarDatosPozoEnFormularios(pozoActivoId);
+                }
+
+                if (notificar) showToast("Nube Sincronizada", "Datos actualizados desde Supabase Cloud.");
+            }
+        } catch (e) {
+            console.error("Pull Exception:", e);
+            if (notificar) showToast("Error de Red", "No se pudo descargar desde Supabase.", true);
         }
-        if (Object.keys(pozosData).length > 0 || Object.keys(turnosData).length > 0 || syncQueue.length > 0) {
-            await sincronizarConSupabaseReal(true);
-        }
-        await sincronizarDesdeSupabaseCloud(mostrarAlerta);
     }
 
     function exportarBackupJSON() {
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ pozos: pozosData, turnos: turnosData, perforadores: perforadoresData }, null, 2));
-        const downloadAnchorNode = document.createElement('a');
-        downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", "Jireth_GeoCore_Backup_" + new Date().toISOString().split('T')[0] + ".json");
-        document.body.appendChild(downloadAnchorNode);
-        downloadAnchorNode.click();
-        downloadAnchorNode.remove();
-        registrarLogAuditoria("BACKUP EXPORTADO", "Se descargó copia de seguridad JSON.");
+        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ pozos: pozosData, turnos: turnosData, perforadores: perforadoresData }, null, 2));
+        let dl = document.createElement('a');
+        dl.setAttribute("href", dataStr);
+        dl.setAttribute("download", "JIRETH_GEOCORE_BACKUP_" + new Date().toISOString().split('T')[0] + ".json");
+        dl.click();
     }
 
-    function importarBackupJSON(event) {
-        if (perfilActual === 'GERENCIA') return;
-        const file = event.target.files[0];
+    async function importarBackupJSON(event) {
+        let file = event.target.files[0];
         if (!file) return;
-        const reader = new FileReader();
+        let reader = new FileReader();
         reader.onload = async function(e) {
             try {
-                let imported = JSON.parse(e.target.result);
-                if (imported.pozos) {
-                    pozosData = imported.pozos;
-                    turnosData = imported.turnos || {};
-                    if (imported.perforadores) perforadoresData = imported.perforadores;
-                    migrarRecalcularPagosEstandar();
+                let obj = JSON.parse(e.target.result);
+                if (obj.pozos) { pozosData = obj.pozos; localStorage.setItem('jireth_pozos', JSON.stringify(pozosData)); }
+                if (obj.turnos) { turnosData = obj.turnos; localStorage.setItem('jireth_turnos', JSON.stringify(turnosData)); }
+                if (obj.perforadores) { perforadoresData = obj.perforadores; localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData)); }
 
-                    // Guardar localmente y encolar
-                    persistirLocalYEncolar();
-                    registrarLogAuditoria("BACKUP IMPORTADO", "Base de datos restaurada desde archivo JSON.");
+                migrarRecalcularPagosEstandar();
+                poblarSelectPerforadoresTurno();
+                renderizarTablaPerforadores();
+                refrescarSelectoresOperativos();
+                refrescarSelectorModuloUno();
+                poblarSelectTopografia();
+                poblarSelectRetomarTurno();
+                renderizarSalaSituacional();
 
-                    // Refrescar toda la UI
-                    poblarSelectPerforadoresTurno();
-                    renderizarTablaPerforadores();
-                    refrescarSelectoresOperativos();
-                    refrescarSelectorModuloUno();
-                    poblarSelectTopografia();
-                    poblarSelectCierre();
-                    poblarSelectRepositorioTodos();
-                    poblarSelectRetomarTurno();
-                    renderizarSalaSituacional();
-
-                    // Subida inmediata a Supabase para propagar al móvil
-                    initSupabaseSafe();
-                    if (navigator.onLine && supabaseClient) {
-                        showToast("Sincronizando Nube...", "Subiendo archivo JSON importado a Supabase...");
-                        const subidoOk = await sincronizarConSupabaseReal(false);
-                        if (subidoOk) {
-                            showToast("JSON en la Nube", "Datos importados y subidos a Supabase. Abre la app en tu móvil y pulsa Sync Nube.");
-                        }
-                    } else {
-                        showToast("Importado Localmente", "Sin internet ahora; se subirá a Supabase al reconectar.");
-                    }
+                if (pozoActivoId && pozosData[pozoActivoId]) {
+                    cargarDatosPozoEnFormularios(pozoActivoId);
                 }
-            } catch (err) { alert("Error al importar archivo JSON: " + err.message); }
+
+                registrarLogAuditoria("IMPORTACIÓN JSON", "Backup importado localmente.");
+
+                if (navigator.onLine) {
+                    showToast("Subiendo a Nube...", "Sincronizando backup importado con Supabase...");
+                    await forzarSubidaASupabase();
+                } else {
+                    persistirLocalYEncolar();
+                    showToast("Backup Importado (Offline)", "Guardado localmente. Se subirá a Supabase al reconectar.");
+                }
+            } catch (err) {
+                alert("Error en archivo JSON: " + err.message);
+            }
             event.target.value = '';
         };
         reader.readAsText(file);
@@ -4213,16 +4105,13 @@
 
     function copiarReportePortapapeles() {
         const codigo = document.getElementById('repCodigoHeader').innerText;
-        const titulo = document.getElementById('repTituloPrincipalDSR').innerText;
-        const met = document.getElementById('repMetrajeTotal').innerText;
-        const rec = document.getElementById('repRecPromedio').innerText;
-        const pag = document.getElementById('repMetrosPagoTotal').innerText;
-        const texto = `*COMPLEJO JIRETH C.A. - ${titulo}*
-*Sondaje:* ${codigo}
-*Prof. Perforada:* ${met}
-*Recuperación:* ${rec}
-*Metros a Pagar:* ${pag}`;
-        navigator.clipboard.writeText(texto).then(() => showToast("Copiado al Portapapeles", "Resumen listo para WhatsApp / Correo."));
+        const metraje = document.getElementById('repMetrajeTotal').innerText;
+        const pago = document.getElementById('repMetrosPagoTotal').innerText;
+        const txt = `JIRETH GEOCORE - REPORTE DSR
+Sondaje: ${codigo}
+Perforado: ${metraje}
+A Pagar: ${pago}`;
+        navigator.clipboard.writeText(txt).then(() => showToast("Copiado", "Resumen copiado."));
     }
 </script>
 </body>
