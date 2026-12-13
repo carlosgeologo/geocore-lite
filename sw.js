@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jireth-geocore-v2026';
+const CACHE_NAME = 'jireth-geocore-v2026-sync2';
 const assetsToCache = [
   './index.html',
   './manifest.json',
