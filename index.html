@@ -1362,30 +1362,30 @@
             </div>
         </div>
 
-        <!-- VISTA ESPECIAL: EVALUACIÓN DE AVERÍAS & PARADAS -->
+        <!-- VISTA ESPECIAL: EVALUACIÓN DE NOVEDADES (CANTIDAD COMPARATIVA Y % MAYOR NOVEDAD) -->
         <div id="estContainer_AVERIAS_PARADAS" class="hidden space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div class="card-sub p-4 border-t-4 border-t-rose-500">
-                    <p class="text-xs text-rose-700 font-extrabold uppercase">Total Horas Detenidas</p>
-                    <p class="text-lg font-black text-slate-900 font-mono-code mt-1" id="kpiParadasHoras">0.00 h</p>
-                    <p class="text-xs text-slate-500 font-bold mt-0.5">Tiempo no productivo por falla/parada</p>
-                </div>
                 <div class="card-sub p-4 border-t-4 border-t-amber-500">
-                    <p class="text-xs text-amber-700 font-extrabold uppercase">Eventos / Novedades</p>
+                    <p class="text-xs text-amber-700 font-extrabold uppercase">Total Novedades</p>
                     <p class="text-lg font-black text-slate-900 font-mono-code mt-1" id="kpiParadasEventos">0</p>
-                    <p class="text-xs text-slate-500 font-bold mt-0.5">Detectados en turnos y observaciones</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">Eventos registrados en turnos y observaciones</p>
                 </div>
                 <div class="card-sub p-4 border-t-4 border-t-sky-500">
-                    <p class="text-xs text-sky-700 font-extrabold uppercase">Causa Principal</p>
+                    <p class="text-xs text-sky-700 font-extrabold uppercase">Mayor Novedad</p>
                     <p class="text-sm font-black text-slate-900 mt-1 truncate" id="kpiParadasTopCausa">SIN NOVEDADES</p>
-                    <p class="text-xs text-slate-500 font-bold mt-0.5">Mayor frecuencia / impacto</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5" id="kpiParadasTopCantidad">0 eventos</p>
+                </div>
+                <div class="card-sub p-4 border-t-4 border-t-indigo-500">
+                    <p class="text-xs text-indigo-700 font-extrabold uppercase">% Mayor Novedad</p>
+                    <p class="text-lg font-black text-indigo-700 font-mono-code mt-1" id="kpiParadasTopPorcentaje">0.0%</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">Participación sobre el total de novedades</p>
                 </div>
             </div>
 
             <div class="card-sub p-5 space-y-3">
-                <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center justify-between">
-                    <span>Pareto de Averías & Paradas de Perforación</span>
-                    <span class="text-xs text-rose-700 font-mono-code font-bold">Horas vs Frecuencia</span>
+                <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center justify-between flex-wrap gap-2">
+                    <span>Evaluación Comparativa de Novedades</span>
+                    <span class="text-xs text-sky-700 font-mono-code font-bold">Cantidad y % por Novedad</span>
                 </h3>
                 <div class="relative h-72 sm:h-80 w-full flex justify-center items-center bg-white p-4 rounded-2xl border border-slate-200">
                     <canvas id="chartParetoAverias"></canvas>
@@ -1396,11 +1396,24 @@
                 <table class="w-full text-left text-xs border-collapse">
                     <thead class="bg-slate-50 text-slate-700 uppercase font-extrabold tracking-wider border-b border-slate-200">
                         <tr>
+                            <th class="p-3">Novedad / Categoría</th>
+                            <th class="p-3">Cantidad</th>
+                            <th class="p-3">% del Total</th>
+                            <th class="p-3">Comparativa vs Mayor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaComparativaNovedadesBody" class="divide-y divide-slate-100 font-mono-code text-slate-800"></tbody>
+                </table>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl bg-white">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-slate-50 text-slate-700 uppercase font-extrabold tracking-wider border-b border-slate-200">
+                        <tr>
                             <th class="p-3">Fecha / Turno</th>
                             <th class="p-3">Pozo</th>
-                            <th class="p-3">Categoría (Smart Tag)</th>
-                            <th class="p-3">Horas</th>
-                            <th class="p-3">Detalle / Novedad</th>
+                            <th class="p-3">Novedad (Smart Tag)</th>
+                            <th class="p-3">Detalle / Observación</th>
                         </tr>
                     </thead>
                     <tbody id="tablaEvaluacionAveriasBody" class="divide-y divide-slate-100 font-mono-code text-slate-800"></tbody>
@@ -4286,14 +4299,42 @@
     }
 
     function renderizarVistaAveriasYParadas(evalObj) {
-        document.getElementById('kpiParadasHoras').innerText = evalObj.totalHoras.toFixed(2) + " h";
-        document.getElementById('kpiParadasEventos').innerText = evalObj.eventos.length;
-        document.getElementById('kpiParadasTopCausa').innerText = evalObj.categoriasOrdenadas.length > 0 ? evalObj.categoriasOrdenadas[0][0] : "SIN NOVEDADES";
+        let ordenadasPorCantidad = [...evalObj.categoriasOrdenadas].sort((a, b) => b[1].count - a[1].count);
+        let totalEventos = evalObj.eventos.length;
+        let topCat = ordenadasPorCantidad.length > 0 ? ordenadasPorCantidad[0][0] : "SIN NOVEDADES";
+        let topCant = ordenadasPorCantidad.length > 0 ? ordenadasPorCantidad[0][1].count : 0;
+        let topPct = totalEventos > 0 ? ((topCant / totalEventos) * 100).toFixed(1) : "0.0";
+
+        document.getElementById('kpiParadasEventos').innerText = totalEventos;
+        document.getElementById('kpiParadasTopCausa').innerText = topCat;
+        document.getElementById('kpiParadasTopCantidad').innerText = topCant + (topCant === 1 ? " evento" : " eventos");
+        document.getElementById('kpiParadasTopPorcentaje').innerText = topPct + "%";
+
+        const compBody = document.getElementById('tablaComparativaNovedadesBody');
+        compBody.innerHTML = '';
+        if (ordenadasPorCantidad.length === 0 || totalEventos === 0) {
+            compBody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400 font-bold">Sin novedades registradas para comparar.</td></tr>';
+        } else {
+            ordenadasPorCantidad.forEach(([cat, info]) => {
+                let cant = info.count;
+                let pctTotal = ((cant / totalEventos) * 100).toFixed(1);
+                let pctVsMayor = topCant > 0 ? ((cant / topCant) * 100).toFixed(1) : "0.0";
+                let trC = document.createElement('tr');
+                trC.className = "hover:bg-slate-50";
+                trC.innerHTML = `
+                    <td class="p-3 font-extrabold text-slate-900">${cat}</td>
+                    <td class="p-3 font-black text-sky-700">${cant}</td>
+                    <td class="p-3 font-black text-indigo-700">${pctTotal}%</td>
+                    <td class="p-3 font-bold text-slate-700">${pctVsMayor}% de la mayor (${cant} vs ${topCant})</td>
+                `;
+                compBody.appendChild(trC);
+            });
+        }
 
         const tbody = document.getElementById('tablaEvaluacionAveriasBody');
         tbody.innerHTML = '';
         if (evalObj.eventos.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 font-bold">No se registran averías ni paradas operativas en el filtro actual.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-slate-400 font-bold">No se registran novedades en el filtro actual.</td></tr>';
         } else {
             evalObj.eventos.forEach(ev => {
                 let tr = document.createElement('tr');
@@ -4302,7 +4343,6 @@
                     <td class="p-3 font-bold">${ev.fecha} (${ev.jornada})</td>
                     <td class="p-3 font-black text-sky-700">${ev.pozo}</td>
                     <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full font-extrabold text-[11px]">${ev.categoria}</span></td>
-                    <td class="p-3 font-black text-rose-700">${Number(ev.horas || 0).toFixed(2)} h</td>
                     <td class="p-3 font-sans font-semibold text-slate-700">${ev.descripcion}</td>
                 `;
                 tbody.appendChild(tr);
@@ -4313,28 +4353,28 @@
         const ctxPar = document.getElementById('chartParetoAverias').getContext('2d');
         if (chartParetoAveriasInst) { chartParetoAveriasInst.destroy(); chartParetoAveriasInst = null; }
 
-        let labels = evalObj.categoriasOrdenadas.map(c => c[0]);
-        let horasArr = evalObj.categoriasOrdenadas.map(c => parseFloat(c[1].horas.toFixed(2)));
-        let freqArr = evalObj.categoriasOrdenadas.map(c => c[1].count);
+        let labels = ordenadasPorCantidad.map(c => c[0]);
+        let freqArr = ordenadasPorCantidad.map(c => c[1].count);
+        let pctArr = ordenadasPorCantidad.map(c => totalEventos > 0 ? parseFloat(((c[1].count / totalEventos) * 100).toFixed(1)) : 0);
 
         chartParetoAveriasInst = new Chart(ctxPar, {
             type: 'bar',
             data: {
-                labels: labels.length > 0 ? labels : ["Sin Averías"],
+                labels: labels.length > 0 ? labels : ["Sin Novedades"],
                 datasets: [
                     {
-                        label: 'Horas Detenidas (h)',
-                        data: horasArr.length > 0 ? horasArr : [0],
-                        backgroundColor: '#e11d48',
+                        label: 'Cantidad de Novedades',
+                        data: freqArr.length > 0 ? freqArr : [0],
+                        backgroundColor: '#0284c7',
                         borderRadius: 6,
                         yAxisID: 'y'
                     },
                     {
-                        label: 'Frecuencia (Eventos)',
-                        data: freqArr.length > 0 ? freqArr : [0],
+                        label: '% del Total',
+                        data: pctArr.length > 0 ? pctArr : [0],
                         type: 'line',
-                        borderColor: '#0284c7',
-                        backgroundColor: '#0284c7',
+                        borderColor: '#f59e0b',
+                        backgroundColor: '#f59e0b',
                         borderWidth: 2.5,
                         pointRadius: 5,
                         yAxisID: 'y1'
@@ -4346,8 +4386,8 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { position: 'top' } },
                 scales: {
-                    y: { beginAtZero: true, position: 'left', title: { display: true, text: 'Horas (h)' } },
-                    y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Eventos' } }
+                    y: { beginAtZero: true, position: 'left', ticks: { stepSize: 1 }, title: { display: true, text: 'Cantidad' } },
+                    y1: { beginAtZero: true, max: 100, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: '% Total' } }
                 }
             }
         });
@@ -4509,31 +4549,114 @@
         }
     }
 
+    function construirPayloadNube() {
+        return {
+            id: SUPABASE_DOC_ID,
+            pozos: pozosData,
+            turnos: turnosData,
+            perforadores: perforadoresData,
+            logs: auditLogs,
+            updated_at: new Date().toISOString()
+        };
+    }
+
+    function fusionarPozosConNube(localObj, nubeObj) {
+        const resultado = Object.assign({}, nubeObj || {});
+        Object.keys(localObj || {}).forEach(codigo => {
+            const pLocal = localObj[codigo];
+            const pNube = resultado[codigo];
+            if (!pNube) {
+                resultado[codigo] = pLocal;
+            } else {
+                const avLocal = Array.isArray(pLocal.avances) ? pLocal.avances : [];
+                const avNube = Array.isArray(pNube.avances) ? pNube.avances : [];
+                const merged = Object.assign({}, pNube, pLocal);
+                merged.avances = avLocal.length >= avNube.length ? avLocal : avNube;
+                resultado[codigo] = merged;
+            }
+        });
+        return resultado;
+    }
+
+    function aplicarDatosNubeLocalmente(data) {
+        if (!data) return;
+        if (data.pozos && typeof data.pozos === 'object') {
+            pozosData = fusionarPozosConNube(pozosData, data.pozos);
+            localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
+        }
+        if (data.turnos && typeof data.turnos === 'object') {
+            turnosData = Object.assign({}, data.turnos, turnosData);
+            localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
+        }
+        if (Array.isArray(data.perforadores) && data.perforadores.length > 0) {
+            perforadoresData = Array.from(new Set([...data.perforadores, ...(perforadoresData || [])]));
+            localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
+        }
+        if (Array.isArray(data.logs) && data.logs.length > 0) {
+            auditLogs = Array.from(new Set([...(auditLogs || []), ...data.logs])).slice(0, 50);
+            localStorage.setItem('jireth_audit_logs', JSON.stringify(auditLogs));
+        }
+
+        migrarRecalcularPagosEstandar();
+
+        let llavesPozos = Object.keys(pozosData);
+        if (llavesPozos.length > 0 && (!pozoActivoId || !pozosData[pozoActivoId])) {
+            pozoActivoId = llavesPozos[0];
+            localStorage.setItem('jireth_pozo_activo', pozoActivoId);
+        }
+
+        poblarSelectPerforadoresTurno();
+        renderizarTablaPerforadores();
+        refrescarSelectoresOperativos();
+        refrescarSelectorModuloUno();
+        poblarSelectTopografia();
+        poblarSelectCierre();
+        poblarSelectAdminBorrar();
+        renderizarLogAuditoriaUI();
+        renderizarSalaSituacional();
+
+        if (pozoActivoId && pozosData[pozoActivoId]) {
+            cargarDatosPozoEnFormularios(pozoActivoId);
+        }
+        if (!document.getElementById('mod_estadisticas').classList.contains('hidden')) {
+            renderizarEstadisticasGlobales();
+        }
+    }
+
     async function sincronizarConSupabaseReal(mostrarNotif) {
         initSupabaseSafe();
-        if (!navigator.onLine || !supabaseClient) return;
+        if (!navigator.onLine) {
+            if (mostrarNotif) showToast("Sin Conexión", "No hay red disponible para subir.", true);
+            return false;
+        }
+        if (!supabaseClient) {
+            if (mostrarNotif) showToast("Error de Nube", "Cliente Supabase no inicializado.", true);
+            return false;
+        }
         try {
-            let payloadData = {
-                id: SUPABASE_DOC_ID,
-                pozos: pozosData,
-                turnos: turnosData,
-                perforadores: perforadoresData,
-                logs: auditLogs,
-                updated_at: new Date().toISOString()
-            };
-
-            const { error } = await supabaseClient
+            const payloadData = construirPayloadNube();
+            const { data, error } = await supabaseClient
                 .from(SUPABASE_TABLE)
-                .upsert([payloadData], { onConflict: 'id' });
+                .upsert([payloadData], { onConflict: 'id' })
+                .select();
 
-            if (!error) {
-                syncQueue = [];
-                localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
-                actualizarBadgeSyncQueue();
-                marcarModoOnlineVisual();
-                if (mostrarNotif) showToast("Nube Sincronizada", "Datos subidos a Supabase.");
+            if (error) {
+                console.warn("Sync Upload Error:", error);
+                if (mostrarNotif) showToast("Error al Subir", error.message || "Revise tabla y políticas RLS.", true);
+                return false;
             }
-        } catch (e) { console.warn("Sync Upload Error:", e); }
+
+            syncQueue = [];
+            localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
+            actualizarBadgeSyncQueue();
+            marcarModoOnlineVisual();
+            if (mostrarNotif) showToast("Nube Sincronizada", "Registros enviados a Supabase correctamente.");
+            return true;
+        } catch (e) {
+            console.warn("Sync Upload Exception:", e);
+            if (mostrarNotif) showToast("Error de Red", e.message || "Fallo al conectar con Supabase.", true);
+            return false;
+        }
     }
 
     async function sincronizarDesdeSupabaseCloud(mostrarNotif = false) {
@@ -4543,11 +4666,11 @@
             return;
         }
         if (!supabaseClient) {
-            if (mostrarNotif) alert("Inicializando conexión con Supabase...");
+            if (mostrarNotif) showToast("Error de Nube", "Cliente Supabase no inicializado.", true);
             return;
         }
 
-        if (mostrarNotif) showToast("Descargando de Nube...", "Consultando últimos registros en Supabase.");
+        if (mostrarNotif) showToast("Consultando Nube...", "Verificando registros en Supabase.");
 
         try {
             const { data, error } = await supabaseClient
@@ -4557,62 +4680,26 @@
                 .maybeSingle();
 
             if (error) {
-                console.warn("Error leyendo Supabase:", error.message);
-                if (mostrarNotif) showToast("Error de Nube", error.message, true);
+                console.warn("Error leyendo Supabase:", error);
+                if (mostrarNotif) showToast("Error de Nube", error.message || "Error al consultar Supabase.", true);
                 return;
             }
 
             if (data) {
-                if (data.pozos && typeof data.pozos === 'object') {
-                    pozosData = data.pozos;
-                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
-                }
-                if (data.turnos && typeof data.turnos === 'object') {
-                    turnosData = data.turnos;
-                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
-                }
-                if (Array.isArray(data.perforadores)) {
-                    perforadoresData = data.perforadores;
-                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-                }
-                if (Array.isArray(data.logs)) {
-                    auditLogs = data.logs;
-                    localStorage.setItem('jireth_audit_logs', JSON.stringify(auditLogs));
-                }
-
-                migrarRecalcularPagosEstandar();
-
-                let llavesPozos = Object.keys(pozosData);
-                if (llavesPozos.length > 0 && (!pozoActivoId || !pozosData[pozoActivoId])) {
-                    pozoActivoId = llavesPozos[0];
-                    localStorage.setItem('jireth_pozo_activo', pozoActivoId);
-                }
-
-                poblarSelectPerforadoresTurno();
-                renderizarTablaPerforadores();
-                refrescarSelectoresOperativos();
-                refrescarSelectorModuloUno();
-                poblarSelectTopografia();
-                poblarSelectCierre();
-                poblarSelectAdminBorrar();
-                renderizarLogAuditoriaUI();
-                renderizarSalaSituacional();
-
-                if (pozoActivoId && pozosData[pozoActivoId]) {
-                    cargarDatosPozoEnFormularios(pozoActivoId);
-                }
-                if (!document.getElementById('mod_estadisticas').classList.contains('hidden')) {
-                    renderizarEstadisticasGlobales();
-                }
-
+                aplicarDatosNubeLocalmente(data);
                 marcarModoOnlineVisual();
-                if (mostrarNotif) showToast("Sincronizado con Nube", "Datos actualizados desde Supabase.");
+                if (mostrarNotif) showToast("Sincronizado con Nube", "Datos descargados desde Supabase.");
             } else {
-                if (mostrarNotif) showToast("Nube Vacía", "Aún no hay registros en Supabase.");
+                const tieneDatosLocales = Object.keys(pozosData).length > 0 || Object.keys(turnosData).length > 0 || perforadoresData.length > 0 || syncQueue.length > 0;
+                if (tieneDatosLocales) {
+                    await sincronizarConSupabaseReal(mostrarNotif);
+                } else if (mostrarNotif) {
+                    showToast("Nube Vacía", "No hay registros en local ni en Supabase.");
+                }
             }
         } catch (err) {
             console.warn("Fallo al descargar de Supabase:", err);
-            if (mostrarNotif) showToast("Sin Conexión a Nube", "Trabajando en modo local.", true);
+            if (mostrarNotif) showToast("Error de Nube", err.message || "No se pudo consultar Supabase.", true);
         }
     }
 
@@ -4622,8 +4709,17 @@
             if (mostrarNotif) alert("Sin conexión a internet.");
             return;
         }
-        if (syncQueue.length > 0) {
-            await sincronizarConSupabaseReal(false);
+        if (!supabaseClient) {
+            if (mostrarNotif) showToast("Error de Nube", "No se pudo inicializar Supabase.", true);
+            return;
+        }
+        const hayLocal = Object.keys(pozosData).length > 0 || Object.keys(turnosData).length > 0 || perforadoresData.length > 0 || syncQueue.length > 0;
+        if (hayLocal) {
+            const subio = await sincronizarConSupabaseReal(false);
+            if (!subio) {
+                if (mostrarNotif) showToast("Error al Subir", "No se pudo subir a Supabase. Revise tabla y RLS.", true);
+                return;
+            }
         }
         await sincronizarDesdeSupabaseCloud(mostrarNotif);
     }
