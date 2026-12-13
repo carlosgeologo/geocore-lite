@@ -850,6 +850,41 @@
                     </div>
                 </div>
 
+                <!-- REGISTRO DE PARADAS / AVERÍAS POR TURNO -->
+                <div class="pt-3 border-t border-sky-200/70 space-y-3 bg-white/80 p-4 rounded-xl border border-sky-100">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <label class="block text-xs font-black text-slate-800 uppercase tracking-wider">Registro de Averías / Paradas Operativas del Turno:</label>
+                        <span class="text-[11px] font-mono-code font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Control de Tiempo Perdido</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1 uppercase">Categoría / Novedad</label>
+                            <select id="m3_parada_cat" class="input-field w-full px-3 py-2 text-xs font-bold">
+                                <option value="MANGUERAS HIDRAULICAS">Mangueras Hidráulicas</option>
+                                <option value="SUMINISTRO DE AGUA / CISTERNA">Suministro de Agua / Cisterna</option>
+                                <option value="FALLA ELECTROMECANICA">Falla Electromecánica</option>
+                                <option value="FUGA DE ACEITE / GATOS">Fuga de Aceite / Gatos</option>
+                                <option value="MANDRIL / HERRAMIENTA">Mandril / Herramienta</option>
+                                <option value="CLIMA / MUDANZA / OTROS">Clima / Mudanza / Otros</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1 uppercase">Horas Detenidas</label>
+                            <input type="number" step="0.25" min="0" id="m3_parada_horas" class="input-field w-full px-3 py-2 text-xs font-mono-code font-extrabold" placeholder="Ej: 1.5">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1 uppercase">Detalle de la Avería / Parada</label>
+                            <input type="text" id="m3_parada_desc" onblur="forzarMayusculas(this)" class="input-field w-full px-3 py-2 text-xs font-bold uppercase" placeholder="EJ: ROTURA MANGUERA ALTA PRESION EN AVANCE 12M">
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center flex-wrap gap-2 pt-1">
+                        <div id="listaParadasTurnoActual" class="flex flex-wrap gap-1.5 text-xs"></div>
+                        <button type="button" onclick="agregarParadaTurnoActivo()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-extrabold transition shrink-0">
+                            + Agregar Avería / Parada
+                        </button>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-3 border-t border-sky-200/70">
                     <div class="md:col-span-2">
                         <label class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">Observaciones Geotécnicas / Novedades al Cerrar Turno:</label>
@@ -1047,7 +1082,7 @@
                     <span>Imprimir / PDF</span>
                 </button>
                 <button type="button" onclick="copiarReportePortapapeles()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold px-4 py-2.5 rounded-xl text-xs border border-slate-200 transition flex items-center gap-2">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                     <span>Copiar Resumen</span>
                 </button>
             </div>
@@ -1228,9 +1263,10 @@
                         </div>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 space-y-1.5 avoid-break">
-                        <p class="text-xs font-black text-slate-950 uppercase tracking-wider">Observación y Operaciones Principales:</p>
+                    <div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 space-y-2 avoid-break">
+                        <p class="text-xs font-black text-slate-950 uppercase tracking-wider">Observación, Averías / Paradas y Operaciones Principales:</p>
                         <p class="text-slate-900 text-xs uppercase font-bold leading-relaxed" id="repObservacionesTexto">SIN NOVEDADES REGISTRADAS.</p>
+                        <div id="repParadasDetalleBox" class="hidden pt-2 border-t border-slate-300 space-y-1 text-xs"></div>
                         <p class="text-slate-800 text-xs mt-1 font-extrabold" id="repMotivoCierreBox"></p>
                     </div>
 
@@ -1268,11 +1304,12 @@
             <label class="block text-xs font-extrabold text-sky-700 uppercase tracking-wider">Seleccionar Vista de Estadísticas / Gráfica:</label>
             <select id="selectMenuEstadisticas" onchange="cambiarVistaEstadisticaMenu(this.value)" class="input-field w-full px-4 font-bold text-sm">
                 <option value="KPI_GENERAL">1. KPIs Globales & Gráficas Analíticas Complementarias</option>
-                <option value="METROS_EMPRESA">2. Metros Perforados por Empresas</option>
-                <option value="PROGRESO_ACTIVO">3. Progreso de Metros Actuales vs Target & % Avance (Pozos Activos)</option>
-                <option value="FISICOS_VS_PAGABLES">4. Metros Físicos vs Metros Pagables (Auditoría Contractual)</option>
-                <option value="RENDIMIENTO_MES">5. Rendimiento de Perforación por Mes (Rango Dinámico)</option>
-                <option value="RENDIMIENTO_OPERADOR">6. Rendimiento por Operador Perforador</option>
+                <option value="AVERIAS_PARADAS">2. Evaluación de Averías & Paradas (Pareto y Tiempo Perdido)</option>
+                <option value="METROS_EMPRESA">3. Metros Perforados por Empresas</option>
+                <option value="PROGRESO_ACTIVO">4. Progreso de Metros Actuales vs Target & % Avance (Pozos Activos)</option>
+                <option value="FISICOS_VS_PAGABLES">5. Metros Físicos vs Metros Pagables (Auditoría Contractual)</option>
+                <option value="RENDIMIENTO_MES">6. Rendimiento de Perforación por Mes (Rango Dinámico)</option>
+                <option value="RENDIMIENTO_OPERADOR">7. Rendimiento por Operador Perforador</option>
             </select>
         </div>
 
@@ -1295,9 +1332,9 @@
                     <p class="text-xs text-slate-500 font-bold mt-0.5">Aprobado para Pago</p>
                 </div>
                 <div class="card-sub p-4 sm:p-5 border-t-4 border-t-emerald-500">
-                    <p class="text-xs text-emerald-700 font-extrabold uppercase">Pozos Evaluados</p>
-                    <p class="text-lg sm:text-xl font-black text-slate-900 font-mono-code mt-1.5" id="kpiEstTotalPozos">0</p>
-                    <p class="text-xs text-slate-500 font-bold mt-0.5">Activos & Culminados</p>
+                    <p class="text-xs text-emerald-700 font-extrabold uppercase">Horas Paradas / Averías</p>
+                    <p class="text-lg sm:text-xl font-black text-rose-700 font-mono-code mt-1.5" id="kpiEstHorasParadas">0.00 h</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5" id="kpiEstPozosSub">0 Pozos Evaluados</p>
                 </div>
             </div>
 
@@ -1322,6 +1359,52 @@
                         <canvas id="chartKPI_Calidad"></canvas>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- VISTA ESPECIAL: EVALUACIÓN DE AVERÍAS & PARADAS -->
+        <div id="estContainer_AVERIAS_PARADAS" class="hidden space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="card-sub p-4 border-t-4 border-t-rose-500">
+                    <p class="text-xs text-rose-700 font-extrabold uppercase">Total Horas Detenidas</p>
+                    <p class="text-lg font-black text-slate-900 font-mono-code mt-1" id="kpiParadasHoras">0.00 h</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">Tiempo no productivo por falla/parada</p>
+                </div>
+                <div class="card-sub p-4 border-t-4 border-t-amber-500">
+                    <p class="text-xs text-amber-700 font-extrabold uppercase">Eventos / Novedades</p>
+                    <p class="text-lg font-black text-slate-900 font-mono-code mt-1" id="kpiParadasEventos">0</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">Detectados en turnos y observaciones</p>
+                </div>
+                <div class="card-sub p-4 border-t-4 border-t-sky-500">
+                    <p class="text-xs text-sky-700 font-extrabold uppercase">Causa Principal</p>
+                    <p class="text-sm font-black text-slate-900 mt-1 truncate" id="kpiParadasTopCausa">SIN NOVEDADES</p>
+                    <p class="text-xs text-slate-500 font-bold mt-0.5">Mayor frecuencia / impacto</p>
+                </div>
+            </div>
+
+            <div class="card-sub p-5 space-y-3">
+                <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center justify-between">
+                    <span>Pareto de Averías & Paradas de Perforación</span>
+                    <span class="text-xs text-rose-700 font-mono-code font-bold">Horas vs Frecuencia</span>
+                </h3>
+                <div class="relative h-72 sm:h-80 w-full flex justify-center items-center bg-white p-4 rounded-2xl border border-slate-200">
+                    <canvas id="chartParetoAverias"></canvas>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-2xl bg-white">
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead class="bg-slate-50 text-slate-700 uppercase font-extrabold tracking-wider border-b border-slate-200">
+                        <tr>
+                            <th class="p-3">Fecha / Turno</th>
+                            <th class="p-3">Pozo</th>
+                            <th class="p-3">Categoría (Smart Tag)</th>
+                            <th class="p-3">Horas</th>
+                            <th class="p-3">Detalle / Novedad</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaEvaluacionAveriasBody" class="divide-y divide-slate-100 font-mono-code text-slate-800"></tbody>
+                </table>
             </div>
         </div>
 
@@ -1419,6 +1502,8 @@
 <script>
     const SUPABASE_URL = "https://cjtseuctrbdvgagudyyr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_4ElaI13qIakKqei9_-OiNA__PpbBBjX";
+    const SUPABASE_TABLE = "jireth_geocore";
+    const SUPABASE_DOC_ID = "db_principal";
 
     let supabaseClient = null;
     function initSupabaseSafe() {
@@ -1440,6 +1525,7 @@
     let indexEditandoAvance = null;
     let lastActivityTime = Date.now();
     let chartEstadisticaInst = null;
+    let chartParetoAveriasInst = null;
     let chartKpiRend = null;
     let chartKpiCal = null;
     let chartRepRendInst = null;
@@ -1454,6 +1540,133 @@
     let claveGerencia = localStorage.getItem('jireth_clave_ger');
     const PIN_MAESTRO = "2628";
 
+    function smartTagAveria(texto) {
+        const t = (texto || "").toUpperCase();
+        if (t.includes("MANGUERA") || t.includes("HIDRAUL")) return "MANGUERAS HIDRAULICAS";
+        if (t.includes("AGUA") || t.includes("CISTERNA") || t.includes("BOMBA DE AGUA")) return "SUMINISTRO DE AGUA / CISTERNA";
+        if (t.includes("GATO") || t.includes("ACEITE") || t.includes("FUGA")) return "FUGA DE ACEITE / GATOS";
+        if (t.includes("MANDRIL") || t.includes("BARRA") || t.includes("CORONA") || t.includes("TUBERIA")) return "MANDRIL / HERRAMIENTA";
+        if (t.includes("ELECTRIC") || t.includes("MOTOR") || t.includes("GENERADOR") || t.includes("MECANIC")) return "FALLA ELECTROMECANICA";
+        return "CLIMA / MUDANZA / OTROS";
+    }
+
+    function extraerHorasDeTexto(texto) {
+        const match = (texto || "").match(/(\d+(?:[.,]\d+)?)\s*(?:H|HR|HRS|HORA|HORAS)/i);
+        if (match) return parseFloat(match[1].replace(",", ".")) || 0;
+        return 0;
+    }
+
+    function obtenerEvaluacionAveriasYParadas(empFiltro = "TODAS", mesFiltro = "TODOS") {
+        let eventos = [];
+        let porCategoria = {};
+
+        Object.values(turnosData).forEach(t => {
+            let pozoObj = pozosData[t.pozo];
+            if (empFiltro !== "TODAS" && (!pozoObj || pozoObj.empresa !== empFiltro)) return;
+            if (mesFiltro !== "TODOS" && (!t.fecha || !t.fecha.startsWith(mesFiltro))) return;
+
+            if (Array.isArray(t.paradas)) {
+                t.paradas.forEach(par => {
+                    let cat = par.categoria || smartTagAveria(par.descripcion || t.observaciones || "");
+                    let hrs = parseFloat(par.horas) || 0;
+                    let desc = par.descripcion || t.observaciones || "PARADA REGISTRADA";
+                    eventos.push({
+                        fecha: t.fecha || "S/F",
+                        jornada: t.jornada || "DIURNO",
+                        pozo: t.pozo || "S/N",
+                        categoria: cat,
+                        horas: hrs,
+                        descripcion: desc
+                    });
+                    if (!porCategoria[cat]) porCategoria[cat] = { horas: 0, count: 0 };
+                    porCategoria[cat].horas += hrs;
+                    porCategoria[cat].count += 1;
+                });
+            }
+
+            let obs = (t.observaciones || "").trim();
+            let tieneParadasExplicitas = Array.isArray(t.paradas) && t.paradas.length > 0;
+            if (!tieneParadasExplicitas && obs && !obs.includes("SIN NOVEDAD")) {
+                let palabrasFalla = ["FALLA", "AVERIA", "AVERÍA", "ROTURA", "FUGA", "PARADA", "DETENIDO", "AGUA", "MANGUERA", "MANDRIL", "GATO", "ACEITE", "MOTOR", "CLIMA", "LLUVIA", "MUDANZA"];
+                if (palabrasFalla.some(p => obs.toUpperCase().includes(p))) {
+                    let cat = smartTagAveria(obs);
+                    let hrs = extraerHorasDeTexto(obs);
+                    eventos.push({
+                        fecha: t.fecha || "S/F",
+                        jornada: t.jornada || "DIURNO",
+                        pozo: t.pozo || "S/N",
+                        categoria: cat,
+                        horas: hrs,
+                        descripcion: obs
+                    });
+                    if (!porCategoria[cat]) porCategoria[cat] = { horas: 0, count: 0 };
+                    porCategoria[cat].horas += hrs;
+                    porCategoria[cat].count += 1;
+                }
+            }
+        });
+
+        let categoriasOrdenadas = Object.entries(porCategoria).sort((a, b) => {
+            if (b[1].horas !== a[1].horas) return b[1].horas - a[1].horas;
+            return b[1].count - a[1].count;
+        });
+
+        let totalHoras = eventos.reduce((acc, item) => acc + (parseFloat(item.horas) || 0), 0);
+        return { eventos, categoriasOrdenadas, totalHoras };
+    }
+
+    function renderizarParadasTurnoActivo() {
+        const cont = document.getElementById("listaParadasTurnoActual");
+        if (!cont) return;
+        cont.innerHTML = "";
+        if (!turnoActivoObj || !Array.isArray(turnoActivoObj.paradas) || turnoActivoObj.paradas.length === 0) {
+            cont.innerHTML = '<span class="text-slate-400 font-semibold">Sin averías/paradas cargadas en este turno.</span>';
+            return;
+        }
+        turnoActivoObj.paradas.forEach((pItem, idx) => {
+            let chip = document.createElement("span");
+            chip.className = "inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg font-bold";
+            chip.innerHTML = `${pItem.categoria} (${Number(pItem.horas || 0).toFixed(2)}h): ${pItem.descripcion} <button type="button" onclick="eliminarParadaTurnoActivo(${idx})" class="text-rose-600 font-black ml-1">&times;</button>`;
+            cont.appendChild(chip);
+        });
+    }
+
+    function agregarParadaTurnoActivo() {
+        if (perfilActual === "GERENCIA") return;
+        if (!turnoActivoObj) { alert("Primero aperture o retome un turno."); return; }
+        const cat = document.getElementById("m3_parada_cat").value;
+        const hrs = parseFloat(document.getElementById("m3_parada_horas").value) || 0;
+        const desc = (document.getElementById("m3_parada_desc").value || "").trim().toUpperCase();
+        if (!desc && hrs <= 0) { alert("Ingrese horas detenidas o una descripción de la avería/parada."); return; }
+
+        if (!Array.isArray(turnoActivoObj.paradas)) turnoActivoObj.paradas = [];
+        turnoActivoObj.paradas.push({
+            categoria: cat,
+            horas: hrs,
+            descripcion: desc || cat
+        });
+        if (turnosData[turnoActivoObj.id]) {
+            turnosData[turnoActivoObj.id].paradas = turnoActivoObj.paradas;
+        }
+        localStorage.setItem("jireth_turno_activo", JSON.stringify(turnoActivoObj));
+        persistirLocalYEncolar();
+        document.getElementById("m3_parada_horas").value = "";
+        document.getElementById("m3_parada_desc").value = "";
+        renderizarParadasTurnoActivo();
+        showToast("Parada Registrada", `${cat} (${hrs.toFixed(2)}h) añadida al turno.`);
+    }
+
+    function eliminarParadaTurnoActivo(idx) {
+        if (!turnoActivoObj || !Array.isArray(turnoActivoObj.paradas)) return;
+        turnoActivoObj.paradas.splice(idx, 1);
+        if (turnosData[turnoActivoObj.id]) {
+            turnosData[turnoActivoObj.id].paradas = turnoActivoObj.paradas;
+        }
+        localStorage.setItem("jireth_turno_activo", JSON.stringify(turnoActivoObj));
+        persistirLocalYEncolar();
+        renderizarParadasTurnoActivo();
+    }
+
     async function iniciarAppUI() {
         initSupabaseSafe();
         document.getElementById('m3_fecha').valueAsDate = new Date();
@@ -1465,6 +1678,7 @@
         poblarSelectTopografia();
         actualizarBadgeSyncQueue();
         renderizarLogAuditoriaUI();
+        renderizarParadasTurnoActivo();
 
         if (pozoActivoId && pozosData[pozoActivoId]) cargarDatosPozoEnFormularios(pozoActivoId);
         if (turnoActivoObj) actualizarBannerTurnoActivo();
@@ -1928,6 +2142,7 @@
                 verificarSeleccionTurnoLoggingModulo();
                 poblarSelectPerforadoresTurno();
                 poblarSelectRetomarTurno();
+                renderizarParadasTurnoActivo();
                 renderizarPerfil2D();
             }
             if (tabId === 'mod4') poblarSelectCierre();
@@ -2504,7 +2719,7 @@
             cancelarEdicionTurno();
         } else {
             let nuevoId = 'TURNO_' + Date.now();
-            turnoActivoObj = { id: nuevoId, pozo: pozoActivoId, fecha: fecha, jornada: jornada, perforador: perforador, geologo: geologo, observaciones: "" };
+            turnoActivoObj = { id: nuevoId, pozo: pozoActivoId, fecha: fecha, jornada: jornada, perforador: perforador, geologo: geologo, observaciones: "", paradas: [] };
             turnosData[nuevoId] = turnoActivoObj;
             localStorage.setItem('jireth_turno_activo', JSON.stringify(turnoActivoObj));
             persistirLocalYEncolar();
@@ -2614,6 +2829,7 @@
         if (!turnoActivoObj) { alert("No hay turno activo."); return; }
         let obs = document.getElementById('m3_observaciones').value.trim().toUpperCase();
         turnoActivoObj.observaciones = obs || "SIN NOVEDAD";
+        if (!Array.isArray(turnoActivoObj.paradas)) turnoActivoObj.paradas = [];
         turnosData[turnoActivoObj.id] = turnoActivoObj;
 
         persistirLocalYEncolar();
@@ -2625,6 +2841,7 @@
         document.getElementById('lblInfoPerf').innerText = "--";
         document.getElementById('lblInfoGeo').innerText = "--";
         document.getElementById('m3_observaciones').value = '';
+        renderizarParadasTurnoActivo();
         document.getElementById('contenedorCoreLogging').classList.add('hidden');
     }
 
@@ -2634,6 +2851,7 @@
         document.getElementById('lblInfoPerf').innerText = turnoActivoObj.perforador;
         document.getElementById('lblInfoGeo').innerText = turnoActivoObj.geologo;
         document.getElementById('m3_observaciones').value = turnoActivoObj.observaciones || '';
+        renderizarParadasTurnoActivo();
         document.getElementById('contenedorCoreLogging').classList.remove('hidden');
     }
 
@@ -2940,12 +3158,9 @@
         let tramosFuente = listaTramos !== null ? listaTramos : (p.avances || []);
         let tramosAgrupados = agruparTramosContinuosLitologia(tramosFuente);
 
-        // Escala vertical maximizada para alta resolución visual en tramos cortos o profundos
-        let minProfundidadTramos = tramosAgrupados.length > 0 ? tramosAgrupados[0].desde : 0;
         let maxProfundidadTramos = tramosAgrupados.length > 0 ? tramosAgrupados[tramosAgrupados.length - 1].hasta : 0;
         let targetPozo = parseFloat(p.target) || 100.0;
 
-        // Aprovechar el 88% de la altura total del canvas para que los tramos sean amplios y nítidos
         let targetRef = maxProfundidadTramos > 0
             ? Math.max(maxProfundidadTramos * 1.06, Math.min(targetPozo, maxProfundidadTramos * 1.25))
             : Math.max(targetPozo, 10.0);
@@ -2959,7 +3174,6 @@
         let sinDip = Math.max(Math.sin(dipRad), 0.35);
         let scale = maxDrawHeight / (targetRef * sinDip);
 
-        // Superficie topográfica
         ctx.strokeStyle = '#64748b';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -2975,7 +3189,6 @@
         let endX = startX + Math.cos(dipRad) * targetRef * scale * 0.32;
         let endY = startY + Math.sin(dipRad) * targetRef * scale;
 
-        // Guía del sondaje proyectado
         ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 34;
         ctx.lineCap = 'round';
@@ -3013,7 +3226,6 @@
                 ctx.lineTo(segEndX, segEndY);
                 ctx.stroke();
 
-                // Borde de alto contraste del testigo
                 ctx.strokeStyle = '#1e293b';
                 ctx.lineWidth = 1.5;
                 ctx.beginPath();
@@ -3021,7 +3233,6 @@
                 ctx.lineTo(segEndX - anchoTestigo/2, segEndY);
                 ctx.moveTo(segStartX + anchoTestigo/2, segStartY);
                 ctx.lineTo(segEndX + anchoTestigo/2, segEndY);
-                // Línea divisoria horizontal en el límite inferior del tramo
                 ctx.moveTo(segEndX - anchoTestigo/2 - 4, segEndY);
                 ctx.lineTo(segEndX + anchoTestigo/2 + 4, segEndY);
                 ctx.stroke();
@@ -3047,7 +3258,6 @@
             });
         }
 
-        // Collar del pozo
         ctx.fillStyle = '#dc2626';
         ctx.beginPath();
         ctx.arc(startX, startY, 7, 0, Math.PI * 2);
@@ -3303,6 +3513,7 @@
         let jornadaTexto = "DIURNO";
         let observacionesTurnoTexto = "SIN NOVEDADES REGISTRADAS.";
         let totalMetrosHastaTurno = 0;
+        let paradasReporte = [];
 
         if (modo === 'TURNO') {
             let turnoSelId = document.getElementById('repTurnoSelect').value;
@@ -3313,6 +3524,7 @@
                 fechaReporte = tObj.fecha;
                 jornadaTexto = tObj.jornada;
                 observacionesTurnoTexto = tObj.observaciones || "SIN NOVEDADES EN EL TURNO.";
+                paradasReporte = Array.isArray(tObj.paradas) ? tObj.paradas : [];
                 listaAvancesFiltrada = p.avances.filter(item => item.turnoId === turnoSelId);
                 p.avances.forEach(av => {
                     let met = parseFloat(av.hasta) - parseFloat(av.desde);
@@ -3324,7 +3536,25 @@
             geologoTurnoTexto = "SUPERVISIÓN GENERAL DE GEOLOGÍA";
             listaAvancesFiltrada = p.avances;
             observacionesTurnoTexto = p.obsCierre || "REGISTRO GENERAL DEL SONDAJE.";
+            Object.values(turnosData).forEach(t => {
+                if (t.pozo === p.codigo && Array.isArray(t.paradas)) {
+                    t.paradas.forEach(pr => paradasReporte.push({ ...pr, fecha: t.fecha, jornada: t.jornada }));
+                }
+            });
             p.avances.forEach(av => { totalMetrosHastaTurno += (parseFloat(av.hasta) - parseFloat(av.desde)); });
+        }
+
+        const repParadasBox = document.getElementById("repParadasDetalleBox");
+        if (repParadasBox) {
+            if (paradasReporte.length > 0) {
+                let totHrsPar = paradasReporte.reduce((s, x) => s + (parseFloat(x.horas) || 0), 0);
+                repParadasBox.innerHTML = `<p class="font-black text-rose-800 uppercase">Averías / Paradas Registradas (${totHrsPar.toFixed(2)} h totales):</p>` +
+                    paradasReporte.map(pr => `<div>&bull; <b>${pr.categoria}</b> (${Number(pr.horas || 0).toFixed(2)}h): ${pr.descripcion}</div>`).join("");
+                repParadasBox.classList.remove("hidden");
+            } else {
+                repParadasBox.innerHTML = "";
+                repParadasBox.classList.add("hidden");
+            }
         }
 
         document.getElementById('repFechaEmision').innerText = "Fecha: " + fechaReporte + " | Turno: " + jornadaTexto;
@@ -3363,546 +3593,556 @@
         });
 
         let targetNum = parseFloat(p.target) || 100.0;
-        let avGenAcc = targetNum > 0 ? Math.min(100, (totalMetrosHastaTurno / targetNum) * 100) : 0;
-        let recProm = totalMetros > 0 ? ((totalRecuperado / totalMetros) * 100).toFixed(1) : '0.0';
+        let avGenPct = targetNum > 0 ? Math.min(100, (totalMetrosHastaTurno / targetNum) * 100) : 0;
 
         document.getElementById('repMetrajeTotal').innerText = totalMetros.toFixed(2) + " m";
-        document.getElementById('repRecPromedio').innerText = recProm + "%";
+        document.getElementById('repRecPromedio').innerText = (totalMetros > 0 ? ((totalRecuperado / totalMetros) * 100).toFixed(1) : '0.0') + "%";
         document.getElementById('repMetrosPagoTotal').innerText = totalPagoFinal.toFixed(2) + " m";
-        document.getElementById('repAvanceGen').innerText = avGenAcc.toFixed(1) + "%";
-        document.getElementById('repMetrosHQRep').innerText = totalHQMet.toFixed(2) + " m";
-        document.getElementById('repMetrosNQRep').innerText = totalNQMet.toFixed(2) + " m";
+        document.getElementById('repAvanceGen').innerText = avGenPct.toFixed(1) + "%";
+        document.getElementById('repMetrosHQRep').innerText = totalHQMet.toFixed(2) + "m";
+        document.getElementById('repMetrosNQRep').innerText = totalNQMet.toFixed(2) + "m";
         document.getElementById('repObservacionesTexto').innerText = observacionesTurnoTexto;
 
+        const motivoBox = document.getElementById('repMotivoCierreBox');
         if (p.estado === 'CULMINADO') {
-            document.getElementById('repMotivoCierreBox').innerHTML = `<b>Motivo de Cierre:</b> ${p.motivoCierre || 'CULMINADO'}`;
+            motivoBox.innerHTML = `<span class="text-rose-800 font-black">MOTIVO DE CIERRE OFICIAL:</span> <span class="font-bold text-slate-950">${p.motivoCierre || 'SIN ESPECIFICAR'}</span>`;
+        } else { motivoBox.innerHTML = ''; }
+
+        const firmasCont = document.getElementById('contenedorFirmasDSR');
+        if (modo === 'TURNO') {
+            firmasCont.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 text-center">
+                    <div>
+                        <div class="border-t-2 border-slate-900 pt-2 font-black text-slate-950 uppercase text-xs">${operadorTurnoTexto}</div>
+                        <div class="text-[11px] font-bold text-slate-700">OPERADOR PERFORADOR RESPONSABLE</div>
+                    </div>
+                    <div>
+                        <div class="border-t-2 border-slate-900 pt-2 font-black text-slate-950 uppercase text-xs">${geologoTurnoTexto}</div>
+                        <div class="text-[11px] font-bold text-slate-700">SUPERVISOR GEÓLOGO DEL TURNO</div>
+                    </div>
+                </div>
+            `;
         } else {
-            document.getElementById('repMotivoCierreBox').innerHTML = `<b>Estado:</b> Sondaje Activo en Operación`;
+            firmasCont.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 text-center">
+                    <div>
+                        <div class="border-t-2 border-slate-900 pt-2 font-black text-slate-950 uppercase text-xs">GEÓLOGO DE PROYECTO</div>
+                        <div class="text-[11px] font-bold text-slate-700">SUPERVISIÓN GEOLÓGICA</div>
+                    </div>
+                    <div>
+                        <div class="border-t-2 border-slate-900 pt-2 font-black text-slate-950 uppercase text-xs">COORDINACIÓN DE PERFORACIÓN</div>
+                        <div class="text-[11px] font-bold text-slate-700">CONTROL DE OPERACIONES</div>
+                    </div>
+                    <div>
+                        <div class="border-t-2 border-slate-900 pt-2 font-black text-slate-950 uppercase text-xs">GERENCIA DE OPERACIONES</div>
+                        <div class="text-[11px] font-bold text-slate-700">APROBACIÓN / AUDITORÍA</div>
+                    </div>
+                </div>
+            `;
         }
 
-        requestAnimationFrame(() => {
-            const canvasRep = document.getElementById('canvasReporte2D');
-            if (canvasRep) {
-                const ctxR = canvasRep.getContext('2d');
-                ctxR.clearRect(0, 0, canvasRep.width, canvasRep.height);
-                dibujarPerfilEnCanvasVertical(ctxR, p, canvasRep.width, canvasRep.height, listaAvancesFiltrada, true);
-            }
+        const canvasRep = document.getElementById('canvasReporte2D');
+        if (canvasRep) {
+            const ctxRep = canvasRep.getContext('2d');
+            dibujarPerfilEnCanvasVertical(ctxRep, p, canvasRep.width, canvasRep.height, listaAvancesFiltrada, true);
+        }
 
-            if (typeof Chart !== 'undefined') {
-                if (chartRepRendInst) chartRepRendInst.destroy();
-                const datosRendRep = agruparRendimientoPorTurnos(listaAvancesFiltrada);
-                const ctxRendRep = document.getElementById('chartRepRendimiento').getContext('2d');
-                chartRepRendInst = new Chart(ctxRendRep, {
-                    type: 'line',
-                    data: {
-                        labels: datosRendRep.labelsVacios.length > 0 ? datosRendRep.labelsVacios : [''],
-                        datasets: [{
-                            label: 'Metros / Turno',
-                            data: datosRendRep.valores.length > 0 ? datosRendRep.valores : [0],
-                            borderColor: '#0284c7',
-                            backgroundColor: 'rgba(2, 132, 199, 0.1)',
-                            fill: true,
-                            tension: 0.3,
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { display: false } },
-                        scales: {
-                            x: { title: { display: true, text: 'Turnos', font: { weight: 'bold', size: 10 } } },
-                            y: { beginAtZero: true, title: { display: true, text: 'Metros (m)', font: { size: 9 } } }
+        renderizarGraficasEnReporteDSR(p, listaAvancesFiltrada, modo);
+    }
+
+    function renderizarGraficasEnReporteDSR(p, listaAvancesFiltrada, modo) {
+        if (typeof Chart === 'undefined') return;
+
+        if (chartRepRendInst) { chartRepRendInst.destroy(); chartRepRendInst = null; }
+        if (chartRepCalInst) { chartRepCalInst.destroy(); chartRepCalInst = null; }
+        if (chartRepProgresoInst) { chartRepProgresoInst.destroy(); chartRepProgresoInst = null; }
+        if (chartRepFisicoInst) { chartRepFisicoInst.destroy(); chartRepFisicoInst = null; }
+
+        const ctxRend = document.getElementById('chartRepRendimiento');
+        if (ctxRend) {
+            let fuenteTurnos = (modo === 'TURNO') ? listaAvancesFiltrada : (p.avances || []);
+            let datosRend = agruparRendimientoPorTurnos(fuenteTurnos);
+            chartRepRendInst = new Chart(ctxRend.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: datosRend.labelsVacios,
+                    datasets: [{
+                        label: 'Avance (m)',
+                        data: datosRend.valores,
+                        borderColor: '#0284c7',
+                        backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#0284c7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
+                    scales: {
+                        x: { display: false, grid: { display: false } },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { font: { size: 10, weight: 'bold' }, color: '#0f172a' },
+                            grid: { color: '#e2e8f0' }
                         }
                     }
-                });
-
-                if (chartRepCalInst) chartRepCalInst.destroy();
-                const datosCalRep = calcularCalidadPorMeteorizacion(listaAvancesFiltrada);
-                const ctxCalRep = document.getElementById('chartRepCalidad').getContext('2d');
-                chartRepCalInst = new Chart(ctxCalRep, {
-                    type: 'line',
-                    data: {
-                        labels: datosCalRep.labels.length > 0 ? datosCalRep.labels : ['Sin Datos'],
-                        datasets: [
-                            {
-                                label: '% Recup. Real',
-                                data: datosCalRep.reales.length > 0 ? datosCalRep.reales : [0],
-                                borderColor: '#10b981',
-                                backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                                fill: true,
-                                tension: 0.25,
-                                borderWidth: 2
-                            },
-                            {
-                                label: '% Estándar',
-                                data: datosCalRep.estandares.length > 0 ? datosCalRep.estandares : [0],
-                                borderColor: '#f59e0b',
-                                borderDash: [4, 4],
-                                fill: false,
-                                tension: 0,
-                                borderWidth: 1.5
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { labels: { boxWidth: 10, font: { size: 9 } } } },
-                        scales: { y: { min: 0, max: 100 } }
-                    }
-                });
-
-                if (chartRepProgresoInst) chartRepProgresoInst.destroy();
-                if (modo === 'ACUMULADO') {
-                    const ctxProgRep = document.getElementById('chartRepProgresoTarget').getContext('2d');
-                    chartRepProgresoInst = new Chart(ctxProgRep, {
-                        type: 'bar',
-                        data: {
-                            labels: [p.codigo],
-                            datasets: [
-                                { label: 'Perforado (m)', data: [totalMetrosHastaTurno], backgroundColor: '#10b981', borderRadius: 4 },
-                                { label: 'Target (m)', data: [targetNum], backgroundColor: '#cbd5e1', borderRadius: 4 }
-                            ]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            animation: false,
-                            plugins: { legend: { labels: { boxWidth: 10, font: { size: 9 } } } }
-                        }
-                    });
                 }
+            });
+        }
 
-                if (chartRepFisicoInst) chartRepFisicoInst.destroy();
-                const ctxFisRep = document.getElementById('chartRepFisicoPagable').getContext('2d');
-                chartRepFisicoInst = new Chart(ctxFisRep, {
+        const ctxCal = document.getElementById('chartRepCalidad');
+        if (ctxCal) {
+            let datosCal = calcularCalidadPorMeteorizacion(listaAvancesFiltrada);
+            chartRepCalInst = new Chart(ctxCal.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: datosCal.labels,
+                    datasets: [
+                        {
+                            label: 'Rec. Real (%)',
+                            data: datosCal.reales,
+                            backgroundColor: '#2563eb',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Estándar (%)',
+                            data: datosCal.estandares,
+                            type: 'line',
+                            borderColor: '#f59e0b',
+                            backgroundColor: '#f59e0b',
+                            borderWidth: 2,
+                            pointRadius: 3
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: {
+                        legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                        tooltip: { enabled: false }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                        y: { beginAtZero: true, max: 105, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' }, grid: { color: '#e2e8f0' } }
+                    }
+                }
+            });
+        }
+
+        if (modo === 'ACUMULADO') {
+            const ctxProg = document.getElementById('chartRepProgresoTarget');
+            if (ctxProg) {
+                let targetVal = parseFloat(p.target) || 100.0;
+                let acumVal = 0;
+                (p.avances || []).forEach(av => acumVal += (parseFloat(av.hasta) - parseFloat(av.desde)));
+                let pctVal = targetVal > 0 ? Math.min(100, (acumVal / targetVal) * 100) : 0;
+
+                chartRepProgresoInst = new Chart(ctxProg.getContext('2d'), {
                     type: 'bar',
                     data: {
-                        labels: ['Consolidado'],
+                        labels: [p.codigo],
                         datasets: [
-                            { label: 'Físico (m)', data: [totalMetros], backgroundColor: '#0284c7', borderRadius: 4 },
-                            { label: 'Pagable (m)', data: [totalPagoFinal], backgroundColor: '#f59e0b', borderRadius: 4 }
+                            { label: 'Actual (m)', data: [parseFloat(acumVal.toFixed(2))], backgroundColor: '#10b981', borderRadius: 4 },
+                            { label: 'Target (m)', data: [parseFloat(targetVal.toFixed(2))], backgroundColor: '#64748b', borderRadius: 4 },
+                            { label: '% Avance', data: [parseFloat(pctVal.toFixed(1))], backgroundColor: '#0284c7', borderRadius: 4 }
                         ]
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         animation: false,
-                        plugins: { legend: { labels: { boxWidth: 10, font: { size: 9 } } } }
+                        plugins: {
+                            legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                            tooltip: { enabled: false }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                            y: { beginAtZero: true, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' }, grid: { color: '#e2e8f0' } }
+                        }
                     }
                 });
             }
-        });
+        }
 
-        const contenedorFirmas = document.getElementById('contenedorFirmasDSR');
-        if (modo === 'TURNO') {
-            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 flex justify-between items-center flex-wrap gap-3 text-slate-900"><div><b class="font-black">Perforador:</b> <span class="font-extrabold text-slate-950">${operadorTurnoTexto}</span></div><div><b class="font-black">Supervisor Geología:</b> <span class="font-extrabold text-slate-950">${geologoTurnoTexto}</span></div></div>`;
-        } else if (modo === 'ACUMULADO') {
-            contenedorFirmas.innerHTML = `<div class="bg-slate-50 p-4 rounded-xl border-2 border-slate-300 text-center text-slate-900 font-extrabold text-xs">Registro Consolidado y Acumulado del Proyecto — Complejo Jireth C.A.</div>`;
-        } else {
-            contenedorFirmas.innerHTML = `<div class="grid grid-cols-2 gap-8 text-center pt-8"><div><p class="font-black uppercase text-slate-950 mb-12">Supervisor Perforación</p><p class="font-black">_____________________________________</p></div><div><p class="font-black uppercase text-slate-950 mb-12">Supervisor Geología</p><p class="font-black">_____________________________________</p></div></div>`;
+        const ctxFis = document.getElementById('chartRepFisicoPagable');
+        if (ctxFis) {
+            let fisTotal = 0, pagTotal = 0;
+            listaAvancesFiltrada.forEach(av => {
+                let met = parseFloat(av.hasta) - parseFloat(av.desde);
+                let pag = av.pagoEstandar ? parseFloat(av.pagoEstandar) : calcularMetrosAPagar(met, parseFloat(av.recuperado), av.meteorizacion);
+                fisTotal += met;
+                pagTotal += pag;
+            });
+
+            chartRepFisicoInst = new Chart(ctxFis.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: [p.codigo],
+                    datasets: [
+                        { label: 'Físico (m)', data: [parseFloat(fisTotal.toFixed(2))], backgroundColor: '#0284c7', borderRadius: 4 },
+                        { label: 'Pagable (m)', data: [parseFloat(pagTotal.toFixed(2))], backgroundColor: '#f59e0b', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: false,
+                    plugins: {
+                        legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                        tooltip: { enabled: false }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' } },
+                        y: { beginAtZero: true, ticks: { font: { size: 9, weight: 'bold' }, color: '#0f172a' }, grid: { color: '#e2e8f0' } }
+                    }
+                }
+            });
         }
     }
 
     function imprimirOExportarPDF() {
-        showToast("Abriendo Impresión", "Cargando vista previa en formato Carta...");
-        setTimeout(() => { window.print(); }, 350);
+        if (!pozoActivoId || !pozosData[pozoActivoId]) { alert("Seleccione un sondaje primero."); return; }
+        generarReporteDSR();
+        setTimeout(() => { window.print(); }, 250);
     }
 
-    function cambiarVistaEstadisticaMenu(val) {
-        ['estContainer_KPI_GENERAL', 'estContainer_CHART_SECTION'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.classList.add('hidden');
+    function copiarReportePortapapeles() {
+        if (!pozoActivoId || !pozosData[pozoActivoId]) { alert("Seleccione un sondaje primero."); return; }
+        let p = pozosData[pozoActivoId];
+        let modo = document.getElementById('repModoVista').value;
+        let totM = 0, totR = 0, totP = 0;
+        let listaAv = p.avances;
+        if (modo === 'TURNO') {
+            let tid = document.getElementById('repTurnoSelect').value;
+            listaAv = p.avances.filter(i => i.turnoId === tid);
+        }
+        listaAv.forEach(t => {
+            let met = parseFloat(t.hasta) - parseFloat(t.desde);
+            let pag = t.pagoEstandar ? parseFloat(t.pagoEstandar) : calcularMetrosAPagar(met, parseFloat(t.recuperado), t.meteorizacion);
+            totM += met; totR += parseFloat(t.recuperado); totP += pag;
+        });
+        let pctRec = totM > 0 ? ((totR / totM) * 100).toFixed(1) : '0.0';
+        let txt = `*REPORTE DSR (${modo}) - COMPLEJO JIRETH C.A.*
+• Sondaje: ${p.codigo} [${p.empresa}]
+• Metraje: ${totM.toFixed(2)} m
+• Recuperación: ${pctRec}%
+• Metros a Pagar: ${totP.toFixed(2)} m
+• Estado: ${p.estado}`;
+        navigator.clipboard.writeText(txt).then(() => {
+            showToast("Copiado al Portapapeles", "Resumen DSR copiado para WhatsApp/Correo.");
+        }).catch(() => alert("Copiado manualmente: " + txt));
+    }
+
+    function poblarFiltroMesesEstadisticas() {
+        const selMes = document.getElementById('filtroEstadisticasMes');
+        if (!selMes) return;
+        let valorPrevio = selMes.value || "TODOS";
+        let mesesSet = new Set();
+
+        Object.values(turnosData).forEach(t => {
+            if (t.fecha && t.fecha.length >= 7) {
+                mesesSet.add(t.fecha.substring(0, 7));
+            }
         });
 
-        if (val === 'KPI_GENERAL') {
-            document.getElementById('estContainer_KPI_GENERAL').classList.remove('hidden');
+        Object.values(pozosData).forEach(p => {
+            if (p.avances) {
+                p.avances.forEach(av => {
+                    if (av.fechaTurno && av.fechaTurno.length >= 7) {
+                        mesesSet.add(av.fechaTurno.substring(0, 7));
+                    }
+                });
+            }
+        });
+
+        let mesesOrdenados = Array.from(mesesSet).sort();
+        selMes.innerHTML = '<option value="TODOS">Todos los Meses (Acumulado Histórico)</option>';
+        mesesOrdenados.forEach(m => {
+            let partes = m.split('-');
+            const nombresMeses = { "01": "Enero", "02": "Febrero", "03": "Marzo", "04": "Abril", "05": "Mayo", "06": "Junio", "07": "Julio", "08": "Agosto", "09": "Septiembre", "10": "Octubre", "11": "Noviembre", "12": "Diciembre" };
+            let etiqueta = partes.length === 2 ? `${nombresMeses[partes[1]] || partes[1]} ${partes[0]}` : m;
+            let opt = document.createElement('option');
+            opt.value = m;
+            opt.text = etiqueta;
+            selMes.appendChild(opt);
+        });
+
+        if (valorPrevio === "TODOS" || mesesOrdenados.includes(valorPrevio)) {
+            selMes.value = valorPrevio;
+        }
+    }
+
+    function cambiarVistaEstadisticaMenu(vista) {
+        const contKPI = document.getElementById('estContainer_KPI_GENERAL');
+        const contAverias = document.getElementById('estContainer_AVERIAS_PARADAS');
+        const contChart = document.getElementById('estContainer_CHART_SECTION');
+
+        contKPI.classList.add('hidden');
+        contAverias.classList.add('hidden');
+        contChart.classList.add('hidden');
+
+        if (vista === 'KPI_GENERAL') {
+            contKPI.classList.remove('hidden');
+        } else if (vista === 'AVERIAS_PARADAS') {
+            contAverias.classList.remove('hidden');
         } else {
-            document.getElementById('estContainer_CHART_SECTION').classList.remove('hidden');
+            contChart.classList.remove('hidden');
         }
         renderizarEstadisticasGlobales();
     }
 
-    function actualizarSelectorMesesDisponibles() {
-        const selMes = document.getElementById('filtroEstadisticasMes');
-        if (!selMes) return;
-        let valActual = selMes.value;
-        let mesesSet = new Set();
-
-        Object.keys(pozosData).forEach(k => {
-            let p = pozosData[k];
-            if (p.avances) {
-                p.avances.forEach(av => {
-                    let f = av.fechaTurno || (av.turnoId && turnosData[av.turnoId] ? turnosData[av.turnoId].fecha : null);
-                    if (f && f.length >= 7) mesesSet.add(f.substring(0, 7));
-                });
-            }
-        });
-
-        Object.keys(turnosData).forEach(tk => {
-            let t = turnosData[tk];
-            if (t.fecha && t.fecha.length >= 7) mesesSet.add(t.fecha.substring(0, 7));
-        });
-
-        let mesesOrdenados = Array.from(mesesSet).sort().reverse();
-        selMes.innerHTML = '<option value="TODOS">Todos los Meses (Acumulado Histórico)</option>';
-
-        const nombresMeses = { "01":"Enero", "02":"Febrero", "03":"Marzo", "04":"Abril", "05":"Mayo", "06":"Junio", "07":"Julio", "08":"Agosto", "09":"Septiembre", "10":"Octubre", "11":"Noviembre", "12":"Diciembre" };
-
-        mesesOrdenados.forEach(mStr => {
-            let partes = mStr.split('-');
-            let anio = partes[0];
-            let mesNum = partes[1];
-            let nombreMes = nombresMeses[mesNum] || mesNum;
-            let opt = document.createElement('option');
-            opt.value = mStr;
-            opt.text = `${nombreMes} ${anio}`;
-            selMes.appendChild(opt);
-        });
-
-        if (mesesOrdenados.includes(valActual)) selMes.value = valActual;
-    }
-
     function renderizarEstadisticasGlobales() {
-        actualizarSelectorMesesDisponibles();
-        const mesFiltro = document.getElementById('filtroEstadisticasMes').value;
-        const empFiltro = document.getElementById('filtroEstadisticasEmpresa').value;
-        const menuVista = document.getElementById('selectMenuEstadisticas').value;
+        poblarFiltroMesesEstadisticas();
 
-        let pozosKeys = Object.keys(pozosData);
-        if (empFiltro !== 'TODAS') {
-            pozosKeys = pozosKeys.filter(k => pozosData[k].empresa === empFiltro);
-        }
+        const empFiltro = document.getElementById('filtroEstadisticasEmpresa') ? document.getElementById('filtroEstadisticasEmpresa').value : 'TODAS';
+        const mesFiltro = document.getElementById('filtroEstadisticasMes') ? document.getElementById('filtroEstadisticasMes').value : 'TODOS';
+        const vistaMenu = document.getElementById('selectMenuEstadisticas') ? document.getElementById('selectMenuEstadisticas').value : 'KPI_GENERAL';
 
-        let totalMetrosFisicos = 0, totalMetrosPagables = 0, totalRecuperadoM = 0;
-        let empresaMetrosMap = {};
-        let pozosActivosProgresoLabels = [], pozosActivosActuales = [], pozosActivosTargets = [];
-        let empresaPagosMap = {};
-        let operadorMetrosMap = {};
-        let todosAvancesFiltrados = [];
-
-        let mesesRangoDinamico = [];
-        let metrosPorMesRango = {};
-        const now = new Date();
-        const anioActual = now.getFullYear();
-        const mesActualNum = now.getMonth() + 1;
-
-        let anioInicio = anioActual;
-        let mesInicioNum = 1;
-        if (mesFiltro !== 'TODOS') {
-            let partesFiltro = mesFiltro.split('-');
-            anioInicio = parseInt(partesFiltro[0]);
-            mesInicioNum = parseInt(partesFiltro[1]);
-        } else {
-            anioInicio = anioActual - 1;
-            mesInicioNum = 1;
-        }
-
-        let currY = anioInicio, currM = mesInicioNum;
-        const nombresMesesCorto = { 1:"Ene", 2:"Feb", 3:"Mar", 4:"Abr", 5:"May", 6:"Jun", 7:"Jul", 8:"Ago", 9:"Sep", 10:"Oct", 11:"Nov", 12:"Dic" };
-
-        while (currY < anioActual || (currY === anioActual && currM <= mesActualNum)) {
-            let mStr = `${currY}-${String(currM).padStart(2, '0')}`;
-            mesesRangoDinamico.push(mStr);
-            metrosPorMesRango[mStr] = 0;
-            currM++;
-            if (currM > 12) { currM = 1; currY++; }
-        }
-
-        pozosKeys.forEach(k => {
+        let pozosFiltradosKeys = Object.keys(pozosData).filter(k => {
             let p = pozosData[k];
-            if (!empresaMetrosMap[p.empresa]) empresaMetrosMap[p.empresa] = 0;
-            if (!empresaPagosMap[p.empresa]) empresaPagosMap[p.empresa] = { fisico: 0, pagable: 0 };
+            if (empFiltro !== 'TODAS' && p.empresa !== empFiltro) return false;
+            return true;
+        });
 
-            if (p.estado === 'ABIERTO') {
-                let metAct = 0;
-                if (p.avances) {
-                    p.avances.forEach(a => {
-                        let fAv = a.fechaTurno || (a.turnoId && turnosData[a.turnoId] ? turnosData[a.turnoId].fecha : '');
-                        if (mesFiltro === 'TODOS' || (fAv && fAv.startsWith(mesFiltro))) {
-                            metAct += (parseFloat(a.hasta) - parseFloat(a.desde));
-                        }
-                    });
-                }
-                pozosActivosProgresoLabels.push(p.codigo);
-                pozosActivosActuales.push(metAct);
-                pozosActivosTargets.push(parseFloat(p.target) || 100.0);
-            }
-
+        let todosAvancesFiltrados = [];
+        pozosFiltradosKeys.forEach(k => {
+            let p = pozosData[k];
             if (p.avances) {
                 p.avances.forEach(av => {
-                    let fAv = av.fechaTurno || (av.turnoId && turnosData[av.turnoId] ? turnosData[av.turnoId].fecha : null);
-                    let cumpleMes = (mesFiltro === 'TODOS' || (fAv && fAv.startsWith(mesFiltro)));
-
-                    if (cumpleMes) {
-                        todosAvancesFiltrados.push(av);
-                        let met = parseFloat(av.hasta) - parseFloat(av.desde);
-                        let rec = parseFloat(av.recuperado) || 0;
-                        let pag = av.pagoEstandar ? parseFloat(av.pagoEstandar) : calcularMetrosAPagar(met, rec, av.meteorizacion);
-                        let perf = av.perforador || 'SIN ASIGNAR';
-
-                        totalMetrosFisicos += met;
-                        totalMetrosPagables += pag;
-                        totalRecuperadoM += rec;
-                        empresaMetrosMap[p.empresa] += met;
-                        empresaPagosMap[p.empresa].fisico += met;
-                        empresaPagosMap[p.empresa].pagable += pag;
-
-                        if (!operadorMetrosMap[perf]) operadorMetrosMap[perf] = 0;
-                        operadorMetrosMap[perf] += met;
+                    if (mesFiltro !== 'TODOS') {
+                        let fechaAv = av.fechaTurno || (turnosData[av.turnoId] ? turnosData[av.turnoId].fecha : '');
+                        if (!fechaAv || !fechaAv.startsWith(mesFiltro)) return;
                     }
-
-                    if (fAv && fAv.length >= 7) {
-                        let mesKey = fAv.substring(0, 7);
-                        if (metrosPorMesRango.hasOwnProperty(mesKey)) {
-                            metrosPorMesRango[mesKey] += (parseFloat(av.hasta) - parseFloat(av.desde));
-                        }
-                    }
+                    todosAvancesFiltrados.push({ ...av, pozo: p.codigo, empresa: p.empresa });
                 });
             }
         });
 
-        let turnosFiltrados = Object.values(turnosData).filter(t => {
-            let cumpleEmp = empFiltro === 'TODAS' || (pozosData[t.pozo] && pozosData[t.pozo].empresa === empFiltro);
-            let cumpleMes = mesFiltro === 'TODOS' || (t.fecha && t.fecha.startsWith(mesFiltro));
-            return cumpleEmp && cumpleMes;
+        let evalAverias = obtenerEvaluacionAveriasYParadas(empFiltro, mesFiltro);
+
+        let totalMetrosGlobal = 0, totalRecuperadoGlobal = 0, totalPagoGlobal = 0;
+        let turnosUnicosSet = new Set();
+
+        todosAvancesFiltrados.forEach(av => {
+            let met = parseFloat(av.hasta) - parseFloat(av.desde);
+            let rec = parseFloat(av.recuperado) || 0;
+            let pag = av.pagoEstandar ? parseFloat(av.pagoEstandar) : calcularMetrosAPagar(met, rec, av.meteorizacion);
+            totalMetrosGlobal += met;
+            totalRecuperadoGlobal += rec;
+            totalPagoGlobal += pag;
+            let tKey = av.turnoId || (av.fechaTurno + "_" + (av.jornada || "DIURNO"));
+            turnosUnicosSet.add(tKey);
         });
 
-        let velTurno = turnosFiltrados.length > 0 ? (totalMetrosFisicos / turnosFiltrados.length) : 0;
-        let recGlobalPct = totalMetrosFisicos > 0 ? ((totalRecuperadoM / totalMetrosFisicos) * 100) : 0;
+        let recGlobalPct = totalMetrosGlobal > 0 ? ((totalRecuperadoGlobal / totalMetrosGlobal) * 100).toFixed(1) : '0.0';
+        let velPromedioTurno = turnosUnicosSet.size > 0 ? (totalMetrosGlobal / turnosUnicosSet.size).toFixed(2) : '0.00';
 
-        document.getElementById('kpiEstVelocidad').innerText = velTurno.toFixed(2) + " m/turno";
-        document.getElementById('kpiEstRecuperacion').innerText = recGlobalPct.toFixed(1) + "%";
-        document.getElementById('kpiEstMetrosPago').innerText = totalMetrosPagables.toFixed(2) + " m";
-        document.getElementById('kpiEstTotalPozos').innerText = pozosKeys.length;
+        document.getElementById('kpiEstVelocidad').innerText = velPromedioTurno + " m/turno";
+        document.getElementById('kpiEstRecuperacion').innerText = recGlobalPct + "%";
+        document.getElementById('kpiEstMetrosPago').innerText = totalPagoGlobal.toFixed(2) + " m";
+        document.getElementById('kpiEstHorasParadas').innerText = evalAverias.totalHoras.toFixed(2) + " h";
+        document.getElementById('kpiEstPozosSub').innerText = pozosFiltradosKeys.length + " Pozos Evaluados";
 
-        if (typeof Chart === 'undefined') return;
-
-        if (menuVista === 'KPI_GENERAL') {
-            if (chartKpiRend) chartKpiRend.destroy();
-            const datosRend = agruparRendimientoPorTurnos(todosAvancesFiltrados);
-            const ctxRend = document.getElementById('chartKPI_Rendimiento').getContext('2d');
-            chartKpiRend = new Chart(ctxRend, {
-                type: 'line',
-                data: {
-                    labels: datosRend.labelsVacios.length > 0 ? datosRend.labelsVacios : [''],
-                    datasets: [{
-                        label: 'Metros / Turno',
-                        data: datosRend.valores.length > 0 ? datosRend.valores : [0],
-                        borderColor: '#0284c7',
-                        backgroundColor: 'rgba(2, 132, 199, 0.12)',
-                        fill: true,
-                        tension: 0.3,
-                        pointRadius: 5,
-                        pointHoverRadius: 8,
-                        pointBackgroundColor: '#0284c7',
-                        borderWidth: 2.5
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    onClick: (event, elements) => {
-                        if (elements.length > 0 && datosRend.detalles.length > 0) {
-                            const index = elements[0].index;
-                            const d = datosRend.detalles[index];
-                            if (d) {
-                                let recPctTurno = d.metros > 0 ? ((d.recuperado / d.metros) * 100).toFixed(1) : '0.0';
-                                abrirModalDetalleGrafica(`Turno #${d.numero} — Rendimiento`, `
-                                    <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 space-y-1.5">
-                                        <p><b>Fecha y Jornada:</b> ${d.fecha} (${d.jornada})</p>
-                                        <p><b>Perforador:</b> ${d.perforador}</p>
-                                        <p><b>Supervisor Geólogo:</b> ${d.geologo}</p>
-                                        <p><b>Avance Perforado:</b> <span class="text-sky-700 font-black font-mono-code">${d.metros.toFixed(2)} m</span></p>
-                                        <p><b>Recuperación Turno:</b> <span class="text-emerald-700 font-black font-mono-code">${recPctTurno}%</span></p>
-                                    </div>
-                                `);
-                            }
-                        }
-                    },
-                    plugins: { legend: { display: false }, tooltip: { enabled: false } },
-                    scales: {
-                        x: {
-                            title: { display: true, text: 'Turnos', font: { weight: 'bold', size: 12 }, color: '#334155' },
-                            grid: { display: false }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            title: { display: true, text: 'Metros (m)', font: { weight: 'bold', size: 11 }, color: '#334155' }
-                        }
-                    }
-                }
-            });
-
-            if (chartKpiCal) chartKpiCal.destroy();
-            const datosCal = calcularCalidadPorMeteorizacion(todosAvancesFiltrados);
-            const ctxCal = document.getElementById('chartKPI_Calidad').getContext('2d');
-            chartKpiCal = new Chart(ctxCal, {
-                type: 'line',
-                data: {
-                    labels: datosCal.labels.length > 0 ? datosCal.labels : ['Sin Datos'],
-                    datasets: [
-                        {
-                            label: '% Recup. Real',
-                            data: datosCal.reales.length > 0 ? datosCal.reales : [0],
-                            borderColor: '#10b981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
-                            fill: true,
-                            tension: 0.25,
-                            pointRadius: 5,
-                            pointHoverRadius: 8,
-                            pointBackgroundColor: '#10b981',
-                            borderWidth: 2.5
-                        },
-                        {
-                            label: '% Mín. Estándar',
-                            data: datosCal.estandares.length > 0 ? datosCal.estandares : [0],
-                            borderColor: '#f59e0b',
-                            borderDash: [5, 5],
-                            fill: false,
-                            tension: 0,
-                            pointRadius: 4,
-                            pointBackgroundColor: '#f59e0b',
-                            borderWidth: 2
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    onClick: (event, elements) => {
-                        if (elements.length > 0 && datosCal.detalles.length > 0) {
-                            const index = elements[0].index;
-                            const d = datosCal.detalles[index];
-                            if (d) {
-                                let cumple = parseFloat(d.pctReal) >= d.umbral;
-                                abrirModalDetalleGrafica(`Litología: ${d.categoria}`, `
-                                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
-                                        <p><b>Metros Perforados:</b> <span class="font-mono-code font-bold">${d.metros} m</span></p>
-                                        <p><b>Metros Recuperados:</b> <span class="font-mono-code font-bold">${d.rec} m</span></p>
-                                        <p><b>Recuperación Real:</b> <span class="font-mono-code font-black ${cumple ? 'text-emerald-700' : 'text-amber-700'}">${d.pctReal}%</span></p>
-                                        <p><b>Estándar Contractual:</b> <span class="font-mono-code font-bold">&ge; ${d.umbral}%</span></p>
-                                        <p class="pt-1 text-[11px] font-extrabold ${cumple ? 'text-emerald-700' : 'text-amber-700'}">
-                                            ${cumple ? '✓ Cumple parámetro estándar (Pago al 100%)' : '⚠ Por debajo del parámetro (Pago por testigo recuperado)'}
-                                        </p>
-                                    </div>
-                                `);
-                            }
-                        }
-                    },
-                    plugins: { legend: { position: 'top' }, tooltip: { enabled: false } },
-                    scales: {
-                        y: {
-                            min: 0,
-                            max: 100,
-                            title: { display: true, text: 'Porcentaje (%)', font: { weight: 'bold', size: 11 }, color: '#334155' }
-                        }
-                    }
-                }
-            });
+        if (vistaMenu === 'KPI_GENERAL') {
+            renderizarGraficasComplementariasKPI(todosAvancesFiltrados);
             return;
         }
 
+        if (vistaMenu === 'AVERIAS_PARADAS') {
+            renderizarVistaAveriasYParadas(evalAverias);
+            return;
+        }
+
+        if (typeof Chart === 'undefined') return;
         const ctxDin = document.getElementById('chartEstadisticaDinamica').getContext('2d');
-        if (chartEstadisticaInst) chartEstadisticaInst.destroy();
+        if (chartEstadisticaInst) { chartEstadisticaInst.destroy(); chartEstadisticaInst = null; }
 
-        let tituloG = "", subtituloG = mesFiltro === 'TODOS' ? "Acumulado Histórico" : `Mes: ${mesFiltro}`;
+        let tituloEl = document.getElementById('tituloGraficaActiva');
+        let subEl = document.getElementById('subtituloGraficaActiva');
 
-        if (menuVista === 'METROS_EMPRESA') {
-            tituloG = "Metros Perforados por Empresas";
-            let empLabels = Object.keys(empresaMetrosMap);
-            let empValores = empLabels.map(e => empresaMetrosMap[e]);
+        if (vistaMenu === 'METROS_EMPRESA') {
+            tituloEl.innerText = "Metros Perforados por Empresas";
+            subEl.innerText = mesFiltro === 'TODOS' ? "Acumulado Histórico" : "Mes Seleccionado";
+
+            let empMap = {};
+            todosAvancesFiltrados.forEach(av => {
+                let emp = av.empresa || "SIN EMPRESA";
+                let met = parseFloat(av.hasta) - parseFloat(av.desde);
+                empMap[emp] = (empMap[emp] || 0) + met;
+            });
+
+            let labels = Object.keys(empMap);
+            let dataVals = labels.map(l => parseFloat(empMap[l].toFixed(2)));
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empLabels.length > 0 ? empLabels : ['Sin Datos'],
+                    labels: labels.length > 0 ? labels : ["Sin Datos"],
                     datasets: [{
                         label: 'Metros Perforados (m)',
-                        data: empValores.length > 0 ? empValores : [0],
-                        backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#6366f1', '#ec4899'],
+                        data: dataVals.length > 0 ? dataVals : [0],
+                        backgroundColor: ['#0284c7', '#2563eb', '#10b981', '#f59e0b', '#6366f1'],
                         borderRadius: 8
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true } }
+                }
             });
-        } else if (menuVista === 'PROGRESO_ACTIVO') {
-            tituloG = "Progreso de Metros Actuales vs Target (Pozos Activos)";
-            let labelsConPct = pozosActivosProgresoLabels.map((cod, i) => {
-                let pct = pozosActivosTargets[i] > 0 ? ((pozosActivosActuales[i] / pozosActivosTargets[i]) * 100).toFixed(1) : '0.0';
-                return `${cod} (${pct}%)`;
+        } else if (vistaMenu === 'PROGRESO_ACTIVO') {
+            tituloEl.innerText = "Progreso de Metros Actuales vs Target & % Avance (Pozos Activos)";
+            subEl.innerText = "Comparativa de Avance Operativo";
+
+            let labelsPozos = [];
+            let actualesArr = [];
+            let targetsArr = [];
+            let pctArr = [];
+
+            pozosFiltradosKeys.filter(k => pozosData[k].estado === 'ABIERTO').forEach(k => {
+                let p = pozosData[k];
+                let metAcum = 0;
+                if (p.avances) {
+                    p.avances.forEach(av => {
+                        if (mesFiltro !== 'TODOS') {
+                            let fAv = av.fechaTurno || (turnosData[av.turnoId] ? turnosData[av.turnoId].fecha : '');
+                            if (!fAv || !fAv.startsWith(mesFiltro)) return;
+                        }
+                        metAcum += (parseFloat(av.hasta) - parseFloat(av.desde));
+                    });
+                }
+                let tgt = parseFloat(p.target) || 100.0;
+                let pct = tgt > 0 ? Math.min(100, (metAcum / tgt) * 100) : 0;
+                labelsPozos.push(p.codigo);
+                actualesArr.push(parseFloat(metAcum.toFixed(2)));
+                targetsArr.push(parseFloat(tgt.toFixed(2)));
+                pctArr.push(parseFloat(pct.toFixed(1)));
             });
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: labelsConPct.length > 0 ? labelsConPct : ['Sin Pozos Activos'],
+                    labels: labelsPozos.length > 0 ? labelsPozos : ["Sin Pozos Activos"],
                     datasets: [
-                        { label: 'Metros Perforados (m)', data: pozosActivosActuales.length > 0 ? pozosActivosActuales : [0], backgroundColor: '#10b981', borderRadius: 6 },
-                        { label: 'Profundidad Target (m)', data: pozosActivosTargets.length > 0 ? pozosActivosTargets : [0], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                        { label: 'Metros Actuales (m)', data: actualesArr.length > 0 ? actualesArr : [0], backgroundColor: '#10b981', borderRadius: 6 },
+                        { label: 'Target Programado (m)', data: targetsArr.length > 0 ? targetsArr : [0], backgroundColor: '#64748b', borderRadius: 6 },
+                        { label: '% Avance', data: pctArr.length > 0 ? pctArr : [0], backgroundColor: '#0284c7', borderRadius: 6 }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true } }
+                }
             });
-        } else if (menuVista === 'FISICOS_VS_PAGABLES') {
-            tituloG = "Metros Físicos vs Metros Pagables (Auditoría Contractual)";
-            let empL = Object.keys(empresaPagosMap);
-            let fisV = empL.map(e => empresaPagosMap[e].fisico);
-            let pagV = empL.map(e => empresaPagosMap[e].pagable);
+        } else if (vistaMenu === 'FISICOS_VS_PAGABLES') {
+            tituloEl.innerText = "Metros Físicos vs Metros Pagables (Auditoría Contractual)";
+            subEl.innerText = "Evaluación de Umbrales por Meteorización";
+
+            let pozoMap = {};
+            todosAvancesFiltrados.forEach(av => {
+                let pz = av.pozo;
+                if (!pozoMap[pz]) pozoMap[pz] = { fisico: 0, pagable: 0 };
+                let met = parseFloat(av.hasta) - parseFloat(av.desde);
+                let pag = av.pagoEstandar ? parseFloat(av.pagoEstandar) : calcularMetrosAPagar(met, parseFloat(av.recuperado), av.meteorizacion);
+                pozoMap[pz].fisico += met;
+                pozoMap[pz].pagable += pag;
+            });
+
+            let labels = Object.keys(pozoMap);
+            let fisArr = labels.map(l => parseFloat(pozoMap[l].fisico.toFixed(2)));
+            let pagArr = labels.map(l => parseFloat(pozoMap[l].pagable.toFixed(2)));
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: empL.length > 0 ? empL : ['Sin Datos'],
+                    labels: labels.length > 0 ? labels : ["Sin Datos"],
                     datasets: [
-                        { label: 'Metros Físicos Perforados (m)', data: fisV.length > 0 ? fisV : [0], backgroundColor: '#0284c7', borderRadius: 6 },
-                        { label: 'Metros Aprobados a Pago (m)', data: pagV.length > 0 ? pagV : [0], backgroundColor: '#f59e0b', borderRadius: 6 }
+                        { label: 'Metros Físicos (m)', data: fisArr.length > 0 ? fisArr : [0], backgroundColor: '#0284c7', borderRadius: 6 },
+                        { label: 'Metros Pagables (m)', data: pagArr.length > 0 ? pagArr : [0], backgroundColor: '#f59e0b', borderRadius: 6 }
                     ]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true } }
+                }
             });
-        } else if (menuVista === 'RENDIMIENTO_MES') {
-            tituloG = "Rendimiento de Perforación por Mes (Rango Dinámico hasta Mes Actual)";
-            let labelsMesesFormateados = mesesRangoDinamico.map(m => {
-                let p = m.split('-');
-                return `${nombresMesesCorto[parseInt(p[1])]} ${p[0]}`;
+        } else if (vistaMenu === 'RENDIMIENTO_MES') {
+            tituloEl.innerText = "Rendimiento de Perforación por Mes (Rango Dinámico)";
+            subEl.innerText = "Evolución Mensual de Metros";
+
+            let mesesMap = {};
+            todosAvancesFiltrados.forEach(av => {
+                let f = av.fechaTurno || (turnosData[av.turnoId] ? turnosData[av.turnoId].fecha : '');
+                let mesClave = (f && f.length >= 7) ? f.substring(0, 7) : "SIN FECHA";
+                let met = parseFloat(av.hasta) - parseFloat(av.desde);
+                mesesMap[mesClave] = (mesesMap[mesClave] || 0) + met;
             });
-            let valoresMeses = mesesRangoDinamico.map(m => metrosPorMesRango[m]);
+
+            let mesesClaves = Object.keys(mesesMap).sort();
+            const nombresMeses = { "01": "Ene", "02": "Feb", "03": "Mar", "04": "Abr", "05": "May", "06": "Jun", "07": "Jul", "08": "Ago", "09": "Sep", "10": "Oct", "11": "Nov", "12": "Dic" };
+            let labelsMes = mesesClaves.map(m => {
+                let parts = m.split('-');
+                return parts.length === 2 ? `${nombresMeses[parts[1]] || parts[1]} ${parts[0]}` : m;
+            });
+            let valsMes = mesesClaves.map(m => parseFloat(mesesMap[m].toFixed(2)));
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'line',
                 data: {
-                    labels: labelsMesesFormateados,
+                    labels: labelsMes.length > 0 ? labelsMes : ["Sin Datos"],
                     datasets: [{
-                        label: 'Metraje Perforado (m)',
-                        data: valoresMeses,
+                        label: 'Metros Perforados (m)',
+                        data: valsMes.length > 0 ? valsMes : [0],
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.15)',
                         fill: true,
                         tension: 0.35,
-                        borderWidth: 3,
                         pointRadius: 5,
-                        pointBackgroundColor: '#0284c7'
+                        borderWidth: 3
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' } },
+                    scales: { y: { beginAtZero: true } }
+                }
             });
-        } else if (menuVista === 'RENDIMIENTO_OPERADOR') {
-            tituloG = "Rendimiento por Operador Perforador";
-            let opLabels = Object.keys(operadorMetrosMap);
-            let opValores = opLabels.map(o => operadorMetrosMap[o]);
+        } else if (vistaMenu === 'RENDIMIENTO_OPERADOR') {
+            tituloEl.innerText = "Rendimiento por Operador Perforador";
+            subEl.innerText = "Productividad por Operador";
+
+            let perfMap = {};
+            todosAvancesFiltrados.forEach(av => {
+                let perf = av.perforador || (turnosData[av.turnoId] ? turnosData[av.turnoId].perforador : "NO ESPECIFICADO");
+                let met = parseFloat(av.hasta) - parseFloat(av.desde);
+                perfMap[perf] = (perfMap[perf] || 0) + met;
+            });
+
+            let labelsPerf = Object.keys(perfMap);
+            let valsPerf = labelsPerf.map(l => parseFloat(perfMap[l].toFixed(2)));
 
             chartEstadisticaInst = new Chart(ctxDin, {
                 type: 'bar',
                 data: {
-                    labels: opLabels.length > 0 ? opLabels : ['Sin Registros'],
+                    labels: labelsPerf.length > 0 ? labelsPerf : ["Sin Datos"],
                     datasets: [{
                         label: 'Metros Perforados (m)',
-                        data: opValores.length > 0 ? opValores : [0],
-                        backgroundColor: '#6366f1',
+                        data: valsPerf.length > 0 ? valsPerf : [0],
+                        backgroundColor: '#2563eb',
                         borderRadius: 8
                     }]
                 },
@@ -3910,13 +4150,207 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { display: false } }
+                    plugins: { legend: { position: 'top' } },
+                    scales: { x: { beginAtZero: true } }
                 }
             });
         }
+    }
 
-        document.getElementById('tituloGraficaActiva').innerText = tituloG;
-        document.getElementById('subtituloGraficaActiva').innerText = subtituloG;
+    function renderizarGraficasComplementariasKPI(listaAvances) {
+        if (typeof Chart === 'undefined') return;
+        const ctxRend = document.getElementById('chartKPI_Rendimiento');
+        const ctxCal = document.getElementById('chartKPI_Calidad');
+        if (!ctxRend || !ctxCal) return;
+
+        if (chartKpiRend) { chartKpiRend.destroy(); chartKpiRend = null; }
+        if (chartKpiCal) { chartKpiCal.destroy(); chartKpiCal = null; }
+
+        let datosRend = agruparRendimientoPorTurnos(listaAvances);
+        chartKpiRend = new Chart(ctxRend.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: datosRend.labelsVacios,
+                datasets: [{
+                    label: 'Avance (m)',
+                    data: datosRend.valores,
+                    borderColor: '#0284c7',
+                    backgroundColor: 'rgba(2, 132, 199, 0.14)',
+                    borderWidth: 3,
+                    tension: 0.35,
+                    fill: true,
+                    pointRadius: 6,
+                    pointHoverRadius: 9,
+                    pointBackgroundColor: '#0284c7',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: (event, elements) => {
+                    if (elements && elements.length > 0) {
+                        const idx = elements[0].index;
+                        const det = datosRend.detalles[idx];
+                        if (det) {
+                            let recPct = det.metros > 0 ? ((det.recuperado / det.metros) * 100).toFixed(1) : '0.0';
+                            abrirModalDetalleGrafica(
+                                `Turno #${det.numero} — Rendimiento`,
+                                `
+                                <p><b>Fecha y Jornada:</b> ${det.fecha} (${det.jornada})</p>
+                                <p><b>Metros Perforados:</b> <span class="font-mono-code font-black text-sky-700">${det.metros.toFixed(2)} m</span></p>
+                                <p><b>Recuperación del Turno:</b> <span class="font-mono-code font-bold text-indigo-700">${recPct}%</span></p>
+                                <p><b>Perforador:</b> ${det.perforador}</p>
+                                <p><b>Supervisor Geólogo:</b> ${det.geologo}</p>
+                                `
+                            );
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: false }
+                },
+                scales: {
+                    x: { display: false, grid: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { font: { size: 11, weight: 'bold' }, color: '#64748b' },
+                        grid: { color: '#f1f5f9' }
+                    }
+                }
+            }
+        });
+
+        let datosCal = calcularCalidadPorMeteorizacion(listaAvances);
+        chartKpiCal = new Chart(ctxCal.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: datosCal.labels,
+                datasets: [
+                    {
+                        label: 'Recuperación Real (%)',
+                        data: datosCal.reales,
+                        backgroundColor: '#2563eb',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Umbral Estándar (%)',
+                        data: datosCal.estandares,
+                        type: 'line',
+                        borderColor: '#f59e0b',
+                        backgroundColor: '#f59e0b',
+                        borderWidth: 2.5,
+                        pointRadius: 5,
+                        pointHoverRadius: 8
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                onClick: (event, elements) => {
+                    if (elements && elements.length > 0) {
+                        const idx = elements[0].index;
+                        const det = datosCal.detalles[idx];
+                        if (det) {
+                            let cumple = parseFloat(det.pctReal) >= det.umbral;
+                            abrirModalDetalleGrafica(
+                                `${det.categoria} — Calidad de Testigo`,
+                                `
+                                <p><b>Recuperación Real:</b> <span class="font-mono-code font-black text-blue-700">${det.pctReal}%</span></p>
+                                <p><b>Umbral Estándar Exigido:</b> <span class="font-mono-code font-bold text-amber-700">${det.umbral}%</span></p>
+                                <p><b>Metraje Evaluado:</b> <span class="font-mono-code font-bold">${det.metros} m</span> (Rec: ${det.rec} m)</p>
+                                <p><b>Estado Contractual:</b> <span class="font-extrabold ${cumple ? 'text-emerald-600' : 'text-rose-600'}">${cumple ? 'CUMPLE ESTÁNDAR DE PAGO' : 'POR DEBAJO DEL ESTÁNDAR'}</span></p>
+                                `
+                            );
+                        }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } },
+                    tooltip: { enabled: false }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { font: { size: 10, weight: 'bold' }, color: '#475569' } },
+                    y: {
+                        beginAtZero: true,
+                        max: 105,
+                        ticks: { font: { size: 11, weight: 'bold' }, color: '#64748b' },
+                        grid: { color: '#f1f5f9' }
+                    }
+                }
+            }
+        });
+    }
+
+    function renderizarVistaAveriasYParadas(evalObj) {
+        document.getElementById('kpiParadasHoras').innerText = evalObj.totalHoras.toFixed(2) + " h";
+        document.getElementById('kpiParadasEventos').innerText = evalObj.eventos.length;
+        document.getElementById('kpiParadasTopCausa').innerText = evalObj.categoriasOrdenadas.length > 0 ? evalObj.categoriasOrdenadas[0][0] : "SIN NOVEDADES";
+
+        const tbody = document.getElementById('tablaEvaluacionAveriasBody');
+        tbody.innerHTML = '';
+        if (evalObj.eventos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400 font-bold">No se registran averías ni paradas operativas en el filtro actual.</td></tr>';
+        } else {
+            evalObj.eventos.forEach(ev => {
+                let tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="p-3 font-bold">${ev.fecha} (${ev.jornada})</td>
+                    <td class="p-3 font-black text-sky-700">${ev.pozo}</td>
+                    <td class="p-3"><span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full font-extrabold text-[11px]">${ev.categoria}</span></td>
+                    <td class="p-3 font-black text-rose-700">${Number(ev.horas || 0).toFixed(2)} h</td>
+                    <td class="p-3 font-sans font-semibold text-slate-700">${ev.descripcion}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        if (typeof Chart === 'undefined') return;
+        const ctxPar = document.getElementById('chartParetoAverias').getContext('2d');
+        if (chartParetoAveriasInst) { chartParetoAveriasInst.destroy(); chartParetoAveriasInst = null; }
+
+        let labels = evalObj.categoriasOrdenadas.map(c => c[0]);
+        let horasArr = evalObj.categoriasOrdenadas.map(c => parseFloat(c[1].horas.toFixed(2)));
+        let freqArr = evalObj.categoriasOrdenadas.map(c => c[1].count);
+
+        chartParetoAveriasInst = new Chart(ctxPar, {
+            type: 'bar',
+            data: {
+                labels: labels.length > 0 ? labels : ["Sin Averías"],
+                datasets: [
+                    {
+                        label: 'Horas Detenidas (h)',
+                        data: horasArr.length > 0 ? horasArr : [0],
+                        backgroundColor: '#e11d48',
+                        borderRadius: 6,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Frecuencia (Eventos)',
+                        data: freqArr.length > 0 ? freqArr : [0],
+                        type: 'line',
+                        borderColor: '#0284c7',
+                        backgroundColor: '#0284c7',
+                        borderWidth: 2.5,
+                        pointRadius: 5,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'top' } },
+                scales: {
+                    y: { beginAtZero: true, position: 'left', title: { display: true, text: 'Horas (h)' } },
+                    y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Eventos' } }
+                }
+            }
+        });
     }
 
     function poblarSelectAdminBorrar() {
@@ -3927,191 +4361,271 @@
             let p = pozosData[k];
             let opt = document.createElement('option');
             opt.value = k;
-            opt.text = k + " [" + p.empresa + "]";
+            opt.text = k + " [" + p.empresa + "] - [" + p.estado + "]";
             sel.appendChild(opt);
         });
     }
 
     function eliminarPozoEspecifico() {
         if (perfilActual === 'GERENCIA') return;
-        const cod = document.getElementById('adminSelectPozoBorrar').value;
-        if (!cod) { alert("Seleccione un sondaje."); return; }
-        if (confirm("¿Eliminar permanentemente " + cod + "?")) {
-            delete pozosData[cod];
-            if (pozoActivoId === cod) { pozoActivoId = ''; localStorage.removeItem('jireth_pozo_activo'); }
+        const codigo = document.getElementById('adminSelectPozoBorrar').value;
+        if (!codigo || !pozosData[codigo]) { alert("Seleccione un sondaje para eliminar."); return; }
+
+        if (confirm(`¿Está seguro que desea borrar permanentemente el sondaje ${codigo}? Esta acción no se puede deshacer.`)) {
+            delete pozosData[codigo];
+            Object.keys(turnosData).forEach(tKey => {
+                if (turnosData[tKey].pozo === codigo) delete turnosData[tKey];
+            });
+
+            if (pozoActivoId === codigo) {
+                pozoActivoId = '';
+                localStorage.removeItem('jireth_pozo_activo');
+                if (turnoActivoObj && turnoActivoObj.pozo === codigo) {
+                    turnoActivoObj = null;
+                    localStorage.removeItem('jireth_turno_activo');
+                }
+            }
+
             persistirLocalYEncolar();
-            registrarLogAuditoria("ELIMINACIÓN SONDAJE", `Pozo ${cod} borrado`);
+            registrarLogAuditoria("ELIMINACIÓN INDIVIDUAL", `Sondaje ${codigo} eliminado permanentemente`);
+            poblarSelectAdminBorrar();
             refrescarSelectoresOperativos();
             refrescarSelectorModuloUno();
             poblarSelectTopografia();
-            poblarSelectAdminBorrar();
+            poblarSelectCierre();
             renderizarSalaSituacional();
-            showToast("Sondaje Eliminado", cod + " eliminado.");
+            showToast("Sondaje Eliminado", "El sondaje " + codigo + " ha sido borrado.");
         }
+    }
+
+    function exportarBackupJSON() {
+        let dataObj = { pozos: pozosData, turnos: turnosData, perforadores: perforadoresData, logs: auditLogs, fechaExport: new Date().toISOString() };
+        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataObj, null, 2));
+        let dlAnchorElem = document.createElement('a');
+        dlAnchorElem.setAttribute("href", dataStr);
+        dlAnchorElem.setAttribute("download", "JirethGeoCore_Backup_" + new Date().toISOString().slice(0,10) + ".json");
+        dlAnchorElem.click();
+        registrarLogAuditoria("BACKUP EXPORTADO", "Archivo JSON descargado.");
+        showToast("Backup Exportado", "Archivo JSON descargado con éxito.");
+    }
+
+    function importarBackupJSON(event) {
+        if (perfilActual === 'GERENCIA') return;
+        let file = event.target.files[0];
+        if (!file) return;
+        let reader = new FileReader();
+        reader.onload = async function(e) {
+            try {
+                let imported = JSON.parse(e.target.result);
+                if (imported.pozos) {
+                    pozosData = imported.pozos;
+                    turnosData = imported.turnos || {};
+                    if (imported.perforadores) perforadoresData = imported.perforadores;
+                    if (imported.logs) auditLogs = imported.logs;
+
+                    migrarRecalcularPagosEstandar();
+                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
+                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
+                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
+                    localStorage.setItem('jireth_audit_logs', JSON.stringify(auditLogs));
+
+                    let llavesPozos = Object.keys(pozosData);
+                    if (llavesPozos.length > 0 && (!pozoActivoId || !pozosData[pozoActivoId])) {
+                        pozoActivoId = llavesPozos[0];
+                        localStorage.setItem('jireth_pozo_activo', pozoActivoId);
+                    }
+
+                    registrarLogAuditoria("BACKUP IMPORTADO", "Base de datos restaurada desde JSON.");
+                    showToast("Backup Restaurado", "Datos cargados. Subiendo a la nube...");
+
+                    poblarSelectPerforadoresTurno();
+                    renderizarTablaPerforadores();
+                    refrescarSelectoresOperativos();
+                    refrescarSelectorModuloUno();
+                    poblarSelectTopografia();
+                    poblarSelectCierre();
+                    poblarSelectAdminBorrar();
+                    renderizarSalaSituacional();
+                    if (pozoActivoId && pozosData[pozoActivoId]) cargarDatosPozoEnFormularios(pozoActivoId);
+
+                    await forzarSubidaASupabase();
+                } else { alert("Archivo JSON no válido."); }
+            } catch (err) { alert("Error al leer JSON: " + err.message); }
+        };
+        reader.readAsText(file);
     }
 
     function persistirLocalYEncolar() {
         localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
         localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
         localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
-        syncQueue.push({ timestamp: Date.now(), tipo: 'BATCH_UPDATE', pozos: pozosData, turnos: turnosData, perforadores: perforadoresData });
+        localStorage.setItem('jireth_audit_logs', JSON.stringify(auditLogs));
+
+        syncQueue.push({
+            id: Date.now() + "_" + Math.random().toString(36).substring(2, 6),
+            timestamp: new Date().toISOString()
+        });
         localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
         actualizarBadgeSyncQueue();
-        if (navigator.onLine) sincronizarConSupabaseReal(false);
+
+        if (navigator.onLine) {
+            sincronizarConSupabaseReal(false);
+        }
     }
 
-    async function sincronizarBidireccionalSupabase(notificar = true) {
+    async function forzarSubidaASupabase() {
+        initSupabaseSafe();
+        if (!navigator.onLine) { alert("Sin conexión a internet. Se enviará cuando haya red."); return; }
+        if (!supabaseClient) { alert("Cliente de nube no disponible."); return; }
+
+        showToast("Subiendo a Nube...", "Enviando datos locales a Supabase.");
+        try {
+            let payloadData = {
+                id: SUPABASE_DOC_ID,
+                pozos: pozosData,
+                turnos: turnosData,
+                perforadores: perforadoresData,
+                logs: auditLogs,
+                updated_at: new Date().toISOString()
+            };
+
+            const { error } = await supabaseClient
+                .from(SUPABASE_TABLE)
+                .upsert([payloadData], { onConflict: 'id' });
+
+            if (error) {
+                alert("Error de Supabase al subir: " + error.message);
+                return;
+            }
+
+            syncQueue = [];
+            localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
+            actualizarBadgeSyncQueue();
+            marcarModoOnlineVisual();
+            registrarLogAuditoria("SUBIDA FORZADA SUPABASE", "Datos locales subidos exitosamente.");
+            showToast("Subida Completa", "Todos los datos están seguros en la nube.");
+        } catch (err) {
+            alert("Fallo de red al subir: " + err.message);
+        }
+    }
+
+    async function sincronizarConSupabaseReal(mostrarNotif) {
+        initSupabaseSafe();
+        if (!navigator.onLine || !supabaseClient) return;
+        try {
+            let payloadData = {
+                id: SUPABASE_DOC_ID,
+                pozos: pozosData,
+                turnos: turnosData,
+                perforadores: perforadoresData,
+                logs: auditLogs,
+                updated_at: new Date().toISOString()
+            };
+
+            const { error } = await supabaseClient
+                .from(SUPABASE_TABLE)
+                .upsert([payloadData], { onConflict: 'id' });
+
+            if (!error) {
+                syncQueue = [];
+                localStorage.setItem('jireth_sync_queue', JSON.stringify(syncQueue));
+                actualizarBadgeSyncQueue();
+                marcarModoOnlineVisual();
+                if (mostrarNotif) showToast("Nube Sincronizada", "Datos subidos a Supabase.");
+            }
+        } catch (e) { console.warn("Sync Upload Error:", e); }
+    }
+
+    async function sincronizarDesdeSupabaseCloud(mostrarNotif = false) {
         initSupabaseSafe();
         if (!navigator.onLine) {
-            if (notificar) showToast("Sin Conexión", "Trabajando en modo local offline.", true);
+            if (mostrarNotif) alert("No hay conexión a internet para descargar desde la nube.");
             return;
         }
         if (!supabaseClient) {
-            if (notificar) showToast("Error de Conexión", "No se pudo inicializar el cliente Supabase.", true);
+            if (mostrarNotif) alert("Inicializando conexión con Supabase...");
+            return;
+        }
+
+        if (mostrarNotif) showToast("Descargando de Nube...", "Consultando últimos registros en Supabase.");
+
+        try {
+            const { data, error } = await supabaseClient
+                .from(SUPABASE_TABLE)
+                .select("*")
+                .eq("id", SUPABASE_DOC_ID)
+                .maybeSingle();
+
+            if (error) {
+                console.warn("Error leyendo Supabase:", error.message);
+                if (mostrarNotif) showToast("Error de Nube", error.message, true);
+                return;
+            }
+
+            if (data) {
+                if (data.pozos && typeof data.pozos === 'object') {
+                    pozosData = data.pozos;
+                    localStorage.setItem('jireth_pozos', JSON.stringify(pozosData));
+                }
+                if (data.turnos && typeof data.turnos === 'object') {
+                    turnosData = data.turnos;
+                    localStorage.setItem('jireth_turnos', JSON.stringify(turnosData));
+                }
+                if (Array.isArray(data.perforadores)) {
+                    perforadoresData = data.perforadores;
+                    localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData));
+                }
+                if (Array.isArray(data.logs)) {
+                    auditLogs = data.logs;
+                    localStorage.setItem('jireth_audit_logs', JSON.stringify(auditLogs));
+                }
+
+                migrarRecalcularPagosEstandar();
+
+                let llavesPozos = Object.keys(pozosData);
+                if (llavesPozos.length > 0 && (!pozoActivoId || !pozosData[pozoActivoId])) {
+                    pozoActivoId = llavesPozos[0];
+                    localStorage.setItem('jireth_pozo_activo', pozoActivoId);
+                }
+
+                poblarSelectPerforadoresTurno();
+                renderizarTablaPerforadores();
+                refrescarSelectoresOperativos();
+                refrescarSelectorModuloUno();
+                poblarSelectTopografia();
+                poblarSelectCierre();
+                poblarSelectAdminBorrar();
+                renderizarLogAuditoriaUI();
+                renderizarSalaSituacional();
+
+                if (pozoActivoId && pozosData[pozoActivoId]) {
+                    cargarDatosPozoEnFormularios(pozoActivoId);
+                }
+                if (!document.getElementById('mod_estadisticas').classList.contains('hidden')) {
+                    renderizarEstadisticasGlobales();
+                }
+
+                marcarModoOnlineVisual();
+                if (mostrarNotif) showToast("Sincronizado con Nube", "Datos actualizados desde Supabase.");
+            } else {
+                if (mostrarNotif) showToast("Nube Vacía", "Aún no hay registros en Supabase.");
+            }
+        } catch (err) {
+            console.warn("Fallo al descargar de Supabase:", err);
+            if (mostrarNotif) showToast("Sin Conexión a Nube", "Trabajando en modo local.", true);
+        }
+    }
+
+    async function sincronizarBidireccionalSupabase(mostrarNotif = true) {
+        initSupabaseSafe();
+        if (!navigator.onLine) {
+            if (mostrarNotif) alert("Sin conexión a internet.");
             return;
         }
         if (syncQueue.length > 0) {
             await sincronizarConSupabaseReal(false);
         }
-        await sincronizarDesdeSupabaseCloud(notificar);
-    }
-
-    async function forzarSubidaASupabase() {
-        initSupabaseSafe();
-        if (!navigator.onLine) { showToast("Sin Conexión", "Necesitas internet para subir datos a Supabase.", true); return; }
-        if (!supabaseClient) { showToast("Error", "Cliente Supabase no disponible.", true); return; }
-
-        try {
-            const payload = { id: 1, datos_pozos: pozosData, datos_turnos: turnosData, datos_perforadores: perforadoresData };
-            const { error } = await supabaseClient.from('jireth_estado').upsert([payload]);
-            if (error) {
-                console.error("Error subiendo a Supabase:", error);
-                showToast("Error al Subir", error.message || "Verifica tabla jireth_estado en Supabase.", true);
-            } else {
-                syncQueue = [];
-                localStorage.setItem('jireth_sync_queue', '[]');
-                actualizarBadgeSyncQueue();
-                registrarLogAuditoria("SUBIDA FORZADA SUPABASE", "Estado local subido correctamente a Supabase.");
-                showToast("Subida Exitosa", "Todos los datos locales se subieron a Supabase Cloud.");
-            }
-        } catch (err) {
-            console.error("Excepción subida Supabase:", err);
-            showToast("Error de Red", "Fallo al conectar con Supabase.", true);
-        }
-    }
-
-    async function sincronizarConSupabaseReal(notificar = true) {
-        initSupabaseSafe();
-        if (!supabaseClient || !navigator.onLine) return;
-        try {
-            const payload = { id: 1, datos_pozos: pozosData, datos_turnos: turnosData, datos_perforadores: perforadoresData };
-            const { error } = await supabaseClient.from('jireth_estado').upsert([payload]);
-            if (!error) {
-                syncQueue = [];
-                localStorage.setItem('jireth_sync_queue', '[]');
-                actualizarBadgeSyncQueue();
-                if (notificar) showToast("Nube Sincronizada", "Datos locales respaldados en Supabase.");
-            } else {
-                console.error("Sync Error:", error);
-                if (notificar) showToast("Error Sync", error.message || "Error al guardar en nube.", true);
-            }
-        } catch (e) { console.error("Sync Exception:", e); }
-    }
-
-    async function sincronizarDesdeSupabaseCloud(notificar = true) {
-        initSupabaseSafe();
-        if (!supabaseClient || !navigator.onLine) return;
-        try {
-            const { data, error } = await supabaseClient.from('jireth_estado').select('*').eq('id', 1).single();
-            if (error) {
-                console.error("Error descargando desde Supabase:", error);
-                if (notificar) showToast("Aviso Nube", error.message || "No se pudo leer el respaldo remoto.", true);
-                return;
-            }
-            if (data) {
-                if (data.datos_pozos) { pozosData = data.datos_pozos; localStorage.setItem('jireth_pozos', JSON.stringify(pozosData)); }
-                if (data.datos_turnos) { turnosData = data.datos_turnos; localStorage.setItem('jireth_turnos', JSON.stringify(turnosData)); }
-                if (data.datos_perforadores) { perforadoresData = data.datos_perforadores; localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData)); }
-
-                migrarRecalcularPagosEstandar();
-                poblarSelectPerforadoresTurno();
-                renderizarTablaPerforadores();
-                refrescarSelectoresOperativos();
-                refrescarSelectorModuloUno();
-                poblarSelectTopografia();
-                poblarSelectRetomarTurno();
-                renderizarSalaSituacional();
-
-                if (pozoActivoId && pozosData[pozoActivoId]) {
-                    cargarDatosPozoEnFormularios(pozoActivoId);
-                }
-
-                if (notificar) showToast("Nube Sincronizada", "Datos actualizados desde Supabase Cloud.");
-            }
-        } catch (e) {
-            console.error("Pull Exception:", e);
-            if (notificar) showToast("Error de Red", "No se pudo descargar desde Supabase.", true);
-        }
-    }
-
-    function exportarBackupJSON() {
-        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ pozos: pozosData, turnos: turnosData, perforadores: perforadoresData }, null, 2));
-        let dl = document.createElement('a');
-        dl.setAttribute("href", dataStr);
-        dl.setAttribute("download", "JIRETH_GEOCORE_BACKUP_" + new Date().toISOString().split('T')[0] + ".json");
-        dl.click();
-    }
-
-    async function importarBackupJSON(event) {
-        let file = event.target.files[0];
-        if (!file) return;
-        let reader = new FileReader();
-        reader.onload = async function(e) {
-            try {
-                let obj = JSON.parse(e.target.result);
-                if (obj.pozos) { pozosData = obj.pozos; localStorage.setItem('jireth_pozos', JSON.stringify(pozosData)); }
-                if (obj.turnos) { turnosData = obj.turnos; localStorage.setItem('jireth_turnos', JSON.stringify(turnosData)); }
-                if (obj.perforadores) { perforadoresData = obj.perforadores; localStorage.setItem('jireth_perforadores', JSON.stringify(perforadoresData)); }
-
-                migrarRecalcularPagosEstandar();
-                poblarSelectPerforadoresTurno();
-                renderizarTablaPerforadores();
-                refrescarSelectoresOperativos();
-                refrescarSelectorModuloUno();
-                poblarSelectTopografia();
-                poblarSelectRetomarTurno();
-                renderizarSalaSituacional();
-
-                if (pozoActivoId && pozosData[pozoActivoId]) {
-                    cargarDatosPozoEnFormularios(pozoActivoId);
-                }
-
-                registrarLogAuditoria("IMPORTACIÓN JSON", "Backup importado localmente.");
-
-                if (navigator.onLine) {
-                    showToast("Subiendo a Nube...", "Sincronizando backup importado con Supabase...");
-                    await forzarSubidaASupabase();
-                } else {
-                    persistirLocalYEncolar();
-                    showToast("Backup Importado (Offline)", "Guardado localmente. Se subirá a Supabase al reconectar.");
-                }
-            } catch (err) {
-                alert("Error en archivo JSON: " + err.message);
-            }
-            event.target.value = '';
-        };
-        reader.readAsText(file);
-    }
-
-    function copiarReportePortapapeles() {
-        const codigo = document.getElementById('repCodigoHeader').innerText;
-        const metraje = document.getElementById('repMetrajeTotal').innerText;
-        const pago = document.getElementById('repMetrosPagoTotal').innerText;
-        const txt = `JIRETH GEOCORE - REPORTE DSR
-Sondaje: ${codigo}
-Perforado: ${metraje}
-A Pagar: ${pago}`;
-        navigator.clipboard.writeText(txt).then(() => showToast("Copiado", "Resumen copiado."));
+        await sincronizarDesdeSupabaseCloud(mostrarNotif);
     }
 </script>
 </body>
